@@ -1,0 +1,20 @@
+/target/
+/.cargo-home/
+/.nuget/
+/data/
+bin/
+obj/
+/.astra/
+/.keys/
+/catalog/
+/site/dist/
+
+# Notes of the maintainer, only on their computer
+/CLAUDE.md
+/.claude/
+/docs/magaza.md
+/docs/deneme.md
+/docs/tasarim/
+/docs/logo/build*.mjs
+/docs/logo/marks.mjs
+/docs/logo/pruva.mjs

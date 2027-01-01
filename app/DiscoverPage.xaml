@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="Gigaraft.DiscoverPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Gigaraft"
+    SizeChanged="OnSizeChanged">
+  <UserControl.Resources>
+    <DataTemplate x:Key="WideRow" x:DataType="local:ModelRow">
+      <Grid Height="60" Padding="16,0" ColumnDefinitions="*,184,76,72,64,16" ColumnSpacing="14"
+          BorderThickness="0,0,0,1" BorderBrush="{ThemeResource LineBrush}">
+        <StackPanel VerticalAlignment="Center">
+          <TextBlock Text="{x:Bind Name}" Style="{StaticResource NameStyle}" ToolTipService.ToolTip="{x:Bind Repo}" />
+          <TextBlock Text="{x:Bind By}" Style="{StaticResource InfoStyle}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+          <TextBlock Text="{x:Bind Size, Mode=OneWay}" Style="{StaticResource InfoStyle}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"
+              Foreground="{ThemeResource InkBrush}" />
+          <StackPanel Orientation="Horizontal" Spacing="6" Visibility="{x:Bind HasFit, Mode=OneWay}">
+            <local:Mark Look="{x:Bind FitLook, Mode=OneWay}" Width="16" Height="16" VerticalAlignment="Center" />
+            <TextBlock Text="{x:Bind FitText, Mode=OneWay}" VerticalAlignment="Center" Style="{StaticResource InfoStyle}" TextWrapping="NoWrap" />
+          </StackPanel>
+        </StackPanel>
+        <TextBlock Grid.Column="2" Text="{x:Bind Date}" VerticalAlignment="Center" Style="{StaticResource InfoStyle}" />
+        <TextBlock Grid.Column="3" Text="{x:Bind Downloads}" Style="{StaticResource NumberStyle}" />
+        <TextBlock Grid.Column="4" Text="{x:Bind Likes}" Style="{StaticResource NumberStyle}" />
+        <FontIcon Grid.Column="5" Glyph="&#xE76C;" FontSize="12" Foreground="{ThemeResource SubBrush}" />
+      </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="NarrowRow" x:DataType="local:ModelRow">
+      <Grid Padding="16,10" ColumnDefinitions="*,16" ColumnSpacing="12"
+          BorderThickness="0,0,0,1" BorderBrush="{ThemeResource LineBrush}">
+        <StackPanel>
+          <TextBlock Text="{x:Bind Name}" Style="{StaticResource NameStyle}" ToolTipService.ToolTip="{x:Bind Repo}" />
+          <StackPanel Orientation="Horizontal" Spacing="6" Visibility="{x:Bind HasSize, Mode=OneWay}">
+            <local:Mark Look="{x:Bind FitLook, Mode=OneWay}" Width="16" Height="16" VerticalAlignment="Center" Visibility="{x:Bind HasFit, Mode=OneWay}" />
+            <TextBlock Text="{x:Bind SizeLine, Mode=OneWay}" Style="{StaticResource InfoStyle}" Foreground="{ThemeResource InkBrush}" />
+          </StackPanel>
+          <TextBlock Text="{x:Bind Line}" Style="{StaticResource InfoStyle}" />
+        </StackPanel>
+        <FontIcon Grid.Column="1" Glyph="&#xE76C;" FontSize="12" Foreground="{ThemeResource SubBrush}" />
+      </Grid>
+    </DataTemplate>
+  </UserControl.Resources>
+
+  <Grid RowDefinitions="Auto,Auto,Auto,*">
+    <StackPanel x:Name="Tools" Margin="28,20,28,0" Spacing="16">
+      <Grid x:Name="TitleRow" ColumnDefinitions="Auto,*" ColumnSpacing="24">
+        <TextBlock x:Uid="DiscoverTitle" Style="{StaticResource PageTitleStyle}" />
+        <TextBlock x:Name="Source" Grid.Column="1" Style="{StaticResource InfoStyle}" TextAlignment="Right" VerticalAlignment="Bottom" />
+      </Grid>
+      <Grid>
+        <TextBox x:Name="SearchBox" x:Uid="SearchBox" MinHeight="40" Padding="40,9,12,9" MaxLength="200"
+            IsSpellCheckEnabled="False" TextChanged="OnTextChanged" KeyDown="OnKeyDown" />
+        <FontIcon Glyph="&#xE721;" FontSize="16" Margin="13,0" HorizontalAlignment="Left" IsHitTestVisible="False"
+            Foreground="{ThemeResource SubBrush}" />
+      </Grid>
+      <Grid x:Name="Filters" ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" ColumnSpacing="16" RowSpacing="8">
+        <Border Style="{StaticResource CardStyle}" CornerRadius="7" Padding="2">
+          <StackPanel x:Uid="CategoryBar" Orientation="Horizontal" Spacing="2">
+            <RadioButton x:Name="AllButton" x:Uid="CategoryAll" Tag="" IsChecked="True" GroupName="Category" Style="{StaticResource SegmentStyle}" Checked="OnCategory" />
+            <RadioButton x:Uid="CategoryText" Tag="text" GroupName="Category" Style="{StaticResource SegmentStyle}" Checked="OnCategory" />
+            <RadioButton x:Uid="CategoryImage" Tag="image" GroupName="Category" Style="{StaticResource SegmentStyle}" Checked="OnCategory" />
+            <RadioButton x:Uid="CategoryAudio" Tag="audio" GroupName="Category" Style="{StaticResource SegmentStyle}" Checked="OnCategory" />
+            <RadioButton x:Uid="CategoryVideo" Tag="video" GroupName="Category" Style="{StaticResource SegmentStyle}" Checked="OnCategory" />
+          </StackPanel>
+        </Border>
+        <CheckBox x:Name="GgufBox" x:Uid="GgufBox" Grid.Column="1" HorizontalAlignment="Right" IsChecked="True" Click="OnGgufChanged" />
+        <ComboBox x:Name="FitBox" x:Uid="FitBox" Grid.Column="1" Grid.Row="1" HorizontalAlignment="Right" VerticalAlignment="Center" MinWidth="172" SelectionChanged="OnFitChosen" />
+      </Grid>
+      <Grid x:Name="Orders" MinHeight="40" ColumnDefinitions="*,Auto,Auto,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="8">
+        <Border x:Name="Scopes" Style="{StaticResource CardStyle}" CornerRadius="7" Padding="2" HorizontalAlignment="Left">
+          <StackPanel x:Uid="ScopeBar" Orientation="Horizontal" Spacing="2">
+            <RadioButton x:Name="NewButton" x:Uid="ScopeNew" IsChecked="True" GroupName="Scope" Style="{StaticResource SegmentStyle}" Checked="OnScope" />
+            <RadioButton x:Name="HuggingFaceButton" Content="Hugging Face" GroupName="Scope" Style="{StaticResource SegmentStyle}" Checked="OnScope" />
+            <RadioButton x:Name="ModelScopeButton" Content="ModelScope" GroupName="Scope" Style="{StaticResource SegmentStyle}" Checked="OnScope" />
+          </StackPanel>
+        </Border>
+        <TextBlock x:Name="OrderLabel" x:Uid="OrderLabel" Grid.Column="2" VerticalAlignment="Center" Style="{StaticResource InfoStyle}" />
+        <ComboBox x:Name="OrderBox" Grid.Column="3" VerticalAlignment="Center" MinWidth="172" AutomationProperties.LabeledBy="{x:Bind OrderLabel}"
+            SelectionChanged="OnOrderChosen" />
+      </Grid>
+    </StackPanel>
+
+    <!-- The columns of the rows, except that the buttons reach into the space between them. -->
+    <Grid x:Name="Columns" Grid.Row="1" Margin="45,10,45,4" ColumnDefinitions="*,184,76,72,64,16" ColumnSpacing="14">
+      <TextBlock x:Name="Count" VerticalAlignment="Center" Style="{StaticResource InfoStyle}" AutomationProperties.LiveSetting="Polite" />
+      <TextBlock x:Name="SizeColumn" x:Uid="SizeColumn" Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource InfoStyle}" />
+      <Button x:Name="DateColumn" x:Uid="DateColumn" Tag="newest" Grid.Column="2" Margin="-6,0,-8,0" HorizontalAlignment="Left"
+          Style="{StaticResource ColumnStyle}" Click="OnColumn" />
+      <Button x:Name="DownloadsColumn" x:Uid="DownloadsColumn" Tag="downloads" Grid.Column="3" Margin="-14,0,-6,0" HorizontalAlignment="Right"
+          Style="{StaticResource ColumnStyle}" Click="OnColumn" />
+      <Button x:Name="LikesColumn" x:Uid="LikesColumn" Tag="likes" Grid.Column="4" Margin="-8,0,-6,0" HorizontalAlignment="Right"
+          Style="{StaticResource ColumnStyle}" Click="OnColumn" />
+    </Grid>
+
+    <InfoBar x:Name="Problem" Visibility="{x:Bind Problem.IsOpen, Mode=OneWay}" Grid.Row="2" Margin="28,0,28,8" Severity="Error" IsClosable="False">
+      <InfoBar.ActionButton>
+        <Button x:Uid="TryAgainButton" Click="OnTryAgain" />
+      </InfoBar.ActionButton>
+    </InfoBar>
+
+    <Border x:Name="Card" Grid.Row="3" Margin="28,0,28,24" Style="{StaticResource CardStyle}" VerticalAlignment="Top" Visibility="Collapsed">
+      <ListView x:Name="List" x:Uid="ModelList" Margin="0,0,0,-1" SelectionMode="None" IsItemClickEnabled="True" ItemClick="OnItemClick"
+          ContainerContentChanging="OnRowShown"
+          ItemContainerStyle="{StaticResource RowStyle}" />
+    </Border>
+
+    <StackPanel x:Name="EmptyPanel" Grid.Row="3" Spacing="8" Margin="24" Visibility="Collapsed"
+        HorizontalAlignment="Center" VerticalAlignment="Center">
+      <TextBlock x:Name="EmptyText" MaxWidth="420" TextAlignment="Center" Style="{StaticResource InfoStyle}" FontSize="14" />
+      <Button x:Name="ClearButton" x:Uid="ClearButton" HorizontalAlignment="Center" Click="OnClear" />
+    </StackPanel>
+    <ProgressRing x:Name="Measuring" Grid.Row="1" IsActive="False" Width="18" Height="18" MinWidth="18" MinHeight="18" Margin="0,6,42,0" HorizontalAlignment="Right" />
+    <ProgressRing x:Name="Busy" Grid.Row="3" IsActive="False" Width="40" Height="40" />
+  </Grid>
+</UserControl>

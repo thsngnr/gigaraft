@@ -1,0 +1,19 @@
+{
+  "open": "Open Gigaraft",
+  "pause": "Pause all",
+  "resume": "Resume all",
+  "turn-off": "Turn off the computer when finished",
+  "quit": "Stop and exit",
+  "tip-active": "Downloads: {n} · {speed}/s",
+  "tip-percent": "{percent}% · {tip}",
+  "tip-waiting": "Downloads waiting: {n}",
+  "tip-paused": "Paused",
+  "tip-finished": "Downloads finished",
+  "tip-failed": "A download needs you",
+  "done-title": "Download finished",
+  "done-many-title": "{n} downloads finished",
+  "failed-title": "Download could not be completed",
+  "failed-text": "{names}\nClick to see why.",
+  "ending-title": "The computer turns off within a minute",
+  "ending-text": "To keep it on, click here and then press “Stay on” in the window."
+}

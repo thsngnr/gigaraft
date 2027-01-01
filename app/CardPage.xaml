@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="Gigaraft.CardPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Gigaraft">
+  <UserControl.Resources>
+    <Style x:Key="TileStyle" TargetType="Border" BasedOn="{StaticResource CardStyle}">
+      <Setter Property="Padding" Value="16,12,16,14" />
+    </Style>
+    <Style x:Key="BigStyle" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="{StaticResource NumberFont}" />
+      <Setter Property="FontSize" Value="26" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="{ThemeResource InkBrush}" />
+      <Setter Property="Typography.NumeralAlignment" Value="Tabular" />
+    </Style>
+    <Style x:Key="HeadingStyle" TargetType="TextBlock" BasedOn="{StaticResource NameStyle}">
+      <Setter Property="FontSize" Value="16" />
+      <Setter Property="Margin" Value="0,24,0,8" />
+      <Setter Property="AutomationProperties.HeadingLevel" Value="Level2" />
+    </Style>
+    <DataTemplate x:Key="FactTemplate" x:DataType="local:Fact">
+      <Grid Padding="16,8" MinHeight="40" ColumnSpacing="16" ColumnDefinitions="*,Auto" BorderBrush="{ThemeResource LineBrush}" BorderThickness="{x:Bind Edge}">
+        <TextBlock Text="{x:Bind Name}" Style="{StaticResource InfoStyle}" VerticalAlignment="Center" />
+        <TextBlock Grid.Column="1" Text="{x:Bind Value, Mode=OneWay}" Style="{StaticResource InfoStyle}" Foreground="{ThemeResource InkBrush}"
+            VerticalAlignment="Center" TextAlignment="Right" IsTextSelectionEnabled="True" />
+      </Grid>
+    </DataTemplate>
+  </UserControl.Resources>
+  <ScrollViewer>
+    <Grid Padding="28,20,28,28">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" MaxWidth="960" />
+      </Grid.ColumnDefinitions>
+      <StackPanel SizeChanged="OnSizeChanged">
+        <TextBlock x:Uid="CardTitle" Style="{StaticResource PageTitleStyle}" />
+        <InfoBar x:Name="Problem" Visibility="{x:Bind Problem.IsOpen, Mode=OneWay}" Severity="Error" IsClosable="False" Margin="0,12,0,0" />
+        <ProgressRing x:Name="Busy" Visibility="{x:Bind Busy.IsActive, Mode=OneWay}" IsActive="False" Margin="0,48,0,0" />
+        <TextBlock x:Name="NothingText" x:Uid="CardNone" Style="{StaticResource InfoStyle}" Margin="0,12,0,0" Visibility="Collapsed" />
+
+        <StackPanel x:Name="Body" Visibility="Collapsed">
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16" Margin="0,8,0,16">
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock x:Name="NameText" Style="{StaticResource NameStyle}" FontSize="18" />
+              <TextBlock x:Name="AboutText" Style="{StaticResource InfoStyle}" />
+            </StackPanel>
+            <ComboBox x:Name="CardBox" x:Uid="CardBox" Grid.Column="1" VerticalAlignment="Center" MaxWidth="260" SelectionChanged="OnCardChosen" />
+          </Grid>
+
+          <Grid x:Name="Tiles" ColumnSpacing="12" RowSpacing="12" ColumnDefinitions="*,*,*,*" RowDefinitions="Auto,Auto">
+            <Border x:Name="LoadTile" Style="{StaticResource TileStyle}">
+              <StackPanel>
+                <TextBlock x:Uid="CardLoad" Style="{StaticResource InfoStyle}" />
+                <TextBlock x:Name="LoadText" Style="{StaticResource BigStyle}" />
+                <TextBlock x:Name="LoadMore" Style="{StaticResource InfoStyle}" />
+                <local:Graph x:Name="LoadGraph" Height="44" Margin="0,10,0,0" />
+              </StackPanel>
+            </Border>
+            <Border x:Name="MemoryTile" Style="{StaticResource TileStyle}">
+              <StackPanel>
+                <TextBlock x:Uid="CardMemory" Style="{StaticResource InfoStyle}" />
+                <TextBlock x:Name="MemoryText" Style="{StaticResource BigStyle}" />
+                <TextBlock x:Name="MemoryMore" Style="{StaticResource InfoStyle}" />
+                <local:Graph x:Name="MemoryGraph" Height="44" Margin="0,10,0,0" />
+              </StackPanel>
+            </Border>
+            <Border x:Name="HeatTile" Style="{StaticResource TileStyle}">
+              <StackPanel>
+                <TextBlock x:Uid="CardHeat" Style="{StaticResource InfoStyle}" />
+                <TextBlock x:Name="HeatText" Style="{StaticResource BigStyle}" />
+                <TextBlock x:Name="HeatMore" Style="{StaticResource InfoStyle}" />
+                <local:Graph x:Name="HeatGraph" Height="44" Margin="0,10,0,0" />
+              </StackPanel>
+            </Border>
+            <Border x:Name="PowerTile" Style="{StaticResource TileStyle}">
+              <StackPanel>
+                <TextBlock x:Uid="CardPower" Style="{StaticResource InfoStyle}" />
+                <TextBlock x:Name="PowerText" Style="{StaticResource BigStyle}" />
+                <TextBlock x:Name="PowerMore" Style="{StaticResource InfoStyle}" />
+                <local:Graph x:Name="PowerGraph" Height="44" Margin="0,10,0,0" />
+              </StackPanel>
+            </Border>
+          </Grid>
+          <TextBlock x:Name="SilentText" x:Uid="CardSilent" Style="{StaticResource InfoStyle}" />
+          <TextBlock x:Name="SpanText" x:Uid="CardSpan" Style="{StaticResource InfoStyle}" FontSize="12" Margin="0,8,0,0" />
+          <InfoBar x:Name="Slow" Visibility="{x:Bind Slow.IsOpen, Mode=OneWay}" IsClosable="False" Margin="0,12,0,0" />
+          <Border x:Name="RoomCard" Style="{StaticResource TileStyle}" Margin="0,12,0,0">
+            <StackPanel>
+              <TextBlock x:Name="RoomText" Style="{StaticResource NameStyle}" TextWrapping="Wrap" />
+              <TextBlock x:Uid="CardRoomHint" Style="{StaticResource InfoStyle}" />
+            </StackPanel>
+          </Border>
+
+          <Grid x:Name="Lists" ColumnSpacing="24" ColumnDefinitions="*,*" RowDefinitions="Auto,Auto">
+            <StackPanel x:Name="FactsPart">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock x:Uid="CardFacts" Style="{StaticResource HeadingStyle}" />
+                <Button x:Name="CopyButton" Grid.Column="1" VerticalAlignment="Bottom" Margin="0,0,0,4" Style="{StaticResource ColumnStyle}" Click="OnCopy">
+                  <TextBlock x:Name="CopyText" x:Uid="CardCopy" />
+                </Button>
+              </Grid>
+              <Border Style="{StaticResource CardStyle}">
+                <ItemsControl x:Name="FactList" ItemTemplate="{StaticResource FactTemplate}" IsTabStop="False" />
+              </Border>
+            </StackPanel>
+            <StackPanel x:Name="ProgramsPart" Grid.Column="1">
+              <TextBlock x:Uid="CardPrograms" Style="{StaticResource HeadingStyle}" />
+              <Border Style="{StaticResource CardStyle}">
+                <ItemsControl x:Name="ProgramList" ItemTemplate="{StaticResource FactTemplate}" IsTabStop="False" />
+              </Border>
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+      </StackPanel>
+    </Grid>
+  </ScrollViewer>
+</UserControl>

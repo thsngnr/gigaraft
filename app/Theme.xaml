@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The colors of the logo. Orange means downloading and nothing else. -->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.ThemeDictionaries>
+      <ResourceDictionary x:Key="Dark">
+        <SolidColorBrush x:Key="WindowBrush" Color="#101E22" />
+        <SolidColorBrush x:Key="SideBrush" Color="#082C35" />
+        <SolidColorBrush x:Key="CardBrush" Color="#192D33" />
+        <SolidColorBrush x:Key="LineBrush" Color="#47779196" />
+        <SolidColorBrush x:Key="ControlBrush" Color="#779196" />
+        <SolidColorBrush x:Key="InkBrush" Color="#F4EFE3" />
+        <SolidColorBrush x:Key="SubBrush" Color="#B8CDCF" />
+        <SolidColorBrush x:Key="TrackBrush" Color="#314E57" />
+        <SolidColorBrush x:Key="FlowBrush" Color="#FF7A3D" />
+        <SolidColorBrush x:Key="KeptBrush" Color="#A4593A" />
+        <SolidColorBrush x:Key="DoneBrush" Color="#71DBAD" />
+        <SolidColorBrush x:Key="WarnBrush" Color="#F5D76E" />
+        <SolidColorBrush x:Key="ProblemBrush" Color="#FF94A8" />
+        <SolidColorBrush x:Key="ChosenBrush" Color="#0B3C49" />
+        <SolidColorBrush x:Key="CheckBrush" Color="#8FC4CF" />
+        <SolidColorBrush x:Key="PlankBrush" Color="#48717C" />
+        <SolidColorBrush x:Key="StillBrush" Color="#8FA6AA" />
+        <SolidColorBrush x:Key="HoverBrush" Color="#22393F" />
+        <SolidColorBrush x:Key="TabBrush" Color="#0F4A59" />
+        <SolidColorBrush x:Key="GoBrush" Color="#FF7A3D" />
+        <SolidColorBrush x:Key="GoHoverBrush" Color="#FF8F5A" />
+        <SolidColorBrush x:Key="GoPressedBrush" Color="#E56A30" />
+        <SolidColorBrush x:Key="GoTextBrush" Color="#101E22" />
+        <SolidColorBrush x:Key="GoEdgeBrush" Color="#FF7A3D" />
+        <!-- The controls of Windows in our colors. -->
+        <SolidColorBrush x:Key="ButtonBackground" Color="Transparent" />
+        <SolidColorBrush x:Key="NavigationViewContentGridBorderBrush" Color="Transparent" />
+        <StaticResource x:Key="TextFillColorPrimaryBrush" ResourceKey="InkBrush" />
+        <StaticResource x:Key="TextControlForeground" ResourceKey="InkBrush" />
+        <StaticResource x:Key="TextControlForegroundPointerOver" ResourceKey="InkBrush" />
+        <StaticResource x:Key="TextControlForegroundFocused" ResourceKey="InkBrush" />
+        <StaticResource x:Key="TextControlBorderBrushFocused" ResourceKey="InkBrush" />
+        <StaticResource x:Key="ButtonForeground" ResourceKey="InkBrush" />
+        <StaticResource x:Key="ButtonForegroundPointerOver" ResourceKey="InkBrush" />
+        <StaticResource x:Key="ButtonForegroundPressed" ResourceKey="InkBrush" />
+        <StaticResource x:Key="NavigationViewItemForeground" ResourceKey="InkBrush" />
+        <StaticResource x:Key="NavigationViewItemForegroundPointerOver" ResourceKey="InkBrush" />
+        <StaticResource x:Key="NavigationViewItemForegroundPressed" ResourceKey="InkBrush" />
+        <StaticResource x:Key="NavigationViewItemForegroundSelected" ResourceKey="InkBrush" />
+        <StaticResource x:Key="NavigationViewItemForegroundSelectedPointerOver" ResourceKey="InkBrush" />
+        <StaticResource x:Key="NavigationViewItemForegroundSelectedPressed" ResourceKey="InkBrush" />
+        <StaticResource x:Key="CheckBoxForegroundUnchecked" ResourceKey="InkBrush" />
+        <StaticResource x:Key="CheckBoxForegroundUncheckedPointerOver" ResourceKey="InkBrush" />
+        <StaticResource x:Key="CheckBoxForegroundChecked" ResourceKey="InkBrush" />
+        <StaticResource x:Key="CheckBoxForegroundCheckedPointerOver" ResourceKey="InkBrush" />
+        <StaticResource x:Key="ContentDialogForeground" ResourceKey="InkBrush" />
+        <StaticResource x:Key="ComboBoxForeground" ResourceKey="InkBrush" />
+        <StaticResource x:Key="ComboBoxItemForeground" ResourceKey="InkBrush" />
+        <StaticResource x:Key="ComboBoxItemForegroundSelected" ResourceKey="InkBrush" />
+        <StaticResource x:Key="RadioButtonForeground" ResourceKey="InkBrush" />
+        <StaticResource x:Key="RadioButtonForegroundPointerOver" ResourceKey="InkBrush" />
+        <StaticResource x:Key="RadioButtonForegroundPressed" ResourceKey="InkBrush" />
+        <StaticResource x:Key="TimePickerButtonForeground" ResourceKey="InkBrush" />
+        <StaticResource x:Key="TimePickerHeaderForeground" ResourceKey="InkBrush" />
+        <StaticResource x:Key="ComboBoxBackground" ResourceKey="CardBrush" />
+        <StaticResource x:Key="ComboBoxDropDownBackground" ResourceKey="CardBrush" />
+        <StaticResource x:Key="TimePickerButtonBackground" ResourceKey="CardBrush" />
+        <StaticResource x:Key="ComboBoxBorderBrush" ResourceKey="ControlBrush" />
+        <StaticResource x:Key="ComboBoxBorderBrushPointerOver" ResourceKey="ControlBrush" />
+        <StaticResource x:Key="TimePickerButtonBorderBrush" ResourceKey="ControlBrush" />
+        <StaticResource x:Key="TimePickerButtonBorderBrushPointerOver" ResourceKey="ControlBrush" />
+        <StaticResource x:Key="TimePickerSpacerFill" ResourceKey="ControlBrush" />
+        <StaticResource x:Key="TextFillColorSecondaryBrush" ResourceKey="SubBrush" />
+        <StaticResource x:Key="TextControlPlaceholderForeground" ResourceKey="SubBrush" />
+        <StaticResource x:Key="TextControlPlaceholderForegroundPointerOver" ResourceKey="SubBrush" />
+        <StaticResource x:Key="TextControlPlaceholderForegroundFocused" ResourceKey="SubBrush" />
+        <StaticResource x:Key="TextControlBackground" ResourceKey="CardBrush" />
+        <StaticResource x:Key="TextControlBackgroundPointerOver" ResourceKey="CardBrush" />
+        <StaticResource x:Key="TextControlBackgroundFocused" ResourceKey="CardBrush" />
+        <StaticResource x:Key="ContentDialogBackground" ResourceKey="CardBrush" />
+        <StaticResource x:Key="ContentDialogTopOverlay" ResourceKey="CardBrush" />
+        <StaticResource x:Key="MenuFlyoutPresenterBackground" ResourceKey="CardBrush" />
+        <StaticResource x:Key="ExpanderHeaderBackground" ResourceKey="CardBrush" />
+        <StaticResource x:Key="ExpanderContentBackground" ResourceKey="CardBrush" />
+        <StaticResource x:Key="TextControlBorderBrush" ResourceKey="ControlBrush" />
+        <StaticResource x:Key="TextControlBorderBrushPointerOver" ResourceKey="ControlBrush" />
+        <StaticResource x:Key="ButtonBorderBrush" ResourceKey="ControlBrush" />
+        <StaticResource x:Key="ButtonBorderBrushPointerOver" ResourceKey="ControlBrush" />
+        <StaticResource x:Key="ButtonBorderBrushPressed" ResourceKey="ControlBrush" />
+        <StaticResource x:Key="ButtonBackgroundPointerOver" ResourceKey="HoverBrush" />
+        <StaticResource x:Key="NavigationViewItemBackgroundPointerOver" ResourceKey="HoverBrush" />
+        <StaticResource x:Key="ButtonBackgroundPressed" ResourceKey="TrackBrush" />
+        <StaticResource x:Key="NavigationViewItemBackgroundPressed" ResourceKey="TrackBrush" />
+        <StaticResource x:Key="DividerStrokeColorDefaultBrush" ResourceKey="LineBrush" />
+        <StaticResource x:Key="ContentDialogBorderBrush" ResourceKey="LineBrush" />
+        <StaticResource x:Key="ExpanderHeaderBorderBrush" ResourceKey="LineBrush" />
+        <StaticResource x:Key="ExpanderContentBorderBrush" ResourceKey="LineBrush" />
+        <StaticResource x:Key="MenuFlyoutPresenterBorderBrush" ResourceKey="LineBrush" />
+        <StaticResource x:Key="NavigationViewExpandedPaneBackground" ResourceKey="SideBrush" />
+        <StaticResource x:Key="NavigationViewDefaultPaneBackground" ResourceKey="SideBrush" />
+        <StaticResource x:Key="NavigationViewContentBackground" ResourceKey="WindowBrush" />
+        <StaticResource x:Key="NavigationViewItemBackgroundSelected" ResourceKey="TabBrush" />
+        <StaticResource x:Key="NavigationViewItemBackgroundSelectedPointerOver" ResourceKey="TabBrush" />
+        <StaticResource x:Key="NavigationViewItemBackgroundSelectedPressed" ResourceKey="TabBrush" />
+      </ResourceDictionary>
+      <ResourceDictionary x:Key="Light">
+        <SolidColorBrush x:Key="WindowBrush" Color="#FAF8F2" />
+        <SolidColorBrush x:Key="SideBrush" Color="#F4EFE3" />
+        <SolidColorBrush x:Key="CardBrush" Color="#FFFFFF" />
+        <SolidColorBrush x:Key="LineBrush" Color="#4D748386" />
+        <SolidColorBrush x:Key="ControlBrush" Color="#748386" />
+        <SolidColorBrush x:Key="InkBrush" Color="#0B3C49" />
+        <SolidColorBrush x:Key="SubBrush" Color="#425B61" />
+        <SolidColorBrush x:Key="TrackBrush" Color="#D0DCDB" />
+        <SolidColorBrush x:Key="FlowBrush" Color="#AD4000" />
+        <SolidColorBrush x:Key="KeptBrush" Color="#D9A68C" />
+        <SolidColorBrush x:Key="DoneBrush" Color="#086349" />
+        <SolidColorBrush x:Key="WarnBrush" Color="#735600" />
+        <SolidColorBrush x:Key="ProblemBrush" Color="#A11B42" />
+        <SolidColorBrush x:Key="ChosenBrush" Color="#DCECEB" />
+        <SolidColorBrush x:Key="CheckBrush" Color="#2F7082" />
+        <SolidColorBrush x:Key="PlankBrush" Color="#9DBBC1" />
+        <SolidColorBrush x:Key="StillBrush" Color="#748386" />
+        <SolidColorBrush x:Key="HoverBrush" Color="#F0EEE6" />
+        <SolidColorBrush x:Key="TabBrush" Color="#FFFFFF" />
+        <SolidColorBrush x:Key="GoBrush" Color="#FF7A3D" />
+        <SolidColorBrush x:Key="GoHoverBrush" Color="#FF8F5A" />
+        <SolidColorBrush x:Key="GoPressedBrush" Color="#E56A30" />
+        <SolidColorBrush x:Key="GoTextBrush" Color="#101E22" />
+        <SolidColorBrush x:Key="GoEdgeBrush" Color="#0B3C49" />
+        <!-- The controls of Windows in our colors. -->
+        <SolidColorBrush x:Key="ButtonBackground" Color="Transparent" />
+        <SolidColorBrush x:Key="NavigationViewContentGridBorderBrush" Color="Transparent" />
+        <StaticResource x:Key="TextFillColorPrimaryBrush" ResourceKey="InkBrush" />
+        <StaticResource x:Key="TextControlForeground" ResourceKey="InkBrush" />
+        <StaticResource x:Key="TextControlForegroundPointerOver" ResourceKey="InkBrush" />
+        <StaticResource x:Key="TextControlForegroundFocused" ResourceKey="InkBrush" />
+        <StaticResource x:Key="TextControlBorderBrushFocused" ResourceKey="InkBrush" />
+        <StaticResource x:Key="ButtonForeground" ResourceKey="InkBrush" />
+        <StaticResource x:Key="ButtonForegroundPointerOver" ResourceKey="InkBrush" />
+        <StaticResource x:Key="ButtonForegroundPressed" ResourceKey="InkBrush" />
+        <StaticResource x:Key="NavigationViewItemForeground" ResourceKey="InkBrush" />
+        <StaticResource x:Key="NavigationViewItemForegroundPointerOver" ResourceKey="InkBrush" />
+        <StaticResource x:Key="NavigationViewItemForegroundPressed" ResourceKey="InkBrush" />
+        <StaticResource x:Key="NavigationViewItemForegroundSelected" ResourceKey="InkBrush" />
+        <StaticResource x:Key="NavigationViewItemForegroundSelectedPointerOver" ResourceKey="InkBrush" />
+        <StaticResource x:Key="NavigationViewItemForegroundSelectedPressed" ResourceKey="InkBrush" />
+        <StaticResource x:Key="CheckBoxForegroundUnchecked" ResourceKey="InkBrush" />
+        <StaticResource x:Key="CheckBoxForegroundUncheckedPointerOver" ResourceKey="InkBrush" />
+        <StaticResource x:Key="CheckBoxForegroundChecked" ResourceKey="InkBrush" />
+        <StaticResource x:Key="CheckBoxForegroundCheckedPointerOver" ResourceKey="InkBrush" />
+        <StaticResource x:Key="ContentDialogForeground" ResourceKey="InkBrush" />
+        <StaticResource x:Key="ComboBoxForeground" ResourceKey="InkBrush" />
+        <StaticResource x:Key="ComboBoxItemForeground" ResourceKey="InkBrush" />
+        <StaticResource x:Key="ComboBoxItemForegroundSelected" ResourceKey="InkBrush" />
+        <StaticResource x:Key="RadioButtonForeground" ResourceKey="InkBrush" />
+        <StaticResource x:Key="RadioButtonForegroundPointerOver" ResourceKey="InkBrush" />
+        <StaticResource x:Key="RadioButtonForegroundPressed" ResourceKey="InkBrush" />
+        <StaticResource x:Key="TimePickerButtonForeground" ResourceKey="InkBrush" />
+        <StaticResource x:Key="TimePickerHeaderForeground" ResourceKey="InkBrush" />
+        <StaticResource x:Key="ComboBoxBackground" ResourceKey="CardBrush" />
+        <StaticResource x:Key="ComboBoxDropDownBackground" ResourceKey="CardBrush" />
+        <StaticResource x:Key="TimePickerButtonBackground" ResourceKey="CardBrush" />
+        <StaticResource x:Key="ComboBoxBorderBrush" ResourceKey="ControlBrush" />
+        <StaticResource x:Key="ComboBoxBorderBrushPointerOver" ResourceKey="ControlBrush" />
+        <StaticResource x:Key="TimePickerButtonBorderBrush" ResourceKey="ControlBrush" />
+        <StaticResource x:Key="TimePickerButtonBorderBrushPointerOver" ResourceKey="ControlBrush" />
+        <StaticResource x:Key="TimePickerSpacerFill" ResourceKey="ControlBrush" />
+        <StaticResource x:Key="TextFillColorSecondaryBrush" ResourceKey="SubBrush" />
+        <StaticResource x:Key="TextControlPlaceholderForeground" ResourceKey="SubBrush" />
+        <StaticResource x:Key="TextControlPlaceholderForegroundPointerOver" ResourceKey="SubBrush" />
+        <StaticResource x:Key="TextControlPlaceholderForegroundFocused" ResourceKey="SubBrush" />
+        <StaticResource x:Key="TextControlBackground" ResourceKey="CardBrush" />
+        <StaticResource x:Key="TextControlBackgroundPointerOver" ResourceKey="CardBrush" />
+        <StaticResource x:Key="TextControlBackgroundFocused" ResourceKey="CardBrush" />
+        <StaticResource x:Key="ContentDialogBackground" ResourceKey="CardBrush" />
+        <StaticResource x:Key="ContentDialogTopOverlay" ResourceKey="CardBrush" />
+        <StaticResource x:Key="MenuFlyoutPresenterBackground" ResourceKey="CardBrush" />
+        <StaticResource x:Key="ExpanderHeaderBackground" ResourceKey="CardBrush" />
+        <StaticResource x:Key="ExpanderContentBackground" ResourceKey="CardBrush" />
+        <StaticResource x:Key="TextControlBorderBrush" ResourceKey="ControlBrush" />
+        <StaticResource x:Key="TextControlBorderBrushPointerOver" ResourceKey="ControlBrush" />
+        <StaticResource x:Key="ButtonBorderBrush" ResourceKey="ControlBrush" />
+        <StaticResource x:Key="ButtonBorderBrushPointerOver" ResourceKey="ControlBrush" />
+        <StaticResource x:Key="ButtonBorderBrushPressed" ResourceKey="ControlBrush" />
+        <StaticResource x:Key="ButtonBackgroundPointerOver" ResourceKey="HoverBrush" />
+        <StaticResource x:Key="NavigationViewItemBackgroundPointerOver" ResourceKey="HoverBrush" />
+        <StaticResource x:Key="ButtonBackgroundPressed" ResourceKey="TrackBrush" />
+        <StaticResource x:Key="NavigationViewItemBackgroundPressed" ResourceKey="TrackBrush" />
+        <StaticResource x:Key="DividerStrokeColorDefaultBrush" ResourceKey="LineBrush" />
+        <StaticResource x:Key="ContentDialogBorderBrush" ResourceKey="LineBrush" />
+        <StaticResource x:Key="ExpanderHeaderBorderBrush" ResourceKey="LineBrush" />
+        <StaticResource x:Key="ExpanderContentBorderBrush" ResourceKey="LineBrush" />
+        <StaticResource x:Key="MenuFlyoutPresenterBorderBrush" ResourceKey="LineBrush" />
+        <StaticResource x:Key="NavigationViewExpandedPaneBackground" ResourceKey="SideBrush" />
+        <StaticResource x:Key="NavigationViewDefaultPaneBackground" ResourceKey="SideBrush" />
+        <StaticResource x:Key="NavigationViewContentBackground" ResourceKey="WindowBrush" />
+        <StaticResource x:Key="NavigationViewItemBackgroundSelected" ResourceKey="TabBrush" />
+        <StaticResource x:Key="NavigationViewItemBackgroundSelectedPointerOver" ResourceKey="TabBrush" />
+        <StaticResource x:Key="NavigationViewItemBackgroundSelectedPressed" ResourceKey="TabBrush" />
+      </ResourceDictionary>
+      <ResourceDictionary x:Key="HighContrast">
+        <SolidColorBrush x:Key="WindowBrush" Color="{ThemeResource SystemColorWindowColor}" />
+        <SolidColorBrush x:Key="SideBrush" Color="{ThemeResource SystemColorWindowColor}" />
+        <SolidColorBrush x:Key="CardBrush" Color="{ThemeResource SystemColorWindowColor}" />
+        <SolidColorBrush x:Key="LineBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+        <SolidColorBrush x:Key="ControlBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+        <SolidColorBrush x:Key="InkBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+        <SolidColorBrush x:Key="SubBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+        <SolidColorBrush x:Key="TrackBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
+        <SolidColorBrush x:Key="FlowBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+        <SolidColorBrush x:Key="KeptBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+        <SolidColorBrush x:Key="DoneBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+        <SolidColorBrush x:Key="WarnBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+        <SolidColorBrush x:Key="ProblemBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+        <SolidColorBrush x:Key="ChosenBrush" Color="{ThemeResource SystemColorWindowColor}" />
+        <SolidColorBrush x:Key="CheckBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+        <SolidColorBrush x:Key="PlankBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
+        <SolidColorBrush x:Key="StillBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+        <SolidColorBrush x:Key="HoverBrush" Color="{ThemeResource SystemColorWindowColor}" />
+        <SolidColorBrush x:Key="TabBrush" Color="{ThemeResource SystemColorWindowColor}" />
+        <SolidColorBrush x:Key="GoBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+        <SolidColorBrush x:Key="GoHoverBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+        <SolidColorBrush x:Key="GoPressedBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+        <SolidColorBrush x:Key="GoTextBrush" Color="{ThemeResource SystemColorHighlightTextColor}" />
+        <SolidColorBrush x:Key="GoEdgeBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+
+  <FontFamily x:Key="NumberFont">Cascadia Mono, Consolas</FontFamily>
+
+  <Style x:Key="PageTitleStyle" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="Segoe UI Variable Display, Segoe UI" />
+    <Setter Property="FontSize" Value="26" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Foreground" Value="{ThemeResource InkBrush}" />
+    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    <Setter Property="AutomationProperties.HeadingLevel" Value="Level1" />
+  </Style>
+  <Style x:Key="NameStyle" TargetType="TextBlock">
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{ThemeResource InkBrush}" />
+    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+  </Style>
+  <Style x:Key="InfoStyle" TargetType="TextBlock">
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="Foreground" Value="{ThemeResource SubBrush}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="Typography.NumeralAlignment" Value="Tabular" />
+  </Style>
+  <Style x:Key="NumberStyle" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="{StaticResource NumberFont}" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="Foreground" Value="{ThemeResource SubBrush}" />
+    <Setter Property="TextAlignment" Value="Right" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style x:Key="CardStyle" TargetType="Border">
+    <Setter Property="Background" Value="{ThemeResource CardBrush}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource LineBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="8" />
+  </Style>
+
+  <Style x:Key="IconButtonStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+    <Setter Property="MinWidth" Value="36" />
+    <Setter Property="Height" Value="36" />
+    <Setter Property="Padding" Value="9,0" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="6" />
+  </Style>
+
+  <!-- The title of a column that the list can be sorted by. -->
+  <Style x:Key="ColumnStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Foreground" Value="{ThemeResource SubBrush}" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="MinHeight" Value="32" />
+    <Setter Property="Padding" Value="6,0" />
+    <Setter Property="CornerRadius" Value="5" />
+  </Style>
+
+  <!-- Starts a download. -->
+  <Style x:Key="GoButtonStyle" TargetType="Button">
+    <Setter Property="Foreground" Value="{ThemeResource GoTextBrush}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="MinWidth" Value="112" />
+    <Setter Property="MinHeight" Value="40" />
+    <Setter Property="UseSystemFocusVisuals" Value="True" />
+    <Setter Property="FocusVisualMargin" Value="-3" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border x:Name="Area" Background="{ThemeResource GoBrush}" BorderBrush="{ThemeResource GoEdgeBrush}" BorderThickness="1" CornerRadius="6" Padding="20,0">
+        <VisualStateManager.VisualStateGroups>
+          <VisualStateGroup x:Name="CommonStates">
+            <VisualState x:Name="Normal" />
+            <VisualState x:Name="PointerOver">
+              <VisualState.Setters>
+                <Setter Target="Area.Background" Value="{ThemeResource GoHoverBrush}" />
+              </VisualState.Setters>
+            </VisualState>
+            <VisualState x:Name="Pressed">
+              <VisualState.Setters>
+                <Setter Target="Area.Background" Value="{ThemeResource GoPressedBrush}" />
+              </VisualState.Setters>
+            </VisualState>
+            <VisualState x:Name="Disabled">
+              <VisualState.Setters>
+                <Setter Target="Area.Background" Value="{ThemeResource TrackBrush}" />
+                <Setter Target="Area.BorderBrush" Value="{ThemeResource TrackBrush}" />
+                <Setter Target="Words.Foreground" Value="{ThemeResource SubBrush}" />
+              </VisualState.Setters>
+            </VisualState>
+          </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+            <ContentPresenter x:Name="Words" Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"
+                HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- One of several views next to each other. -->
+  <Style x:Key="SegmentStyle" TargetType="RadioButton">
+    <Setter Property="Foreground" Value="{ThemeResource InkBrush}" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="UseSystemFocusVisuals" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="RadioButton">
+          <Border x:Name="Area" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="5" Height="34" Padding="13,0">
+        <VisualStateManager.VisualStateGroups>
+          <VisualStateGroup x:Name="CommonStates">
+            <VisualState x:Name="Normal" />
+            <VisualState x:Name="PointerOver">
+              <VisualState.Setters>
+                <Setter Target="Area.BorderBrush" Value="{ThemeResource ControlBrush}" />
+              </VisualState.Setters>
+            </VisualState>
+            <VisualState x:Name="Pressed">
+              <VisualState.Setters>
+                <Setter Target="Area.BorderBrush" Value="{ThemeResource InkBrush}" />
+              </VisualState.Setters>
+            </VisualState>
+            <VisualState x:Name="Disabled">
+              <VisualState.Setters>
+                <Setter Target="Words.Foreground" Value="{ThemeResource SubBrush}" />
+              </VisualState.Setters>
+            </VisualState>
+          </VisualStateGroup>
+          <VisualStateGroup x:Name="CheckStates">
+            <VisualState x:Name="Checked">
+              <VisualState.Setters>
+                <Setter Target="Area.Background" Value="{ThemeResource TabBrush}" />
+                <Setter Target="Mark.Fill" Value="{ThemeResource InkBrush}" />
+                <Setter Target="Words.FontWeight" Value="SemiBold" />
+              </VisualState.Setters>
+            </VisualState>
+            <VisualState x:Name="Unchecked" />
+            <VisualState x:Name="Indeterminate" />
+          </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+            <Grid>
+              <ContentPresenter x:Name="Words" Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"
+                  VerticalAlignment="Center" />
+              <Rectangle x:Name="Mark" Height="2" VerticalAlignment="Bottom" Fill="Transparent" />
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- A row in a list. The list around it draws the frame. -->
+  <Style x:Key="RowStyle" TargetType="ListViewItem">
+    <Setter Property="Foreground" Value="{ThemeResource InkBrush}" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="UseSystemFocusVisuals" Value="True" />
+    <Setter Property="FocusVisualMargin" Value="2" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ListViewItem">
+          <Grid x:Name="Area" Background="Transparent">
+        <VisualStateManager.VisualStateGroups>
+          <VisualStateGroup x:Name="CommonStates">
+            <VisualState x:Name="Normal" />
+            <VisualState x:Name="PointerOver">
+              <VisualState.Setters>
+                <Setter Target="Area.Background" Value="{ThemeResource HoverBrush}" />
+              </VisualState.Setters>
+            </VisualState>
+            <VisualState x:Name="Pressed">
+              <VisualState.Setters>
+                <Setter Target="Area.Background" Value="{ThemeResource TrackBrush}" />
+              </VisualState.Setters>
+            </VisualState>
+            <VisualState x:Name="Selected">
+              <VisualState.Setters>
+                <Setter Target="Area.Background" Value="{ThemeResource ChosenBrush}" />
+              </VisualState.Setters>
+            </VisualState>
+            <VisualState x:Name="PointerOverSelected">
+              <VisualState.Setters>
+                <Setter Target="Area.Background" Value="{ThemeResource ChosenBrush}" />
+              </VisualState.Setters>
+            </VisualState>
+            <VisualState x:Name="PressedSelected">
+              <VisualState.Setters>
+                <Setter Target="Area.Background" Value="{ThemeResource ChosenBrush}" />
+              </VisualState.Setters>
+            </VisualState>
+          </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+            <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                ContentTransitions="{TemplateBinding ContentTransitions}"
+                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" />
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>

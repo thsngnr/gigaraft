@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="Gigaraft.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <UserControl.Resources>
+    <Style x:Key="LineStyle" TargetType="Grid">
+      <Setter Property="Padding" Value="16,12" />
+      <Setter Property="ColumnSpacing" Value="20" />
+      <Setter Property="MinHeight" Value="60" />
+      <Setter Property="BorderBrush" Value="{ThemeResource LineBrush}" />
+    </Style>
+    <Style x:Key="HeadingStyle" TargetType="TextBlock" BasedOn="{StaticResource NameStyle}">
+      <Setter Property="FontSize" Value="16" />
+      <Setter Property="Margin" Value="0,24,0,8" />
+      <Setter Property="AutomationProperties.HeadingLevel" Value="Level2" />
+    </Style>
+    <Style x:Key="SwitchStyle" TargetType="ToggleSwitch" BasedOn="{StaticResource DefaultToggleSwitchStyle}">
+      <Setter Property="OnContent" Value="" />
+      <Setter Property="OffContent" Value="" />
+      <Setter Property="MinWidth" Value="0" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+  </UserControl.Resources>
+  <ScrollViewer SizeChanged="OnSizeChanged">
+    <Grid Padding="28,20,28,28">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" MaxWidth="720" />
+      </Grid.ColumnDefinitions>
+    <StackPanel>
+      <TextBlock x:Uid="SettingsTitle" Style="{StaticResource PageTitleStyle}" />
+      <InfoBar x:Name="Problem" Visibility="{x:Bind Problem.IsOpen, Mode=OneWay}" Severity="Error" Margin="0,12,0,0" />
+
+      <TextBlock x:Uid="SettingsDownloads" Style="{StaticResource HeadingStyle}" />
+      <Border Style="{StaticResource CardStyle}">
+        <StackPanel>
+          <Grid Style="{StaticResource LineStyle}" ColumnDefinitions="*,Auto">
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock x:Uid="FolderLabel" Style="{StaticResource NameStyle}" />
+              <TextBlock x:Name="FolderText" Style="{StaticResource InfoStyle}" IsTextSelectionEnabled="True" />
+            </StackPanel>
+            <Button x:Uid="FolderButton" Grid.Column="1" Click="OnChooseFolder">
+              <TextBlock x:Uid="FolderButtonText" />
+            </Button>
+          </Grid>
+          <StackPanel x:Name="QueueRows">
+            <Grid Style="{StaticResource LineStyle}" BorderThickness="0,1,0,0" ColumnDefinitions="*,Auto">
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock x:Name="ActiveTitle" x:Uid="ActiveTitle" Style="{StaticResource NameStyle}" TextWrapping="Wrap" />
+                <TextBlock x:Uid="ActiveHint" Style="{StaticResource InfoStyle}" />
+              </StackPanel>
+              <ComboBox x:Name="ActiveBox" Grid.Column="1" VerticalAlignment="Center" MinWidth="80"
+                  AutomationProperties.LabeledBy="{x:Bind ActiveTitle}" SelectionChanged="OnChanged" />
+            </Grid>
+            <Grid Style="{StaticResource LineStyle}" BorderThickness="0,1,0,0" ColumnDefinitions="*,Auto">
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock x:Name="LimitTitle" x:Uid="LimitTitle" Style="{StaticResource NameStyle}" />
+                <TextBlock x:Uid="LimitHint" Style="{StaticResource InfoStyle}" />
+              </StackPanel>
+              <ToggleSwitch x:Name="LimitSwitch" Grid.Column="1" Style="{StaticResource SwitchStyle}"
+                  AutomationProperties.LabeledBy="{x:Bind LimitTitle}" Toggled="OnChanged" />
+            </Grid>
+            <StackPanel x:Name="LimitRow" Orientation="Horizontal" Spacing="8" Padding="16,0,16,14" Visibility="Collapsed">
+              <NumberBox x:Name="LimitBox" x:Uid="LimitBox" Minimum="0.05" Maximum="1000" SmallChange="1" Value="5" Width="128"
+                  SpinButtonPlacementMode="Inline" ValueChanged="OnNumberChanged" />
+              <TextBlock x:Uid="SpeedUnit" VerticalAlignment="Center" Style="{StaticResource InfoStyle}" />
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <TextBlock x:Uid="SettingsHours" Style="{StaticResource HeadingStyle}" />
+      <Border x:Name="HoursCard" Style="{StaticResource CardStyle}">
+        <StackPanel>
+          <Grid Style="{StaticResource LineStyle}" ColumnDefinitions="*,Auto">
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock x:Name="HoursTitle" x:Uid="HoursTitle" Style="{StaticResource NameStyle}" TextWrapping="Wrap" />
+              <TextBlock x:Uid="HoursHint" Style="{StaticResource InfoStyle}" />
+            </StackPanel>
+            <ToggleSwitch x:Name="HoursSwitch" Grid.Column="1" Style="{StaticResource SwitchStyle}"
+                AutomationProperties.LabeledBy="{x:Bind HoursTitle}" Toggled="OnChanged" />
+          </Grid>
+          <StackPanel x:Name="HoursRow" Padding="16,0,16,14" Spacing="12" Visibility="Collapsed">
+            <Grid ColumnDefinitions="Auto,Auto" ColumnSpacing="16" RowDefinitions="Auto,Auto,Auto" RowSpacing="8">
+              <TimePicker x:Name="FromBox" x:Uid="FromBox" MinuteIncrement="5" SelectedTimeChanged="OnTimeChanged" />
+              <TimePicker x:Name="ToBox" x:Uid="ToBox" Grid.Column="1" MinuteIncrement="5" SelectedTimeChanged="OnTimeChanged" />
+              <TextBlock x:Name="SpanText" Grid.Row="2" Grid.ColumnSpan="2" Style="{StaticResource InfoStyle}" />
+            </Grid>
+            <StackPanel>
+              <TextBlock x:Uid="OtherTitle" Style="{StaticResource NameStyle}" />
+              <RadioButton x:Name="NothingButton" x:Uid="NothingButton" GroupName="Other" IsChecked="True" Checked="OnChanged" />
+              <RadioButton x:Name="SlowButton" x:Uid="SlowButton" GroupName="Other" Checked="OnChanged" />
+              <StackPanel x:Name="SlowRow" Orientation="Horizontal" Spacing="8" Margin="28,4,0,0" Visibility="Collapsed">
+                <NumberBox x:Name="SlowBox" x:Uid="SlowBox" Minimum="0.05" Maximum="1000" SmallChange="1" Value="1" Width="128"
+                    SpinButtonPlacementMode="Inline" ValueChanged="OnNumberChanged" />
+                <TextBlock x:Uid="SpeedUnit" VerticalAlignment="Center" Style="{StaticResource InfoStyle}" />
+              </StackPanel>
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <TextBlock x:Uid="SettingsComputer" Style="{StaticResource HeadingStyle}" />
+      <Border x:Name="ComputerCard" Style="{StaticResource CardStyle}">
+        <StackPanel>
+        <Grid Style="{StaticResource LineStyle}" ColumnDefinitions="*,Auto">
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock x:Name="AwakeTitle" x:Uid="AwakeTitle" Style="{StaticResource NameStyle}" TextWrapping="Wrap" />
+            <TextBlock x:Uid="AwakeHint" Style="{StaticResource InfoStyle}" />
+          </StackPanel>
+          <ToggleSwitch x:Name="AwakeSwitch" Grid.Column="1" Style="{StaticResource SwitchStyle}"
+              AutomationProperties.LabeledBy="{x:Bind AwakeTitle}" Toggled="OnChanged" />
+        </Grid>
+        <Grid Style="{StaticResource LineStyle}" BorderThickness="0,1,0,0" ColumnDefinitions="*,Auto">
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock x:Name="NotifyTitle" x:Uid="NotifyTitle" Style="{StaticResource NameStyle}" TextWrapping="Wrap" />
+            <TextBlock x:Uid="NotifyHint" Style="{StaticResource InfoStyle}" />
+          </StackPanel>
+          <ToggleSwitch x:Name="NotifySwitch" Grid.Column="1" Style="{StaticResource SwitchStyle}"
+              AutomationProperties.LabeledBy="{x:Bind NotifyTitle}" Toggled="OnChanged" />
+        </Grid>
+        </StackPanel>
+      </Border>
+
+      <TextBlock x:Uid="SettingsLook" Style="{StaticResource HeadingStyle}" />
+      <Border Style="{StaticResource CardStyle}">
+        <StackPanel>
+          <Grid Style="{StaticResource LineStyle}" ColumnDefinitions="*,Auto">
+            <TextBlock x:Name="ThemeTitle" x:Uid="ThemeTitle" VerticalAlignment="Center" Style="{StaticResource NameStyle}" />
+            <ComboBox x:Name="ThemeBox" Grid.Column="1" MinWidth="184" VerticalAlignment="Center"
+                AutomationProperties.LabeledBy="{x:Bind ThemeTitle}" SelectionChanged="OnLookChanged" />
+          </Grid>
+          <Grid Style="{StaticResource LineStyle}" BorderThickness="0,1,0,0" ColumnDefinitions="*,Auto">
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock x:Name="LanguageTitle" x:Uid="LanguageTitle" Style="{StaticResource NameStyle}" />
+              <TextBlock x:Uid="LanguageHint" Style="{StaticResource InfoStyle}" />
+            </StackPanel>
+            <ComboBox x:Name="LanguageBox" Grid.Column="1" MinWidth="184" VerticalAlignment="Center"
+                AutomationProperties.LabeledBy="{x:Bind LanguageTitle}" SelectionChanged="OnLookChanged" />
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <TextBlock x:Uid="SettingsAccount" Style="{StaticResource HeadingStyle}" />
+      <Border Style="{StaticResource CardStyle}">
+        <Grid Style="{StaticResource LineStyle}" ColumnDefinitions="*,Auto">
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="Hugging Face" Style="{StaticResource NameStyle}" />
+            <TextBlock x:Name="AccountText" Style="{StaticResource InfoStyle}" TextWrapping="Wrap" />
+          </StackPanel>
+          <Button x:Name="AccountButton" Grid.Column="1" Click="OnAccount" />
+        </Grid>
+      </Border>
+
+      <TextBlock x:Uid="SettingsPrograms" Style="{StaticResource HeadingStyle}" />
+      <TextBlock x:Uid="ProgramsHint" Margin="0,-4,0,8" Style="{StaticResource InfoStyle}" />
+      <Border Style="{StaticResource CardStyle}">
+        <StackPanel x:Name="ProgramRows" />
+      </Border>
+
+      <TextBlock x:Uid="SettingsHelp" Style="{StaticResource HeadingStyle}" />
+      <Border Style="{StaticResource CardStyle}">
+        <Grid Style="{StaticResource LineStyle}" ColumnDefinitions="*,Auto">
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock x:Uid="ReportTitle" Style="{StaticResource NameStyle}" />
+            <TextBlock x:Uid="ReportHint" Style="{StaticResource InfoStyle}" />
+          </StackPanel>
+          <Button x:Uid="ReportButton" Grid.Column="1" Click="OnReport" />
+        </Grid>
+      </Border>
+
+      <TextBlock x:Uid="SettingsSupport" Style="{StaticResource HeadingStyle}" />
+      <Border Style="{StaticResource CardStyle}">
+        <Grid Style="{StaticResource LineStyle}" ColumnDefinitions="*,Auto">
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock x:Uid="SupportTitle" Style="{StaticResource NameStyle}" TextWrapping="Wrap" />
+            <TextBlock x:Uid="SupportHint" Style="{StaticResource InfoStyle}" />
+          </StackPanel>
+          <!-- The Store allows donations only if the giver gets nothing in return. -->
+          <Button x:Uid="SupportButton" Grid.Column="1" Click="OnSupport" />
+        </Grid>
+      </Border>
+    </StackPanel>
+    </Grid>
+  </ScrollViewer>
+</UserControl>

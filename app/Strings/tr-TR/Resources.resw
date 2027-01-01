@@ -1,0 +1,1682 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppName" xml:space="preserve">
+    <value>Gigaraft</value>
+  </data>
+  <data name="LinkBox.PlaceholderText" xml:space="preserve">
+    <value>Dosya veya model bağlantısını yapıştırın</value>
+  </data>
+  <data name="LinkBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>İndirme bağlantısı</value>
+  </data>
+  <data name="AddButton.Content" xml:space="preserve">
+    <value>İndir</value>
+  </data>
+  <data name="FolderLabel.Text" xml:space="preserve">
+    <value>Kayıt yeri</value>
+  </data>
+  <data name="FolderButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Kayıt yerini değiştir</value>
+  </data>
+  <data name="AgainButton.Content" xml:space="preserve">
+    <value>Yine de indir</value>
+  </data>
+  <data name="DownloadList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>İndirmeler</value>
+  </data>
+  <data name="EmptyTitle.Text" xml:space="preserve">
+    <value>Henüz indirme yok</value>
+  </data>
+  <data name="EmptyHint.Text" xml:space="preserve">
+    <value>Bir dosyanın bağlantısını yukarıya yapıştırın. İnternet kesilse veya bilgisayar kapansa bile kaldığı yerden devam eder.</value>
+  </data>
+  <data name="OpenFolderItem.Text" xml:space="preserve">
+    <value>Klasörü aç</value>
+  </data>
+  <data name="RemoveFromList" xml:space="preserve">
+    <value>Listeden kaldır (dosya kalır)</value>
+  </data>
+  <data name="CancelDownload" xml:space="preserve">
+    <value>İndirmeyi iptal et</value>
+  </data>
+  <data name="More" xml:space="preserve">
+    <value>Diğer seçenekler: {0}</value>
+  </data>
+  <data name="Next_Pause" xml:space="preserve">
+    <value>Duraklat</value>
+  </data>
+  <data name="Next_Resume" xml:space="preserve">
+    <value>Devam et</value>
+  </data>
+  <data name="Next_Retry" xml:space="preserve">
+    <value>Yeniden dene</value>
+  </data>
+  <data name="Next_Restart" xml:space="preserve">
+    <value>Baştan indir</value>
+  </data>
+  <data name="Next_NewLink" xml:space="preserve">
+    <value>Yeni bağlantı gir</value>
+  </data>
+  <data name="Next_ShowFile" xml:space="preserve">
+    <value>Klasörde göster</value>
+  </data>
+  <data name="Status_connecting" xml:space="preserve">
+    <value>Bağlantı bekleniyor</value>
+  </data>
+  <data name="Status_waiting" xml:space="preserve">
+    <value>Sırada</value>
+  </data>
+  <data name="Status_paused" xml:space="preserve">
+    <value>Duraklatıldı</value>
+  </data>
+  <data name="Status_completed" xml:space="preserve">
+    <value>Bitti</value>
+  </data>
+  <data name="Status_finalizing" xml:space="preserve">
+    <value>İndi, dosya tamamlanıyor</value>
+  </data>
+  <data name="RetriesSoon" xml:space="preserve">
+    <value>Kendiliğinden yeniden denenecek.</value>
+  </data>
+  <data name="Percent" xml:space="preserve">
+    <value>%{0}</value>
+  </data>
+  <data name="Connecting" xml:space="preserve">
+    <value>bağlantı bekleniyor</value>
+  </data>
+  <data name="PerSecond" xml:space="preserve">
+    <value>{0}/sn</value>
+  </data>
+  <data name="Left" xml:space="preserve">
+    <value>{0} kaldı</value>
+  </data>
+  <data name="Seconds" xml:space="preserve">
+    <value>{0} sn</value>
+  </data>
+  <data name="Minutes" xml:space="preserve">
+    <value>{0} dk</value>
+  </data>
+  <data name="Hours" xml:space="preserve">
+    <value>{0} sa {1} dk</value>
+  </data>
+  <data name="Days" xml:space="preserve">
+    <value>{0} günden fazla</value>
+  </data>
+  <data name="Duplicate" xml:space="preserve">
+    <value>Bu dosya zaten listenizde.</value>
+  </data>
+  <data name="Reconnecting" xml:space="preserve">
+    <value>İndirme motoruna bağlanılıyor. İndirmeleriniz kaybolmaz.</value>
+  </data>
+  <data name="ListProblem" xml:space="preserve">
+    <value>İndirme listesi açılamadı. {0}</value>
+  </data>
+  <data name="FileGone" xml:space="preserve">
+    <value>Dosya taşınmış veya silinmiş.</value>
+  </data>
+  <data name="FolderGone" xml:space="preserve">
+    <value>Klasör bulunamadı.</value>
+  </data>
+  <data name="QuitFailed" xml:space="preserve">
+    <value>Motor yanıt vermedi, indirmeler durdurulamadı. Birazdan yeniden deneyin.</value>
+  </data>
+  <data name="GoBack" xml:space="preserve">
+    <value>Vazgeç</value>
+  </data>
+  <data name="PauseLoses_Title" xml:space="preserve">
+    <value>Yine de duraklatılsın mı?</value>
+  </data>
+  <data name="PauseLoses_Text" xml:space="preserve">
+    <value>Bu site kaldığı yerden devam etmeyi desteklemiyor. Devam ettiğinizde inen {0} baştan indirilecek.</value>
+  </data>
+  <data name="PauseLoses_Primary" xml:space="preserve">
+    <value>Duraklat</value>
+  </data>
+  <data name="Cancel_Title" xml:space="preserve">
+    <value>İndirme iptal edilsin mi?</value>
+  </data>
+  <data name="Cancel_Text" xml:space="preserve">
+    <value>İnen {0} silinecek.</value>
+  </data>
+  <data name="Cancel_Primary" xml:space="preserve">
+    <value>İptal et ve sil</value>
+  </data>
+  <data name="Close_Title" xml:space="preserve">
+    <value>İndirmeler sürüyor</value>
+  </data>
+  <data name="Close_Primary" xml:space="preserve">
+    <value>Arka planda sürsün</value>
+  </data>
+  <data name="Close_Secondary" xml:space="preserve">
+    <value>Durdur ve çık</value>
+  </data>
+  <data name="NewLink_Title" xml:space="preserve">
+    <value>Yeni bağlantı gir</value>
+  </data>
+  <data name="NewLink_Text" xml:space="preserve">
+    <value>Bağlantının süresi dolmuş. Sitede dosyanın indirme bağlantısını yeniden kopyalayıp buraya yapıştırın. İnen kısım korunur.</value>
+  </data>
+  <data name="NewLink_Placeholder" xml:space="preserve">
+    <value>Yeni bağlantı</value>
+  </data>
+  <data name="NewLink_Primary" xml:space="preserve">
+    <value>Devam et</value>
+  </data>
+  <data name="Error_network" xml:space="preserve">
+    <value>Bağlantı kurulamıyor. İnternetinizi kontrol edin.</value>
+  </data>
+  <data name="Error_access-denied" xml:space="preserve">
+    <value>Site bu dosyaya izin vermiyor. Oturum açmak gerekebilir.</value>
+  </data>
+  <data name="Error_link-expired" xml:space="preserve">
+    <value>Bağlantının süresi doldu. İnen kısım duruyor, yeni bağlantıyla devam eder.</value>
+  </data>
+  <data name="Error_not-found" xml:space="preserve">
+    <value>Dosya sitede bulunamadı.</value>
+  </data>
+  <data name="Error_remote-changed" xml:space="preserve">
+    <value>Sitedeki dosya değişmiş. Baştan indirilmesi gerekiyor.</value>
+  </data>
+  <data name="Error_server" xml:space="preserve">
+    <value>Sitenin sunucusu şu an yanıt veremiyor. Biraz sonra yeniden deneyin.</value>
+  </data>
+  <data name="Error_protocol" xml:space="preserve">
+    <value>Site beklenmeyen bir yanıt verdi.</value>
+  </data>
+  <data name="Error_disk-full" xml:space="preserve">
+    <value>Diskte yer yetmiyor. Yer açıp yeniden deneyin, inen kısım duruyor.</value>
+  </data>
+  <data name="Error_disk" xml:space="preserve">
+    <value>Dosya diske yazılamadı. Klasöre erişimi kontrol edin.</value>
+  </data>
+  <data name="Error_hash-mismatch" xml:space="preserve">
+    <value>Dosya bozuk indi. Baştan indirilmesi gerekiyor.</value>
+  </data>
+  <data name="Error_invalid-input" xml:space="preserve">
+    <value>Bu işlem şu an yapılamıyor.</value>
+  </data>
+  <data name="Error_link" xml:space="preserve">
+    <value>Bu geçerli bir bağlantı değil. Bağlantı http veya https ile başlamalı.</value>
+  </data>
+  <data name="Error_version" xml:space="preserve">
+    <value>Program güncellendi, ama eski motor hâlâ çalışıyor. İndirmeler bitince programı yeniden açın.</value>
+  </data>
+  <data name="Error_disconnected" xml:space="preserve">
+    <value>İndirme motoruna ulaşılamıyor. Birazdan yeniden deneyin.</value>
+  </data>
+  <data name="Error_internal" xml:space="preserve">
+    <value>Beklenmeyen bir sorun oluştu.</value>
+  </data>
+  <data name="DownloadsTab.Content" xml:space="preserve">
+    <value>İndirmeler</value>
+  </data>
+  <data name="DiscoverTab.Content" xml:space="preserve">
+    <value>Keşfet</value>
+  </data>
+  <data name="SearchBox.PlaceholderText" xml:space="preserve">
+    <value>Model arayın</value>
+  </data>
+  <data name="SearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Model ara</value>
+  </data>
+  <data name="CategoryAll.Content" xml:space="preserve">
+    <value>Tümü</value>
+  </data>
+  <data name="CategoryText.Content" xml:space="preserve">
+    <value>Metin</value>
+  </data>
+  <data name="CategoryImage.Content" xml:space="preserve">
+    <value>Görsel</value>
+  </data>
+  <data name="CategoryAudio.Content" xml:space="preserve">
+    <value>Ses</value>
+  </data>
+  <data name="CategoryVideo.Content" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="GgufBox.Content" xml:space="preserve">
+    <value>Yalnızca GGUF</value>
+  </data>
+  <data name="GgufBox.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>GGUF, LM Studio ve Ollama gibi programların kullandığı dosya türüdür.</value>
+  </data>
+  <data name="TryAgainButton.Content" xml:space="preserve">
+    <value>Yeniden dene</value>
+  </data>
+  <data name="ModelList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Modeller</value>
+  </data>
+  <data name="Discover_NewSource" xml:space="preserve">
+    <value>Liste {0} tarihli</value>
+  </data>
+  <data name="Discover_Nothing" xml:space="preserve">
+    <value>Buna uyan model yok. Yazımı kontrol edin veya süzgeçleri kaldırın.</value>
+  </data>
+  <data name="Discover_NoList" xml:space="preserve">
+    <value>Yeni modeller listesi şu an yok. Yukarıdan arama yapabilirsiniz.</value>
+  </data>
+  <data name="Model_Downloads" xml:space="preserve">
+    <value>30 günde {0} indirme</value>
+  </data>
+  <data name="Model_Likes" xml:space="preserve">
+    <value>{0} beğeni</value>
+  </data>
+  <data name="Model_GgufFrom" xml:space="preserve">
+    <value>GGUF: {0}</value>
+  </data>
+  <data name="Model_Pick" xml:space="preserve">
+    <value>Bizim seçtiğimiz</value>
+  </data>
+  <data name="Model_Login" xml:space="preserve">
+    <value>Oturum istiyor</value>
+  </data>
+  <data name="Model_License" xml:space="preserve">
+    <value>lisans: {0}</value>
+  </data>
+  <data name="Count_Thousand" xml:space="preserve">
+    <value>{0} bin</value>
+  </data>
+  <data name="Count_Million" xml:space="preserve">
+    <value>{0} mn</value>
+  </data>
+  <data name="BackButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Geri</value>
+  </data>
+  <data name="ChoicesView.Text" xml:space="preserve">
+    <value>Seçenekler</value>
+  </data>
+  <data name="FilesView.Text" xml:space="preserve">
+    <value>Tüm dosyalar</value>
+  </data>
+  <data name="ChoiceList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Model seçenekleri</value>
+  </data>
+  <data name="FileList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Dosyalar</value>
+  </data>
+  <data name="AllBox.Content" xml:space="preserve">
+    <value>Tümünü seç</value>
+  </data>
+  <data name="VisionTitle.Text" xml:space="preserve">
+    <value>Görüntü desteği</value>
+  </data>
+  <data name="VisionHint.Text" xml:space="preserve">
+    <value>Modelin resimleri de anlaması için gereken ek dosya. Yalnızca metin kullanacaksanız işareti kaldırın.</value>
+  </data>
+  <data name="HelperPanel.Header" xml:space="preserve">
+    <value>Diğer yardımcı dosyalar</value>
+  </data>
+  <data name="HelperHint.Text" xml:space="preserve">
+    <value>İsteğe bağlıdır. Model genelde bunlar olmadan da çalışır, bunlar ise model olmadan çalışmaz.</value>
+  </data>
+  <data name="Choices_Hint" xml:space="preserve">
+    <value>Hepsi aynı model. Küçük olan az yer kaplar, büyük olan daha iyi yanıt verir.</value>
+  </data>
+  <data name="Choices_Suggested" xml:space="preserve">
+    <value>Hepsi aynı model. Küçük olan az yer kaplar, büyük olan daha iyi yanıt verir. Orta boy hazır seçildi, değiştirebilirsiniz.</value>
+  </data>
+  <data name="Choices_One" xml:space="preserve">
+    <value>Bu sayfada tek seçenek var.</value>
+  </data>
+  <data name="Choices_Several" xml:space="preserve">
+    <value>Bu sayfada birden fazla model var. Hangisini istediğinizi seçin.</value>
+  </data>
+  <data name="Choice_Present" xml:space="preserve">
+    <value>Bu sizde var</value>
+  </data>
+  <data name="Choice_Unverified" xml:space="preserve">
+    <value>Klasörde aynı boyutta bir dosya var, indirmeden önce denetlenir</value>
+  </data>
+  <data name="Choice_Elsewhere" xml:space="preserve">
+    <value>Bilgisayarınızda var, yeniden inmez</value>
+  </data>
+  <data name="Choice_Incomplete" xml:space="preserve">
+    <value>Bu seçeneğin bazı parçaları sitede yok, indirilemez.</value>
+  </data>
+  <data name="Choice_Parts" xml:space="preserve">
+    <value>{0} parça, hepsi birlikte iner</value>
+  </data>
+  <data name="Quality_2" xml:space="preserve">
+    <value>En küçük, kalite belirgin düşer</value>
+  </data>
+  <data name="Quality_3" xml:space="preserve">
+    <value>Küçük, kalite düşer</value>
+  </data>
+  <data name="Quality_4" xml:space="preserve">
+    <value>Boyutu ve kalitesi dengeli</value>
+  </data>
+  <data name="Quality_5" xml:space="preserve">
+    <value>Daha büyük, asıl modele yakın</value>
+  </data>
+  <data name="Quality_8" xml:space="preserve">
+    <value>Büyük, asıl modele çok yakın</value>
+  </data>
+  <data name="Quality_16" xml:space="preserve">
+    <value>En büyük, neredeyse hiç sıkıştırılmamış</value>
+  </data>
+  <data name="Summary_Nothing" xml:space="preserve">
+    <value>Henüz bir şey seçilmedi.</value>
+  </data>
+  <data name="Summary_Preparing" xml:space="preserve">
+    <value>Hazırlanıyor. Klasördeki dosyalar denetleniyorsa birkaç dakika sürebilir.</value>
+  </data>
+  <data name="Summary_Present" xml:space="preserve">
+    <value>Seçtiklerinizin hepsi zaten bilgisayarınızda.</value>
+  </data>
+  <data name="Summary_Free" xml:space="preserve">
+    <value>Diskte {0} boş</value>
+  </data>
+  <data name="Summary_NoSpace" xml:space="preserve">
+    <value>Diskte {0} boş, yer yetmeyebilir</value>
+  </data>
+  <data name="FilesDone" xml:space="preserve">
+    <value>{0}/{1} dosya tamam</value>
+  </data>
+  <data name="Cancel_TextSet" xml:space="preserve">
+    <value>Yarım kalan dosyalar silinecek. Biten {0} dosya klasörde kalır.</value>
+  </data>
+  <data name="Task_text-generation" xml:space="preserve">
+    <value>Metin</value>
+  </data>
+  <data name="Task_image-text-to-text" xml:space="preserve">
+    <value>Metin ve görüntü anlama</value>
+  </data>
+  <data name="Task_any-to-any" xml:space="preserve">
+    <value>Çok yönlü</value>
+  </data>
+  <data name="Task_automatic-speech-recognition" xml:space="preserve">
+    <value>Sesi yazıya çevirme</value>
+  </data>
+  <data name="Task_text-to-speech" xml:space="preserve">
+    <value>Yazıyı sese çevirme</value>
+  </data>
+  <data name="Task_text-to-audio" xml:space="preserve">
+    <value>Ses ve müzik üretme</value>
+  </data>
+  <data name="Task_audio-to-audio" xml:space="preserve">
+    <value>Ses dönüştürme</value>
+  </data>
+  <data name="Task_audio-text-to-text" xml:space="preserve">
+    <value>Ses anlama</value>
+  </data>
+  <data name="Task_text-to-image" xml:space="preserve">
+    <value>Görsel üretme</value>
+  </data>
+  <data name="Task_image-to-image" xml:space="preserve">
+    <value>Görsel düzenleme</value>
+  </data>
+  <data name="Task_image-to-text" xml:space="preserve">
+    <value>Görüntüden metin</value>
+  </data>
+  <data name="Task_text-to-video" xml:space="preserve">
+    <value>Video üretme</value>
+  </data>
+  <data name="Task_image-to-video" xml:space="preserve">
+    <value>Görselden video</value>
+  </data>
+  <data name="Task_image-text-to-video" xml:space="preserve">
+    <value>Görselden video</value>
+  </data>
+  <data name="Task_video-to-video" xml:space="preserve">
+    <value>Video düzenleme</value>
+  </data>
+  <data name="Task_image-to-3d" xml:space="preserve">
+    <value>Görselden 3B</value>
+  </data>
+  <data name="Error_repository-not-found" xml:space="preserve">
+    <value>Bu model bulunamadı. Kaldırılmış veya gizli olabilir.</value>
+  </data>
+  <data name="Error_repository-changed" xml:space="preserve">
+    <value>Bu model az önce sitede değişti. Listeyi yenileyip yeniden seçin.</value>
+  </data>
+  <data name="Error_occupied" xml:space="preserve">
+    <value>Klasörde aynı adda başka bir dosya var. Üzerine yazmıyoruz. O dosyayı taşıyın veya başka bir kayıt yeri seçin.</value>
+  </data>
+  <data name="Error_in-list" xml:space="preserve">
+    <value>Bu dosyalardan biri başka bir indirme olarak listenizde bekliyor. Önce onu bitirin veya iptal edin.</value>
+  </data>
+  <data name="Error_no-space" xml:space="preserve">
+    <value>Diskte yeterli yer yok. Yer açın veya başka bir kayıt yeri seçin.</value>
+  </data>
+  <data name="FolderButtonText.Text" xml:space="preserve">
+    <value>Değiştir</value>
+  </data>
+  <data name="SiteLink" xml:space="preserve">
+    <value>{0} sayfası</value>
+  </data>
+  <data name="DownloadsTitle.Text" xml:space="preserve">
+    <value>İndirmeler</value>
+  </data>
+  <data name="DiscoverTitle.Text" xml:space="preserve">
+    <value>Keşfet</value>
+  </data>
+  <data name="Group_Active" xml:space="preserve">
+    <value>Sürüyor</value>
+  </data>
+  <data name="Group_Failed" xml:space="preserve">
+    <value>Sizi bekliyor</value>
+  </data>
+  <data name="Group_Waiting" xml:space="preserve">
+    <value>Bekliyor</value>
+  </data>
+  <data name="Group_Completed" xml:space="preserve">
+    <value>Bitti</value>
+  </data>
+  <data name="Status_intact" xml:space="preserve">
+    <value>Bitti, dosya sağlam</value>
+  </data>
+  <data name="Status_checking" xml:space="preserve">
+    <value>İndi, sağlamlığı denetleniyor</value>
+  </data>
+  <data name="Kept" xml:space="preserve">
+    <value>yarıda kalmıştı, {0} korundu</value>
+  </data>
+  <data name="ActiveCount" xml:space="preserve">
+    <value>{0} indirme sürüyor</value>
+  </data>
+  <data name="DiskFree" xml:space="preserve">
+    <value>{0} {1} boş</value>
+  </data>
+  <data name="Details_Show" xml:space="preserve">
+    <value>Ayrıntıları göster: {0}</value>
+  </data>
+  <data name="Details_Hide" xml:space="preserve">
+    <value>Ayrıntıları gizle: {0}</value>
+  </data>
+  <data name="DetailsFolder.Text" xml:space="preserve">
+    <value>Klasör</value>
+  </data>
+  <data name="DetailsSite.Text" xml:space="preserve">
+    <value>Kaynak</value>
+  </data>
+  <data name="DetailsCheck.Text" xml:space="preserve">
+    <value>Denetim</value>
+  </data>
+  <data name="Check_Later" xml:space="preserve">
+    <value>Bitince sitenin verdiği özetle karşılaştırılır</value>
+  </data>
+  <data name="Check_Done" xml:space="preserve">
+    <value>Sitenin verdiği özetle aynı</value>
+  </data>
+  <data name="Check_None" xml:space="preserve">
+    <value>Site özet vermiyor, içeriği doğrulanamaz</value>
+  </data>
+  <data name="File_Intact" xml:space="preserve">
+    <value>Sağlam</value>
+  </data>
+  <data name="File_Checking" xml:space="preserve">
+    <value>Denetleniyor</value>
+  </data>
+  <data name="File_Problem" xml:space="preserve">
+    <value>Sorun var</value>
+  </data>
+  <data name="File_Starting" xml:space="preserve">
+    <value>Başlıyor</value>
+  </data>
+  <data name="CategoryBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Tür</value>
+  </data>
+  <data name="Choices_TitleSize" xml:space="preserve">
+    <value>Hangi boy insin?</value>
+  </data>
+  <data name="Choices_TitleModel" xml:space="preserve">
+    <value>Hangi model insin?</value>
+  </data>
+  <data name="VisionHeading.Text" xml:space="preserve">
+    <value>Ek dosya</value>
+  </data>
+  <data name="Summary_Files" xml:space="preserve">
+    <value>{0} dosya seçildi</value>
+  </data>
+  <data name="SettingsTab.Content" xml:space="preserve">
+    <value>Ayarlar</value>
+  </data>
+  <data name="SettingsTitle.Text" xml:space="preserve">
+    <value>Ayarlar</value>
+  </data>
+  <data name="SettingsDownloads.Text" xml:space="preserve">
+    <value>İndirme</value>
+  </data>
+  <data name="SettingsHours.Text" xml:space="preserve">
+    <value>Saatler</value>
+  </data>
+  <data name="SettingsComputer.Text" xml:space="preserve">
+    <value>Bilgisayar</value>
+  </data>
+  <data name="SettingsLook.Text" xml:space="preserve">
+    <value>Görünüm</value>
+  </data>
+  <data name="ActiveTitle.Text" xml:space="preserve">
+    <value>Aynı anda inen</value>
+  </data>
+  <data name="ActiveHint.Text" xml:space="preserve">
+    <value>Diğerleri sırada bekler.</value>
+  </data>
+  <data name="LimitTitle.Text" xml:space="preserve">
+    <value>Hızı sınırla</value>
+  </data>
+  <data name="LimitHint.Text" xml:space="preserve">
+    <value>Bütün indirmelerin toplamı için. İnternetin kalanı diğer işlere kalır.</value>
+  </data>
+  <data name="SpeedUnit.Text" xml:space="preserve">
+    <value>MB/sn</value>
+  </data>
+  <data name="LimitBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Hız sınırı, saniyede megabayt</value>
+  </data>
+  <data name="SlowBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Diğer saatlerdeki hız, saniyede megabayt</value>
+  </data>
+  <data name="HoursTitle.Text" xml:space="preserve">
+    <value>Yalnızca belirli saatlerde indir</value>
+  </data>
+  <data name="HoursHint.Text" xml:space="preserve">
+    <value>Örneğin gece. Bilgisayarın açık olması gerekir. Durdurulursa baştan başlayacak bir indirme, saat bitse de tamamlanır.</value>
+  </data>
+  <data name="FromBox.Header" xml:space="preserve">
+    <value>Başlangıç</value>
+  </data>
+  <data name="ToBox.Header" xml:space="preserve">
+    <value>Bitiş</value>
+  </data>
+  <data name="Hours_WholeDay" xml:space="preserve">
+    <value>İki saat aynı, bu yüzden bütün gün indirir.</value>
+  </data>
+  <data name="Hours_NextDay" xml:space="preserve">
+    <value>Bitiş saati ertesi güne ait.</value>
+  </data>
+  <data name="OtherTitle.Text" xml:space="preserve">
+    <value>Diğer saatlerde</value>
+  </data>
+  <data name="NothingButton.Content" xml:space="preserve">
+    <value>Hiç indirme</value>
+  </data>
+  <data name="SlowButton.Content" xml:space="preserve">
+    <value>Yavaş indir</value>
+  </data>
+  <data name="AwakeTitle.Text" xml:space="preserve">
+    <value>İndirme varken bilgisayar uyumasın</value>
+  </data>
+  <data name="AwakeHint.Text" xml:space="preserve">
+    <value>Ekran yine kapanabilir.</value>
+  </data>
+  <data name="ThemeTitle.Text" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Theme_windows" xml:space="preserve">
+    <value>Windows ayarına uy</value>
+  </data>
+  <data name="Theme_light" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="Theme_dark" xml:space="preserve">
+    <value>Koyu</value>
+  </data>
+  <data name="LanguageTitle.Text" xml:space="preserve">
+    <value>Dil</value>
+  </data>
+  <data name="LanguageHint.Text" xml:space="preserve">
+    <value>Programı yeniden açınca değişir.</value>
+  </data>
+  <data name="Language_windows" xml:space="preserve">
+    <value>Windows diline uy</value>
+  </data>
+  <data name="Language_tr-TR" xml:space="preserve">
+    <value>Türkçe</value>
+  </data>
+  <data name="Language_en-US" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="TurnOffBox.Content" xml:space="preserve">
+    <value>Bitince kapat</value>
+  </data>
+  <data name="TurnOffBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Bütün indirmeler bitince bilgisayarı kapat</value>
+  </data>
+  <data name="TurnOffBox.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Bütün indirmeler bitince bilgisayar kapanır. Önce 60 saniye beklenir, vazgeçebilirsiniz. Yalnızca bu sefer için geçerlidir.</value>
+  </data>
+  <data name="EndingBar.Title" xml:space="preserve">
+    <value>Sürecek indirme kalmadı</value>
+  </data>
+  <data name="Ending_Message" xml:space="preserve">
+    <value>Bilgisayar {0} saniye sonra kapanacak.</value>
+  </data>
+  <data name="StayOnButton.Content" xml:space="preserve">
+    <value>Açık kalsın</value>
+  </data>
+  <data name="Status_hours" xml:space="preserve">
+    <value>Saat {0} bekleniyor</value>
+  </data>
+  <data name="HurryItem.Text" xml:space="preserve">
+    <value>Şimdi indir</value>
+  </data>
+  <data name="Switch_Search" xml:space="preserve">
+    <value>Başka kaynakta ara</value>
+  </data>
+  <data name="Switch_Searching" xml:space="preserve">
+    <value>Başka kaynakta aranıyor</value>
+  </data>
+  <data name="Switch_Title" xml:space="preserve">
+    <value>{0} üzerinden sürsün mü?</value>
+  </data>
+  <data name="Switch_Primary" xml:space="preserve">
+    <value>Oradan sürsün</value>
+  </data>
+  <data name="Switch_Same" xml:space="preserve">
+    <value>Aynı dosya {0} sitesinde de var. Bitince yine ilk sitenin verdiği özetle karşılaştırılır.</value>
+  </data>
+  <data name="Switch_Kept" xml:space="preserve">
+    <value>İnen {0} korunur.</value>
+  </data>
+  <data name="Switch_Missing" xml:space="preserve">
+    <value>{0} dosya orada bulunamadı, onlar ilk siteden beklenecek.</value>
+  </data>
+  <data name="Error_no-other-source" xml:space="preserve">
+    <value>Aynısı başka kaynakta bulunamadı.</value>
+  </data>
+  <data name="SettingsSupport.Text" xml:space="preserve">
+    <value>Destek</value>
+  </data>
+  <data name="SupportTitle.Text" xml:space="preserve">
+    <value>Gigaraft ücretsizdir</value>
+  </data>
+  <data name="SupportHint.Text" xml:space="preserve">
+    <value>İsterseniz bağışla destek olabilirsiniz. Karşılığında ek özellik verilmez. Sayfa tarayıcınızda açılır.</value>
+  </data>
+  <data name="SupportButton.Content" xml:space="preserve">
+    <value>Destek ol</value>
+  </data>
+  <data name="SettingsNotSaved" xml:space="preserve">
+    <value>Ayar kaydedilemedi. Şimdi geçerli, ama program yeniden açılınca kaybolur.</value>
+  </data>
+  <data name="Error_too-many-requests" xml:space="preserve">
+    <value>Site kısa sürede çok istek aldı ve biraz beklememizi istiyor. Birkaç dakika sonra yeniden deneyin.</value>
+  </data>
+  <data name="NotifyTitle.Text" xml:space="preserve">
+    <value>İndirme bitince veya durunca haber ver</value>
+  </data>
+  <data name="NotifyHint.Text" xml:space="preserve">
+    <value>Yalnızca pencere önde değilken. Bildirimler saatin yanından çıkar.</value>
+  </data>
+  <data name="Close_Text" xml:space="preserve">
+    <value>Pencere kapansa da indirme arka planda sürebilir. Saatin yanındaki simgeden izleyebilir, duraklatabilir veya durdurabilirsiniz.</value>
+  </data>
+  <data name="Error_not-saved" xml:space="preserve">
+    <value>Ayar kaydedilemedi, eskisi geçerli.</value>
+  </data>
+  <data name="ScopeBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Gösterilen modeller</value>
+  </data>
+  <data name="ScopeNew.Content" xml:space="preserve">
+    <value>Son 30 gün</value>
+  </data>
+  <data name="OrderLabel.Text" xml:space="preserve">
+    <value>Sıralama</value>
+  </data>
+  <data name="ClearButton.Content" xml:space="preserve">
+    <value>Süzgeçleri kaldır</value>
+  </data>
+  <data name="Order_recommended" xml:space="preserve">
+    <value>Önerilen</value>
+  </data>
+  <data name="Order_newest" xml:space="preserve">
+    <value>En yeni</value>
+  </data>
+  <data name="Order_downloads" xml:space="preserve">
+    <value>En çok indirilen</value>
+  </data>
+  <data name="Order_likes" xml:space="preserve">
+    <value>En çok beğenilen</value>
+  </data>
+  <data name="Column_newest" xml:space="preserve">
+    <value>Tarih</value>
+  </data>
+  <data name="Column_downloads" xml:space="preserve">
+    <value>İndirme</value>
+  </data>
+  <data name="Column_likes" xml:space="preserve">
+    <value>Beğeni</value>
+  </data>
+  <data name="Column_Sorted" xml:space="preserve">
+    <value>Liste buna göre sıralı</value>
+  </data>
+  <data name="DateColumn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>En yeniden başlayarak sırala</value>
+  </data>
+  <data name="DownloadsColumn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Son 30 günde en çok indirilenden başlayarak sırala</value>
+  </data>
+  <data name="LikesColumn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>En çok beğenilenden başlayarak sırala</value>
+  </data>
+  <data name="Discover_Count" xml:space="preserve">
+    <value>{0} model</value>
+  </data>
+  <data name="Discover_CountOf" xml:space="preserve">
+    <value>{1} modelden {0} tanesi</value>
+  </data>
+  <data name="Discover_First" xml:space="preserve">
+    <value>{0}: ilk sonuçlar, daha fazlası var</value>
+  </data>
+  <data name="Discover_All" xml:space="preserve">
+    <value>{0}: bütün sonuçlar</value>
+  </data>
+  <data name="Discover_Least" xml:space="preserve">
+    <value>En az {0:N0} indirmesi ve {1} beğenisi olanlar</value>
+  </data>
+  <data name="Task_text-to-3d" xml:space="preserve">
+    <value>Yazıdan 3B üretme</value>
+  </data>
+  <data name="Task_feature-extraction" xml:space="preserve">
+    <value>Metin karşılaştırma</value>
+  </data>
+  <data name="Task_sentence-similarity" xml:space="preserve">
+    <value>Metin karşılaştırma</value>
+  </data>
+  <data name="LibraryTab.Content" xml:space="preserve">
+    <value>Kitaplık</value>
+  </data>
+  <data name="LibraryTitle.Text" xml:space="preserve">
+    <value>Kitaplık</value>
+  </data>
+  <data name="LibraryOrder.Text" xml:space="preserve">
+    <value>Sıralama</value>
+  </data>
+  <data name="LibraryList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Bilgisayarınızdaki modeller</value>
+  </data>
+  <data name="LibraryEmptyTitle.Text" xml:space="preserve">
+    <value>Henüz model yok</value>
+  </data>
+  <data name="LibraryEmptyHint.Text" xml:space="preserve">
+    <value>Modeller, sayfalarından indirince burada görünür. Dosyaların sağlam olup olmadığını buradan denetleyebilirsiniz.</value>
+  </data>
+  <data name="LibraryOrder_newest" xml:space="preserve">
+    <value>Son eklenen</value>
+  </data>
+  <data name="LibraryOrder_size" xml:space="preserve">
+    <value>En büyük</value>
+  </data>
+  <data name="LibraryOrder_name" xml:space="preserve">
+    <value>Ada göre</value>
+  </data>
+  <data name="Library_Summary" xml:space="preserve">
+    <value>{0} model · {1}</value>
+  </data>
+  <data name="Library_Files" xml:space="preserve">
+    <value>{0} dosya</value>
+  </data>
+  <data name="Library_Checking" xml:space="preserve">
+    <value>Denetleniyor · {0}</value>
+  </data>
+  <data name="Library_Away" xml:space="preserve">
+    <value>{0} diski takılı değil</value>
+  </data>
+  <data name="Library_Arriving" xml:space="preserve">
+    <value>Eksik dosyalar İndirmeler listesinde</value>
+  </data>
+  <data name="Library_Missing" xml:space="preserve">
+    <value>{0} dosya eksik</value>
+  </data>
+  <data name="Library_Damaged" xml:space="preserve">
+    <value>{0} dosya bozuk</value>
+  </data>
+  <data name="Library_Gone" xml:space="preserve">
+    <value>Dosyalar klasörde yok. Silinmiş veya taşınmış olabilir</value>
+  </data>
+  <data name="Library_ToRepair" xml:space="preserve">
+    <value>onarım için {0} inecek</value>
+  </data>
+  <data name="Library_Unchecked" xml:space="preserve">
+    <value>{0} dosya denetlenmedi</value>
+  </data>
+  <data name="Library_Good" xml:space="preserve">
+    <value>Sağlam · son denetim {0}</value>
+  </data>
+  <data name="Library_Unreadable" xml:space="preserve">
+    <value>{0} dosya okunamadı, başka bir program kullanıyor olabilir</value>
+  </data>
+  <data name="Library_Check" xml:space="preserve">
+    <value>Denetle</value>
+  </data>
+  <data name="Library_Stop" xml:space="preserve">
+    <value>Denetimi durdur</value>
+  </data>
+  <data name="Library_Repair" xml:space="preserve">
+    <value>Onar</value>
+  </data>
+  <data name="LibraryCheckItem.Text" xml:space="preserve">
+    <value>Denetle</value>
+  </data>
+  <data name="LibraryPageItem.Text" xml:space="preserve">
+    <value>Model sayfasını aç</value>
+  </data>
+  <data name="LibraryForgetItem.Text" xml:space="preserve">
+    <value>Listeden çıkar (dosyalar kalır)</value>
+  </data>
+  <data name="Library_Added" xml:space="preserve">
+    <value>Eksik dosyalar İndirmeler listesine eklendi.</value>
+  </data>
+  <data name="Library_Aside" xml:space="preserve">
+    <value>Bozuk {0} dosya .bozuk adıyla klasörde duruyor, onarım bitince silebilirsiniz.</value>
+  </data>
+  <data name="Condition_good" xml:space="preserve">
+    <value>Sağlam</value>
+  </data>
+  <data name="Condition_unchecked" xml:space="preserve">
+    <value>Denetlenmedi</value>
+  </data>
+  <data name="Condition_missing" xml:space="preserve">
+    <value>Eksik</value>
+  </data>
+  <data name="Condition_damaged" xml:space="preserve">
+    <value>Bozuk</value>
+  </data>
+  <data name="Condition_arriving" xml:space="preserve">
+    <value>İndirmeler listesinde</value>
+  </data>
+  <data name="Condition_away" xml:space="preserve">
+    <value>Disk takılı değil</value>
+  </data>
+  <data name="Repair_Title" xml:space="preserve">
+    <value>Model onarılsın mı?</value>
+  </data>
+  <data name="Repair_Text" xml:space="preserve">
+    <value>{0} inecek. Sağlam dosyalara dokunulmaz. Bozuk dosya varsa silinmez, .bozuk adıyla saklanır.</value>
+  </data>
+  <data name="Repair_Primary" xml:space="preserve">
+    <value>Onar</value>
+  </data>
+  <data name="Error_version-gone" xml:space="preserve">
+    <value>Yayıncı bu dosyaları değiştirmiş veya kaldırmış. Sizdeki sürüm artık indirilemiyor.</value>
+  </data>
+  <data name="Error_disk-away" xml:space="preserve">
+    <value>Modelin bulunduğu disk takılı değil.</value>
+  </data>
+  <data name="Library_Queued" xml:space="preserve">
+    <value>Denetim sırasında bekliyor</value>
+  </data>
+  <data name="SizeColumn.Text" xml:space="preserve">
+    <value>Boyut</value>
+  </data>
+  <data name="FitBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Bilgisayarıma göre</value>
+  </data>
+  <data name="Fitting_all" xml:space="preserve">
+    <value>Her boyut</value>
+  </data>
+  <data name="Fitting_no" xml:space="preserve">
+    <value>Belleğe sığmayanları gizle</value>
+  </data>
+  <data name="Fitting_card" xml:space="preserve">
+    <value>Yalnızca karta sığanlar</value>
+  </data>
+  <data name="Fit_card" xml:space="preserve">
+    <value>Karta sığar</value>
+  </data>
+  <data name="Fit_memory" xml:space="preserve">
+    <value>RAM gerekir, yavaş olabilir</value>
+  </data>
+  <data name="Fit_no" xml:space="preserve">
+    <value>Belleğe sığmaz</value>
+  </data>
+  <data name="Size_Unknown" xml:space="preserve">
+    <value>Boyut alınamadı</value>
+  </data>
+  <data name="Machine_Size" xml:space="preserve">
+    <value>{0} GB</value>
+  </data>
+  <data name="Machine_Card" xml:space="preserve">
+    <value>{0} · {1} ekran belleği · {2} RAM</value>
+  </data>
+  <data name="Machine_NoCard" xml:space="preserve">
+    <value>Uygun ekran kartı bulunamadı · {0} RAM</value>
+  </data>
+  <data name="Machine_Estimate" xml:space="preserve">
+    <value>Tahminler yaklaşık 8.000 token uzunluğunda sohbet içindir. Bellek kullanımı programa ve ayarlara göre değişir.</value>
+  </data>
+  <data name="Discover_Fitting" xml:space="preserve">
+    <value>{1} modelden {0} tanesi · {2}</value>
+  </data>
+  <data name="Discover_FittingFirst" xml:space="preserve">
+    <value>İlk {1} sonuçtan {0} tanesi · {2}</value>
+  </data>
+  <data name="Discover_SizesBusy" xml:space="preserve">
+    <value>Site şu an daha fazla boyut vermiyor. Birkaç dakika sonra kendiliğinden yeniden denenecek.</value>
+  </data>
+  <data name="Machine_NoCardShort" xml:space="preserve">
+    <value>uygun ekran kartı bulunamadı</value>
+  </data>
+  <data name="Helper_adapter" xml:space="preserve">
+    <value>LoRA: modelin davranışını değiştiren ek. Modeli tek başına indirmek genelde yeter. Yalnızca yayıncının sayfası istiyorsa seçin.</value>
+  </data>
+  <data name="Helper_draft" xml:space="preserve">
+    <value>Hızlandırıcı: yanıtları hızlandırabilir, ama ek bellek kullanır. Yalnızca kullandığınız program destekliyorsa işe yarar.</value>
+  </data>
+  <data name="VisionOne.Text" xml:space="preserve">
+    <value>Aşağıdakiler aynı işi görür, biri yeter.</value>
+  </data>
+  <data name="Discover_NoEstimate" xml:space="preserve">
+    <value>bellek tahmini yalnızca metin modelleri için</value>
+  </data>
+  <data name="Culture" xml:space="preserve">
+    <value>tr-TR</value>
+  </data>
+  <data name="Model_DownloadsEver" xml:space="preserve">
+    <value>toplam {0} indirme</value>
+  </data>
+  <data name="CardTab.Content" xml:space="preserve">
+    <value>Ekran kartı</value>
+  </data>
+  <data name="CardTitle.Text" xml:space="preserve">
+    <value>Ekran kartı</value>
+  </data>
+  <data name="CardNone.Text" xml:space="preserve">
+    <value>Bu bilgisayarda ekran kartı bulunamadı.</value>
+  </data>
+  <data name="CardBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Kart seçin</value>
+  </data>
+  <data name="CardLoad.Text" xml:space="preserve">
+    <value>Yük</value>
+  </data>
+  <data name="CardMemory.Text" xml:space="preserve">
+    <value>Kullanılan bellek</value>
+  </data>
+  <data name="CardHeat.Text" xml:space="preserve">
+    <value>Sıcaklık</value>
+  </data>
+  <data name="CardPower.Text" xml:space="preserve">
+    <value>Güç</value>
+  </data>
+  <data name="CardSilent.Text" xml:space="preserve">
+    <value>Bu kartın sürücüsü anlık bilgi vermiyor.</value>
+  </data>
+  <data name="CardSpan.Text" xml:space="preserve">
+    <value>Eğriler son iki dakikayı gösterir. Bilgiler bu bilgisayardan çıkmaz.</value>
+  </data>
+  <data name="CardRoomHint.Text" xml:space="preserve">
+    <value>Yaklaşık 8.000 belirteçlik (token) bir sohbet için tahmindir.</value>
+  </data>
+  <data name="CardFacts.Text" xml:space="preserve">
+    <value>Kartın bilgileri</value>
+  </data>
+  <data name="CardPrograms.Text" xml:space="preserve">
+    <value>Belleği en çok kullanan programlar</value>
+  </data>
+  <data name="CardCopy.Text" xml:space="preserve">
+    <value>Kopyala</value>
+  </data>
+  <data name="Card_Copied" xml:space="preserve">
+    <value>Kopyalandı</value>
+  </data>
+  <data name="Card_Percent" xml:space="preserve">
+    <value>%{0}</value>
+  </data>
+  <data name="Card_Size" xml:space="preserve">
+    <value>{0} GB bellek</value>
+  </data>
+  <data name="Card_Driver" xml:space="preserve">
+    <value>sürücü {0}</value>
+  </data>
+  <data name="Card_Of" xml:space="preserve">
+    <value>{0} GB içinden</value>
+  </data>
+  <data name="Card_Turns" xml:space="preserve">
+    <value>Fan {0} devir/dk</value>
+  </data>
+  <data name="Card_Fan" xml:space="preserve">
+    <value>Fan {0}</value>
+  </data>
+  <data name="Card_FanOff" xml:space="preserve">
+    <value>Fan duruyor</value>
+  </data>
+  <data name="Card_Most" xml:space="preserve">
+    <value>en çok {0} W</value>
+  </data>
+  <data name="Card_PowerShare" xml:space="preserve">
+    <value>güç sınırına göre</value>
+  </data>
+  <data name="Card_Room" xml:space="preserve">
+    <value>Şu an yaklaşık {0} büyüklüğünde bir metin modeli karta sığabilir.</value>
+  </data>
+  <data name="Card_RoomNone" xml:space="preserve">
+    <value>Kartta bir metin modeli için yer kalmamış. Önce kartı kullanan programları kapatın.</value>
+  </data>
+  <data name="Card_SlowHeat" xml:space="preserve">
+    <value>Kart çok ısındığı için kendini yavaşlatıyor. Kasanın hava akışını ve fanları denetleyin.</value>
+  </data>
+  <data name="Card_SlowPower" xml:space="preserve">
+    <value>Kart güç sınırında çalışıyor. Ağır yükte bu olağandır.</value>
+  </data>
+  <data name="Card_Clocks" xml:space="preserve">
+    <value>{0} / en çok {1} MHz</value>
+  </data>
+  <data name="Card_Link" xml:space="preserve">
+    <value>{0} / en çok {1}</value>
+  </data>
+  <data name="Card_FactMemory" xml:space="preserve">
+    <value>Bellek</value>
+  </data>
+  <data name="Card_FactArchitecture" xml:space="preserve">
+    <value>Mimari</value>
+  </data>
+  <data name="Card_FactCores" xml:space="preserve">
+    <value>İşlem birimi (CUDA)</value>
+  </data>
+  <data name="Card_FactBus" xml:space="preserve">
+    <value>Bellek yolu</value>
+  </data>
+  <data name="Card_FactClock" xml:space="preserve">
+    <value>İşlemci hızı</value>
+  </data>
+  <data name="Card_FactMemoryClock" xml:space="preserve">
+    <value>Bellek hızı</value>
+  </data>
+  <data name="Card_FactLink" xml:space="preserve">
+    <value>Anakart bağlantısı</value>
+  </data>
+  <data name="Card_FactDriver" xml:space="preserve">
+    <value>Sürücü</value>
+  </data>
+  <data name="Card_FactCuda" xml:space="preserve">
+    <value>Sürücünün desteklediği CUDA</value>
+  </data>
+  <data name="Card_FactFirmware" xml:space="preserve">
+    <value>VBIOS</value>
+  </data>
+  <data name="Card_SlowSpill" xml:space="preserve">
+    <value>Kartın belleği doldu ve bir kısmı çok daha yavaş olan normal belleğe taştı. Model yavaş çalışıyorsa nedeni bu olabilir.</value>
+  </data>
+  <data name="Card_FactShared" xml:space="preserve">
+    <value>Kullandığı normal bellek</value>
+  </data>
+  <data name="App_lmstudio" xml:space="preserve">
+    <value>LM Studio</value>
+  </data>
+  <data name="App_ollama" xml:space="preserve">
+    <value>Ollama</value>
+  </data>
+  <data name="App_comfyui" xml:space="preserve">
+    <value>ComfyUI</value>
+  </data>
+  <data name="LibraryUseItem.Text" xml:space="preserve">
+    <value>Şurada kullan</value>
+  </data>
+  <data name="UseLmStudioItem.Text" xml:space="preserve">
+    <value>LM Studio</value>
+  </data>
+  <data name="UseOllamaItem.Text" xml:space="preserve">
+    <value>Ollama</value>
+  </data>
+  <data name="UseComfyItem.Text" xml:space="preserve">
+    <value>ComfyUI</value>
+  </data>
+  <data name="StopWorkButton.Content" xml:space="preserve">
+    <value>Durdur</value>
+  </data>
+  <data name="Use_Working" xml:space="preserve">
+    <value>{0} için hazırlanıyor.</value>
+  </data>
+  <data name="Use_lmstudio" xml:space="preserve">
+    <value>Model LM Studio'ya eklendi. Orada "New chat" düğmesine basın, "Pick a model" ile modeli seçip "Load Model" deyin.</value>
+  </data>
+  <data name="Use_comfyui" xml:space="preserve">
+    <value>Dosyalar ComfyUI klasörlerine eklendi. ComfyUI açıksa R tuşuyla model listesini yenileyin.</value>
+  </data>
+  <data name="Use_comfyui_gguf" xml:space="preserve">
+    <value>Dosyalar ComfyUI klasörlerine eklendi. ComfyUI .gguf dosyalarını yalnızca "ComfyUI-GGUF" eklentisi kuruluysa gösterir.</value>
+  </data>
+  <data name="Use_Ollama" xml:space="preserve">
+    <value>Model Ollama'ya eklendi: {0}. Kullanmak için PowerShell'de yazın: ollama run {1}</value>
+  </data>
+  <data name="Use_Already" xml:space="preserve">
+    <value>Bu model {0} içinde zaten var.</value>
+  </data>
+  <data name="UseCopy_Title" xml:space="preserve">
+    <value>Kopyası oluşturulsun mu?</value>
+  </data>
+  <data name="UseCopy_Text" xml:space="preserve">
+    <value>Diğer program modellerini başka bir diskte tutuyor. Model oraya kopyalanırsa {0} daha yer kaplar.</value>
+  </data>
+  <data name="UseCopy_Primary" xml:space="preserve">
+    <value>Kopyala</value>
+  </data>
+  <data name="ComfyFolder_Title" xml:space="preserve">
+    <value>ComfyUI nerede?</value>
+  </data>
+  <data name="ComfyFolder_Text" xml:space="preserve">
+    <value>ComfyUI klasörünü seçin. Bunu yalnızca bir kez sorarız, sonra Ayarlar'dan değiştirebilirsiniz.</value>
+  </data>
+  <data name="ComfyFolder_Primary" xml:space="preserve">
+    <value>Klasör seç</value>
+  </data>
+  <data name="UseKind_Title" xml:space="preserve">
+    <value>Bu dosya ne tür?</value>
+  </data>
+  <data name="UseKind_Text" xml:space="preserve">
+    <value>ComfyUI her tür için ayrı klasör kullanır. {0} dosyasının türünü seçin. Çoğu zaman modelin sitedeki sayfasında yazar.</value>
+  </data>
+  <data name="UseKind_Told" xml:space="preserve">
+    <value>ComfyUI her tür için ayrı klasör kullanır. {0} için aşağıdaki türü öneriyoruz. Farklı olduğunu biliyorsanız değiştirin.</value>
+  </data>
+  <data name="UseKind_Primary" xml:space="preserve">
+    <value>Ekle</value>
+  </data>
+  <data name="Kind_checkpoints" xml:space="preserve">
+    <value>Tam model (checkpoint)</value>
+  </data>
+  <data name="Kind_diffusion_models" xml:space="preserve">
+    <value>Yalnızca difüzyon modeli</value>
+  </data>
+  <data name="Kind_loras" xml:space="preserve">
+    <value>LoRA</value>
+  </data>
+  <data name="Kind_vae" xml:space="preserve">
+    <value>VAE</value>
+  </data>
+  <data name="Kind_text_encoders" xml:space="preserve">
+    <value>Metin kodlayıcı (text encoder)</value>
+  </data>
+  <data name="Kind_clip_vision" xml:space="preserve">
+    <value>CLIP Vision</value>
+  </data>
+  <data name="Kind_controlnet" xml:space="preserve">
+    <value>ControlNet</value>
+  </data>
+  <data name="Kind_upscale_models" xml:space="preserve">
+    <value>Görüntü büyütme modeli</value>
+  </data>
+  <data name="Error_no-lmstudio" xml:space="preserve">
+    <value>LM Studio bu bilgisayarda bulunamadı. Kurduktan sonra bir kez açın.</value>
+  </data>
+  <data name="Error_no-ollama" xml:space="preserve">
+    <value>Ollama yanıt vermiyor. Kurulu olduğundan emin olun ve Ollama'yı açın.</value>
+  </data>
+  <data name="Error_no-ollama-folder" xml:space="preserve">
+    <value>Ollama'nın modellerini nerede tuttuğu bulunamadı.</value>
+  </data>
+  <data name="Error_ollama-refused" xml:space="preserve">
+    <value>Ollama bu modeli kabul etmedi:</value>
+  </data>
+  <data name="Error_wrong-comfyui" xml:space="preserve">
+    <value>Bu klasörde ComfyUI bulunamadı. İçinde "models" klasörü olan klasörü seçin.</value>
+  </data>
+  <data name="Error_nothing-usable" xml:space="preserve">
+    <value>Bu modelde o programın kullanabileceği bir dosya yok.</value>
+  </data>
+  <data name="Error_other-file" xml:space="preserve">
+    <value>Diğer programda aynı adla başka bir dosya var. Ona dokunulmadı:</value>
+  </data>
+  <data name="Error_repair-first" xml:space="preserve">
+    <value>Modelin eksik veya bozuk dosyası var. Önce onarın.</value>
+  </data>
+  <data name="Error_still-arriving" xml:space="preserve">
+    <value>Bu modelin dosyaları hâlâ iniyor. Bitince yeniden deneyin.</value>
+  </data>
+  <data name="NewerButton.Content" xml:space="preserve">
+    <value>Yeni sürüm var mı?</value>
+  </data>
+  <data name="Newer_Working" xml:space="preserve">
+    <value>Siteye soruluyor: {0} / {1}</value>
+  </data>
+  <data name="Newer_Found" xml:space="preserve">
+    <value>Yeni sürümü olan model sayısı: {0}</value>
+  </data>
+  <data name="Newer_None" xml:space="preserve">
+    <value>Modelleriniz güncel.</value>
+  </data>
+  <data name="Newer_Failed" xml:space="preserve">
+    <value>Sorulamayan: {0}</value>
+  </data>
+  <data name="Library_Newer" xml:space="preserve">
+    <value>Yeni sürüm var ({0})</value>
+  </data>
+  <data name="Library_Update" xml:space="preserve">
+    <value>Güncelle</value>
+  </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>Yeni sürüm indirilsin mi?</value>
+  </data>
+  <data name="Update_Text" xml:space="preserve">
+    <value>Yalnızca değişen dosyalar iner: {0}. Eski dosyalar silinmez, yanında .eski ekiyle kalır. Beğenirseniz eskileri menüden silebilirsiniz.</value>
+  </data>
+  <data name="Update_Primary" xml:space="preserve">
+    <value>İndir</value>
+  </data>
+  <data name="Update_Added" xml:space="preserve">
+    <value>Yeni sürüm İndirmeler sayfasında iniyor.</value>
+  </data>
+  <data name="Library_DeleteAside" xml:space="preserve">
+    <value>Eski ve bozuk dosyaları sil ({0})</value>
+  </data>
+  <data name="LibraryDeleteItem.Text" xml:space="preserve">
+    <value>Dosyaları sil…</value>
+  </data>
+  <data name="Delete_Title" xml:space="preserve">
+    <value>Model silinsin mi?</value>
+  </data>
+  <data name="Delete_Text" xml:space="preserve">
+    <value>{0}: {1} dosya, {2}. Dosyalar Geri Dönüşüm Kutusu'na taşınır. Yer, kutuyu boşaltınca açılır.</value>
+  </data>
+  <data name="Delete_Primary" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="Delete_Shared" xml:space="preserve">
+    <value>Bu model başka bir programda da kullanılıyor. Orada çalışmaya devam eder, ama oradan da silinene kadar yer açılmaz.</value>
+  </data>
+  <data name="Delete_Failed" xml:space="preserve">
+    <value>Bazı dosyalar silinemedi. Başka bir program kullanıyor olabilir.</value>
+  </data>
+  <data name="Delete_Done" xml:space="preserve">
+    <value>Geri Dönüşüm Kutusu'na taşındı.</value>
+  </data>
+  <data name="DeleteAside_Title" xml:space="preserve">
+    <value>Eski dosyalar silinsin mi?</value>
+  </data>
+  <data name="DeleteAside_Text" xml:space="preserve">
+    <value>{0}: {1} eski veya bozuk dosya, {2}. Modelin şimdiki dosyaları kalır. Silinenler Geri Dönüşüm Kutusu'na taşınır.</value>
+  </data>
+  <data name="DeleteAside_Primary" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="Summary_Found" xml:space="preserve">
+    <value>{0} bilgisayarınızda var, inmeyecek</value>
+  </data>
+  <data name="Summary_Comparing" xml:space="preserve">
+    <value>Bilgisayarınızdaki dosya karşılaştırılıyor: {0}</value>
+  </data>
+  <data name="ReportModelButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Bu modeli bildir</value>
+  </data>
+  <data name="ReportModelText.Text" xml:space="preserve">
+    <value>Bildir</value>
+  </data>
+  <data name="ReportItem.Text" xml:space="preserve">
+    <value>Sorunu bildir…</value>
+  </data>
+  <data name="ShowInLibraryItem.Text" xml:space="preserve">
+    <value>Kitaplıkta göster</value>
+  </data>
+  <data name="SettingsHelp.Text" xml:space="preserve">
+    <value>Yardım</value>
+  </data>
+  <data name="ReportTitle.Text" xml:space="preserve">
+    <value>Sorun bildir</value>
+  </data>
+  <data name="ReportHint.Text" xml:space="preserve">
+    <value>Ne gönderileceğini önce siz görürsünüz.</value>
+  </data>
+  <data name="ReportButton.Content" xml:space="preserve">
+    <value>Bildir…</value>
+  </data>
+  <data name="Report_Title" xml:space="preserve">
+    <value>Sorun bildir</value>
+  </data>
+  <data name="Report_Text" xml:space="preserve">
+    <value>Gönderilecek her şey aşağıda. İstediğinizi silebilir veya ekleyebilirsiniz. Program kendiliğinden hiçbir şey göndermez, e-postayı siz gönderirsiniz.</value>
+  </data>
+  <data name="Report_Primary" xml:space="preserve">
+    <value>E-posta yaz</value>
+  </data>
+  <data name="Report_Copy" xml:space="preserve">
+    <value>Kopyala</value>
+  </data>
+  <data name="Report_Download" xml:space="preserve">
+    <value>İndirirken ne oldu?</value>
+  </data>
+  <data name="Report_Model" xml:space="preserve">
+    <value>Bu modelde sorun nedir?</value>
+  </data>
+  <data name="Report_General" xml:space="preserve">
+    <value>Ne oldu, ne olmasını beklerdiniz?</value>
+  </data>
+  <data name="Report_Error" xml:space="preserve">
+    <value>Hata</value>
+  </data>
+  <data name="Report_Site" xml:space="preserve">
+    <value>Site</value>
+  </data>
+  <data name="Report_Size" xml:space="preserve">
+    <value>İnen</value>
+  </data>
+  <data name="Report_Repo" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="SettingsPrograms.Text" xml:space="preserve">
+    <value>Diğer programlar</value>
+  </data>
+  <data name="ProgramsHint.Text" xml:space="preserve">
+    <value>Bir model bu klasörlerde zaten varsa yeniden indirilmez. Klasörler yalnızca okunur, bilgisi bilgisayarınızdan çıkmaz.</value>
+  </data>
+  <data name="Programs_Missing" xml:space="preserve">
+    <value>Bulunamadı</value>
+  </data>
+  <data name="Programs_Unknown" xml:space="preserve">
+    <value>Klasörü henüz seçilmedi</value>
+  </data>
+  <data name="Programs_Choose" xml:space="preserve">
+    <value>Seç</value>
+  </data>
+  <data name="Programs_Folder" xml:space="preserve">
+    <value>Ek klasör</value>
+  </data>
+  <data name="Programs_Remove" xml:space="preserve">
+    <value>Listeden çıkar</value>
+  </data>
+  <data name="Programs_More" xml:space="preserve">
+    <value>Başka bir klasör</value>
+  </data>
+  <data name="Programs_MoreHint" xml:space="preserve">
+    <value>Modellerinizi elle koyduğunuz klasörü ekleyebilirsiniz</value>
+  </data>
+  <data name="Programs_Add" xml:space="preserve">
+    <value>Ekle</value>
+  </data>
+  <data name="ManyButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Birden çok bağlantı ekle</value>
+  </data>
+  <data name="ManyButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Birden çok bağlantı ekle</value>
+  </data>
+  <data name="Many_Title" xml:space="preserve">
+    <value>Birden çok bağlantı</value>
+  </data>
+  <data name="Many_Text" xml:space="preserve">
+    <value>Her satıra bir bağlantı yapıştırın.</value>
+  </data>
+  <data name="Many_Placeholder" xml:space="preserve">
+    <value>https://…</value>
+  </data>
+  <data name="Many_Primary" xml:space="preserve">
+    <value>İndir</value>
+  </data>
+  <data name="Many_Count" xml:space="preserve">
+    <value>Bulunan bağlantı: {0}</value>
+  </data>
+  <data name="Many_TooMany" xml:space="preserve">
+    <value>Bir seferde en fazla {0} bağlantı eklenebilir.</value>
+  </data>
+  <data name="Many_Added" xml:space="preserve">
+    <value>Eklenen: {0}.</value>
+  </data>
+  <data name="Many_Known" xml:space="preserve">
+    <value>Zaten listede olan: {0}.</value>
+  </data>
+  <data name="Many_Models" xml:space="preserve">
+    <value>Model sayfası olan: {0}. Hangi dosyaların ineceğini seçmek için bunları tek tek yapıştırın.</value>
+  </data>
+  <data name="Many_Failed" xml:space="preserve">
+    <value>Eklenemeyen: {0}. Bunlar aynı düğmenin altında duruyor.</value>
+  </data>
+  <data name="Report_Paste" xml:space="preserve">
+    <value>Bildirim metni uzun olduğu için panoya kopyalandı. Buraya yapıştırın (Ctrl+V).</value>
+  </data>
+  <data name="Error_ollama-remote" xml:space="preserve">
+    <value>Ollama başka bir bilgisayara ayarlı. Model yalnızca bu bilgisayardaki Ollama'ya eklenebilir.</value>
+  </data>
+  <data name="Error_rearranged" xml:space="preserve">
+    <value>Yayıncı bu modelin dosyalarını yeniden düzenlemiş. Modelin sayfasını açıp yeni dosyaları oradan seçin.</value>
+  </data>
+  <data name="SignIn_Title" xml:space="preserve">
+    <value>Hugging Face girişi</value>
+  </data>
+  <data name="SignIn_Text" xml:space="preserve">
+    <value>Bazı modelleri yayıncı yalnızca giriş yapanlara verir. Bunun için sitede bir giriş anahtarı oluşturup buraya yapıştırın. Hesabınız yoksa önce sitede hesap açın.</value>
+  </data>
+  <data name="SignIn_Create" xml:space="preserve">
+    <value>Sitede anahtar oluştur</value>
+  </data>
+  <data name="SignIn_Key" xml:space="preserve">
+    <value>Giriş anahtarı</value>
+  </data>
+  <data name="SignIn_Hint" xml:space="preserve">
+    <value>Anahtarı Windows şifreli olarak saklar. Yalnızca huggingface.co adresine, yalnızca giriş isteyen dosyalar için gönderilir. Açılan sayfada yetki seçiliyse bir şey değiştirmeden "Create token" düğmesine basın. Değilse yalnızca "gated" depoları okuma yetkisini seçin.</value>
+  </data>
+  <data name="SignIn_Primary" xml:space="preserve">
+    <value>Giriş yap</value>
+  </data>
+  <data name="SignIn_Done" xml:space="preserve">
+    <value>{0} olarak giriş yapıldı.</value>
+  </data>
+  <data name="SignIn_CanWrite" xml:space="preserve">
+    <value>Bu anahtar hesabınızda değişiklik de yapabilir. Yalnızca okuyabilen bir anahtar daha güvenlidir.</value>
+  </data>
+  <data name="Next_SignIn" xml:space="preserve">
+    <value>Giriş yap</value>
+  </data>
+  <data name="SettingsAccount.Text" xml:space="preserve">
+    <value>Hesap</value>
+  </data>
+  <data name="Account_None" xml:space="preserve">
+    <value>Giriş yapılmadı. Yalnızca giriş isteyen modeller için gerekir.</value>
+  </data>
+  <data name="Account_Name" xml:space="preserve">
+    <value>{0} olarak giriş yapıldı</value>
+  </data>
+  <data name="Account_SignIn" xml:space="preserve">
+    <value>Giriş yap…</value>
+  </data>
+  <data name="Account_SignOut" xml:space="preserve">
+    <value>Çıkış yap</value>
+  </data>
+  <data name="TermsButton.Content" xml:space="preserve">
+    <value>Modelin sayfasını aç</value>
+  </data>
+  <data name="KeyButton.Content" xml:space="preserve">
+    <value>Giriş anahtarı ekle</value>
+  </data>
+  <data name="LookAgainButton.Content" xml:space="preserve">
+    <value>Yeniden denetle</value>
+  </data>
+  <data name="Gate_login-needed" xml:space="preserve">
+    <value>Bu modeli yayıncısı yalnızca giriş yapıp koşullarını kabul edenlere veriyor. Önce modelin sayfasında koşulları kabul edin, sonra giriş anahtarınızı ekleyin. Site, adınızı ve e-postanızı yayıncıyla paylaşabilir.</value>
+  </data>
+  <data name="Gate_login-refused" xml:space="preserve">
+    <value>Hugging Face giriş anahtarınızı kabul etmedi. Silinmiş veya süresi dolmuş olabilir.</value>
+  </data>
+  <data name="Gate_not-admitted" xml:space="preserve">
+    <value>Bu model için henüz izniniz yok. Modelin sayfasında koşulları kabul edin.</value>
+  </data>
+  <data name="Gate_ByHand" xml:space="preserve">
+    <value>Onay yayıncıya bağlı: hemen de gelebilir, günler de sürebilir.</value>
+  </data>
+  <data name="Gate_unsupported" xml:space="preserve">
+    <value>Bu sitede giriş isteyen modeller henüz desteklenmiyor.</value>
+  </data>
+  <data name="Error_login-needed" xml:space="preserve">
+    <value>Bu model Hugging Face girişi istiyor.</value>
+  </data>
+  <data name="Error_login-refused" xml:space="preserve">
+    <value>Hugging Face bu giriş anahtarını kabul etmedi.</value>
+  </data>
+  <data name="Error_login-too-little" xml:space="preserve">
+    <value>Bu anahtarın giriş isteyen modelleri okuma yetkisi yok. "Gated" depoları okuyabilen bir anahtar oluşturun.</value>
+  </data>
+  <data name="Error_login-mirror" xml:space="preserve">
+    <value>Program Hugging Face yerine başka bir adrese ayarlı. Anahtarınız oraya gönderilmez.</value>
+  </data>
+  <data name="Error_not-admitted" xml:space="preserve">
+    <value>Bu model için izniniz yok. Modelin sayfasında koşulları kabul edin, sonra yeniden deneyin.</value>
+  </data>
+  <data name="TooMuch_Title" xml:space="preserve">
+    <value>Bu anahtarın yetkisi gereğinden fazla</value>
+  </data>
+  <data name="TooMuch_Primary" xml:space="preserve">
+    <value>Anahtarlarımı aç</value>
+  </data>
+  <data name="TooMuch_Keep" xml:space="preserve">
+    <value>Bunu kullan</value>
+  </data>
+  <data name="Gate_admitted" xml:space="preserve">
+    <value>Hugging Face'te bu model için izniniz var, indirebilirsiniz.</value>
+  </data>
+  <data name="Files_Needed" xml:space="preserve">
+    <value>Bu model için gereken dosyalar seçildi. Yalnızca sayfada gösterilen açıklama ve görseller seçilmedi.</value>
+  </data>
+  <data name="Files_Several" xml:space="preserve">
+    <value>Bu sayfada birden çok biçim veya parça var, genelde hepsi gerekmez. Hangisini kullanacağınız modelin sitedeki sayfasında yazar.</value>
+  </data>
+  <data name="GuideButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Nasıl kullanılır?</value>
+  </data>
+  <data name="GuideButtonText.Text" xml:space="preserve">
+    <value>Nasıl kullanılır?</value>
+  </data>
+  <data name="Next_Guide" xml:space="preserve">
+    <value>Kullan</value>
+  </data>
+  <data name="GuideTip" xml:space="preserve">
+    <value>Hangi programla, nasıl kullanılır?</value>
+  </data>
+  <data name="Way_chat" xml:space="preserve">
+    <value>LM Studio veya Ollama ile kullanılır.</value>
+  </data>
+  <data name="Way_comfy" xml:space="preserve">
+    <value>ComfyUI ile kullanılır.</value>
+  </data>
+  <data name="Way_comfy-gguf" xml:space="preserve">
+    <value>ComfyUI ile kullanılır, bir eklenti gerekir.</value>
+  </data>
+  <data name="Way_mac" xml:space="preserve">
+    <value>Bu sürüm Mac bilgisayarlar içindir.</value>
+  </data>
+  <data name="Way_code-chat" xml:space="preserve">
+    <value>Programcılar için bir biçim. Sohbet için GGUF sürümü daha uygun.</value>
+  </data>
+  <data name="Way_code" xml:space="preserve">
+    <value>Programcılar için bir model, Python ile kullanılır.</value>
+  </data>
+  <data name="Way_addon" xml:space="preserve">
+    <value>Tek başına çalışmaz, başka bir modele ektir.</value>
+  </data>
+  <data name="Way_data" xml:space="preserve">
+    <value>Bu bir veri setidir, model değildir.</value>
+  </data>
+  <data name="Way_special" xml:space="preserve">
+    <value>Nasıl kullanıldığı yayıncının sayfasında yazar.</value>
+  </data>
+  <data name="Guide_Title" xml:space="preserve">
+    <value>{0}: nasıl kullanılır?</value>
+  </data>
+  <data name="Guide_Primary" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Guide_Close" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="Guide_chat" xml:space="preserve">
+    <value>Bu bir sohbet modeli. Tek başına açılmaz, bir programın içinde çalışır. Aşağıdakilerden biri yeterli. Hangisini seçeceğinizi bilmiyorsanız LM Studio daha kolaydır.</value>
+  </data>
+  <data name="Guide_comfy" xml:space="preserve">
+    <value>Bu model görüntü veya video üretimi içindir ve ComfyUI programında çalışır. Çoğu model ayrıca "VAE" ve "metin kodlayıcı" dosyaları da ister. Hangileri gerektiği modelin sitedeki sayfasında yazar.</value>
+  </data>
+  <data name="Guide_comfy-gguf" xml:space="preserve">
+    <value>Bu model görüntü veya video üretimi içindir. ComfyUI bu biçimi (GGUF) yalnızca "ComfyUI-GGUF" eklentisiyle açar. Çoğu model ayrıca "VAE" ve "metin kodlayıcı" dosyaları da ister. Hangileri gerektiği modelin sitedeki sayfasında yazar.</value>
+  </data>
+  <data name="Guide_mac-chat" xml:space="preserve">
+    <value>Bu sürüm (MLX) Apple işlemcili Mac bilgisayarlar için hazırlanmış. Windows'ta kullanmak için aynı modelin GGUF sürümünü indirin. Onu LM Studio ve Ollama açar.</value>
+  </data>
+  <data name="Guide_code-chat" xml:space="preserve">
+    <value>Bu dosyalar modelin asıl, programcılara yönelik biçimidir. Python'da "Transformers" gibi kütüphanelerle kullanılır.
+
+Yalnızca sohbet etmek istiyorsanız aynı modelin GGUF sürümünü indirin. Onu LM Studio ve Ollama doğrudan açar.</value>
+  </data>
+  <data name="Guide_code" xml:space="preserve">
+    <value>Bu model programcılar içindir ve genelde Python'da kullanılır. Gereken kütüphane ve örnek kod modelin sitedeki sayfasında yazar.</value>
+  </data>
+  <data name="Guide_addon" xml:space="preserve">
+    <value>Bu bir ek (LoRA). Başka bir modelin davranışını değiştirir ve tek başına çalışmaz. Hangi modelle kullanılacağı sitedeki sayfasında yazar.</value>
+  </data>
+  <data name="Guide_data" xml:space="preserve">
+    <value>Bu bir veri setidir. Model eğitmek veya incelemek için kullanılır, sohbet programlarında açılmaz.</value>
+  </data>
+  <data name="Guide_special" xml:space="preserve">
+    <value>Bu model için hangi programın gerektiği dosyalarından anlaşılmıyor. Yayıncı bunu modelin sitedeki sayfasında yazar.</value>
+  </data>
+  <data name="Guide_FindGguf" xml:space="preserve">
+    <value>GGUF sürümünü ara</value>
+  </data>
+  <data name="Guide_mac" xml:space="preserve">
+    <value>Bu sürüm (MLX) Apple işlemcili Mac bilgisayarlar için hazırlanmış. Windows'ta kullanılabilecek bir sürüm varsa modelin sitedeki sayfasında yazar.</value>
+  </data>
+  <data name="Guide_Page" xml:space="preserve">
+    <value>Modelin sitedeki sayfasını aç</value>
+  </data>
+  <data name="Guide_Installed" xml:space="preserve">
+    <value>Bu bilgisayarda kurulu</value>
+  </data>
+  <data name="Guide_NotInstalled" xml:space="preserve">
+    <value>Bu bilgisayarda bulunamadı</value>
+  </data>
+  <data name="Guide_Unknown" xml:space="preserve">
+    <value>Klasörü henüz seçilmedi</value>
+  </data>
+  <data name="Guide_Install" xml:space="preserve">
+    <value>{0} kurulu değilse önce onu kurun.</value>
+  </data>
+  <data name="Guide_Add" xml:space="preserve">
+    <value>Buradaki "{0} programına ekle" düğmesine basın.</value>
+  </data>
+  <data name="Guide_Get" xml:space="preserve">
+    <value>Modeli indirin. Bitince "Kullan" düğmesiyle {0} programına ekleyin.</value>
+  </data>
+  <data name="Guide_AddButton" xml:space="preserve">
+    <value>{0} programına ekle</value>
+  </data>
+  <data name="Guide_Download" xml:space="preserve">
+    <value>{0} sitesini aç</value>
+  </data>
+  <data name="Guide_lmstudio_open" xml:space="preserve">
+    <value>LM Studio'yu açın. "Chat" bölümünde "New chat" düğmesine basın.</value>
+  </data>
+  <data name="Guide_lmstudio_use" xml:space="preserve">
+    <value>Yazı kutusunun altındaki "Pick a model" düğmesinden bu modeli seçin. Açılan pencerede "Load Model" düğmesine basıp yazmaya başlayın.</value>
+  </data>
+  <data name="Guide_ollama_open" xml:space="preserve">
+    <value>Başlat menüsünden PowerShell'i açın.</value>
+  </data>
+  <data name="Guide_ollama_use" xml:space="preserve">
+    <value>Ekleme bitince gösterilen "ollama run" komutunu yazın. Çıkmak için /⁠bye yazılır.</value>
+  </data>
+  <data name="Guide_comfyui_open" xml:space="preserve">
+    <value>ComfyUI'yi açın. Zaten açıksa R tuşuyla model listesini yenileyin.</value>
+  </data>
+  <data name="Guide_comfyui_use" xml:space="preserve">
+    <value>Soldaki "Şablonlar" (Templates) bölümünde modelin adını arayın ve şablonunu açın. Model kutusunda bu dosyayı seçip "Çalıştır" (Run) düğmesine basın. Uygun şablon yoksa modelin sitedeki sayfasında örnek iş akışı arayın.</value>
+  </data>
+  <data name="Guide_AddLater" xml:space="preserve">
+    <value>Sonra bu pencereyi yeniden açın. Burada çıkan "{0} programına ekle" düğmesine basın.</value>
+  </data>
+  <data name="Use_Copy" xml:space="preserve">
+    <value>Komutu kopyala</value>
+  </data>
+  <data name="Use_Copied" xml:space="preserve">
+    <value>Kopyalandı</value>
+  </data>
+  <data name="Guide_Unchecked" xml:space="preserve">
+    <value>Kurulu olup olmadığı denetlenemedi</value>
+  </data>
+  <data name="Way_mac-chat" xml:space="preserve">
+    <value>Bu sürüm Mac bilgisayarlar içindir.</value>
+  </data>
+  <data name="Way_comfy-addon" xml:space="preserve">
+    <value>ComfyUI ile kullanılır, başka bir görüntü modeline ektir.</value>
+  </data>
+  <data name="Guide_comfy-addon" xml:space="preserve">
+    <value>Bu bir ek (LoRA). Bir görüntü veya video modelinin sonuçlarını değiştirir ve tek başına çalışmaz. Önce asıl modeli indirip ComfyUI'ye ekleyin. Hangi model olduğu sitedeki sayfasında yazar.</value>
+  </data>
+</root>

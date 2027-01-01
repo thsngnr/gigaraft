@@ -1,0 +1,1682 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppName" xml:space="preserve">
+    <value>Gigaraft</value>
+  </data>
+  <data name="LinkBox.PlaceholderText" xml:space="preserve">
+    <value>Paste the link to a file or a model</value>
+  </data>
+  <data name="LinkBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Download link</value>
+  </data>
+  <data name="AddButton.Content" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="FolderLabel.Text" xml:space="preserve">
+    <value>Save to</value>
+  </data>
+  <data name="FolderButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Change where files are saved</value>
+  </data>
+  <data name="AgainButton.Content" xml:space="preserve">
+    <value>Download anyway</value>
+  </data>
+  <data name="DownloadList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Downloads</value>
+  </data>
+  <data name="EmptyTitle.Text" xml:space="preserve">
+    <value>No downloads yet</value>
+  </data>
+  <data name="EmptyHint.Text" xml:space="preserve">
+    <value>Paste the link to a file above. It continues where it stopped, even after a lost connection or a restart.</value>
+  </data>
+  <data name="OpenFolderItem.Text" xml:space="preserve">
+    <value>Open folder</value>
+  </data>
+  <data name="RemoveFromList" xml:space="preserve">
+    <value>Remove from list (keeps the file)</value>
+  </data>
+  <data name="CancelDownload" xml:space="preserve">
+    <value>Cancel download</value>
+  </data>
+  <data name="More" xml:space="preserve">
+    <value>More options: {0}</value>
+  </data>
+  <data name="Next_Pause" xml:space="preserve">
+    <value>Pause</value>
+  </data>
+  <data name="Next_Resume" xml:space="preserve">
+    <value>Resume</value>
+  </data>
+  <data name="Next_Retry" xml:space="preserve">
+    <value>Try again</value>
+  </data>
+  <data name="Next_Restart" xml:space="preserve">
+    <value>Start over</value>
+  </data>
+  <data name="Next_NewLink" xml:space="preserve">
+    <value>Enter new link</value>
+  </data>
+  <data name="Next_ShowFile" xml:space="preserve">
+    <value>Show in folder</value>
+  </data>
+  <data name="Status_connecting" xml:space="preserve">
+    <value>Waiting for the connection</value>
+  </data>
+  <data name="Status_waiting" xml:space="preserve">
+    <value>Waiting</value>
+  </data>
+  <data name="Status_paused" xml:space="preserve">
+    <value>Paused</value>
+  </data>
+  <data name="Status_completed" xml:space="preserve">
+    <value>Finished</value>
+  </data>
+  <data name="Status_finalizing" xml:space="preserve">
+    <value>Downloaded, finishing the file</value>
+  </data>
+  <data name="RetriesSoon" xml:space="preserve">
+    <value>It will be tried again automatically.</value>
+  </data>
+  <data name="Percent" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="Connecting" xml:space="preserve">
+    <value>waiting for the connection</value>
+  </data>
+  <data name="PerSecond" xml:space="preserve">
+    <value>{0}/s</value>
+  </data>
+  <data name="Left" xml:space="preserve">
+    <value>{0} left</value>
+  </data>
+  <data name="Seconds" xml:space="preserve">
+    <value>{0} sec</value>
+  </data>
+  <data name="Minutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="Hours" xml:space="preserve">
+    <value>{0} h {1} min</value>
+  </data>
+  <data name="Days" xml:space="preserve">
+    <value>more than {0} days</value>
+  </data>
+  <data name="Duplicate" xml:space="preserve">
+    <value>This file is already in your list.</value>
+  </data>
+  <data name="Reconnecting" xml:space="preserve">
+    <value>Connecting to the download engine. Your downloads are safe.</value>
+  </data>
+  <data name="ListProblem" xml:space="preserve">
+    <value>The download list could not be opened. {0}</value>
+  </data>
+  <data name="FileGone" xml:space="preserve">
+    <value>The file has been moved or deleted.</value>
+  </data>
+  <data name="FolderGone" xml:space="preserve">
+    <value>The folder was not found.</value>
+  </data>
+  <data name="QuitFailed" xml:space="preserve">
+    <value>The engine did not answer, so the downloads could not be stopped. Try again in a moment.</value>
+  </data>
+  <data name="GoBack" xml:space="preserve">
+    <value>Go back</value>
+  </data>
+  <data name="PauseLoses_Title" xml:space="preserve">
+    <value>Pause anyway?</value>
+  </data>
+  <data name="PauseLoses_Text" xml:space="preserve">
+    <value>This site cannot continue a download. When you resume, the {0} received so far will be downloaded again.</value>
+  </data>
+  <data name="PauseLoses_Primary" xml:space="preserve">
+    <value>Pause</value>
+  </data>
+  <data name="Cancel_Title" xml:space="preserve">
+    <value>Cancel this download?</value>
+  </data>
+  <data name="Cancel_Text" xml:space="preserve">
+    <value>The {0} received so far will be deleted.</value>
+  </data>
+  <data name="Cancel_Primary" xml:space="preserve">
+    <value>Cancel and delete</value>
+  </data>
+  <data name="Close_Title" xml:space="preserve">
+    <value>Downloads are still running</value>
+  </data>
+  <data name="Close_Primary" xml:space="preserve">
+    <value>Continue in background</value>
+  </data>
+  <data name="Close_Secondary" xml:space="preserve">
+    <value>Stop and exit</value>
+  </data>
+  <data name="NewLink_Title" xml:space="preserve">
+    <value>Enter a new link</value>
+  </data>
+  <data name="NewLink_Text" xml:space="preserve">
+    <value>The link has expired. Copy the download link from the site again and paste it here. What has arrived is kept.</value>
+  </data>
+  <data name="NewLink_Placeholder" xml:space="preserve">
+    <value>New link</value>
+  </data>
+  <data name="NewLink_Primary" xml:space="preserve">
+    <value>Continue</value>
+  </data>
+  <data name="Error_network" xml:space="preserve">
+    <value>No connection. Check your internet.</value>
+  </data>
+  <data name="Error_access-denied" xml:space="preserve">
+    <value>The site does not allow this file. You may need to sign in.</value>
+  </data>
+  <data name="Error_link-expired" xml:space="preserve">
+    <value>The link has expired. Your progress is kept and continues with a new link.</value>
+  </data>
+  <data name="Error_not-found" xml:space="preserve">
+    <value>The site does not have this file.</value>
+  </data>
+  <data name="Error_remote-changed" xml:space="preserve">
+    <value>The file on the site has changed. It has to be downloaded again.</value>
+  </data>
+  <data name="Error_server" xml:space="preserve">
+    <value>The site is not responding properly. Try again in a while.</value>
+  </data>
+  <data name="Error_protocol" xml:space="preserve">
+    <value>The site gave an unexpected answer.</value>
+  </data>
+  <data name="Error_disk-full" xml:space="preserve">
+    <value>There is not enough disk space. Free some space and try again. Your progress is kept.</value>
+  </data>
+  <data name="Error_disk" xml:space="preserve">
+    <value>The file could not be saved. Check that the folder is accessible.</value>
+  </data>
+  <data name="Error_hash-mismatch" xml:space="preserve">
+    <value>The file arrived damaged. It has to be downloaded again.</value>
+  </data>
+  <data name="Error_invalid-input" xml:space="preserve">
+    <value>This cannot be done right now.</value>
+  </data>
+  <data name="Error_link" xml:space="preserve">
+    <value>This is not a valid link. It has to begin with http or https.</value>
+  </data>
+  <data name="Error_version" xml:space="preserve">
+    <value>The program was updated but the old engine is still running. Open the program again when the downloads are done.</value>
+  </data>
+  <data name="Error_disconnected" xml:space="preserve">
+    <value>The download engine cannot be reached. Try again in a moment.</value>
+  </data>
+  <data name="Error_internal" xml:space="preserve">
+    <value>Something unexpected went wrong.</value>
+  </data>
+  <data name="DownloadsTab.Content" xml:space="preserve">
+    <value>Downloads</value>
+  </data>
+  <data name="DiscoverTab.Content" xml:space="preserve">
+    <value>Discover</value>
+  </data>
+  <data name="SearchBox.PlaceholderText" xml:space="preserve">
+    <value>Search models</value>
+  </data>
+  <data name="SearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Search models</value>
+  </data>
+  <data name="CategoryAll.Content" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="CategoryText.Content" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="CategoryImage.Content" xml:space="preserve">
+    <value>Images</value>
+  </data>
+  <data name="CategoryAudio.Content" xml:space="preserve">
+    <value>Audio</value>
+  </data>
+  <data name="CategoryVideo.Content" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="GgufBox.Content" xml:space="preserve">
+    <value>GGUF only</value>
+  </data>
+  <data name="GgufBox.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>GGUF is the file type that programs such as LM Studio and Ollama use.</value>
+  </data>
+  <data name="TryAgainButton.Content" xml:space="preserve">
+    <value>Try again</value>
+  </data>
+  <data name="ModelList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Models</value>
+  </data>
+  <data name="Discover_NewSource" xml:space="preserve">
+    <value>List of {0}</value>
+  </data>
+  <data name="Discover_Nothing" xml:space="preserve">
+    <value>No model matches. Check the spelling or remove the filters.</value>
+  </data>
+  <data name="Discover_NoList" xml:space="preserve">
+    <value>The list of new models is not available right now. You can search above.</value>
+  </data>
+  <data name="Model_Downloads" xml:space="preserve">
+    <value>{0} downloads in 30 days</value>
+  </data>
+  <data name="Model_Likes" xml:space="preserve">
+    <value>{0} likes</value>
+  </data>
+  <data name="Model_GgufFrom" xml:space="preserve">
+    <value>GGUF: {0}</value>
+  </data>
+  <data name="Model_Pick" xml:space="preserve">
+    <value>Our pick</value>
+  </data>
+  <data name="Model_Login" xml:space="preserve">
+    <value>Needs sign-in</value>
+  </data>
+  <data name="Model_License" xml:space="preserve">
+    <value>license: {0}</value>
+  </data>
+  <data name="Count_Thousand" xml:space="preserve">
+    <value>{0}K</value>
+  </data>
+  <data name="Count_Million" xml:space="preserve">
+    <value>{0}M</value>
+  </data>
+  <data name="BackButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="ChoicesView.Text" xml:space="preserve">
+    <value>Choices</value>
+  </data>
+  <data name="FilesView.Text" xml:space="preserve">
+    <value>All files</value>
+  </data>
+  <data name="ChoiceList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Model choices</value>
+  </data>
+  <data name="FileList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Files</value>
+  </data>
+  <data name="AllBox.Content" xml:space="preserve">
+    <value>Select all</value>
+  </data>
+  <data name="VisionTitle.Text" xml:space="preserve">
+    <value>Picture support</value>
+  </data>
+  <data name="VisionHint.Text" xml:space="preserve">
+    <value>An extra file the model needs to understand pictures. Remove the tick if you only use text.</value>
+  </data>
+  <data name="HelperPanel.Header" xml:space="preserve">
+    <value>Other helper files</value>
+  </data>
+  <data name="HelperHint.Text" xml:space="preserve">
+    <value>These are optional. The model usually works without them, but they do not work without the model.</value>
+  </data>
+  <data name="Choices_Hint" xml:space="preserve">
+    <value>These are all the same model. Smaller ones take less space, larger ones answer better.</value>
+  </data>
+  <data name="Choices_Suggested" xml:space="preserve">
+    <value>These are all the same model. Smaller ones take less space, larger ones answer better. A medium one is selected, and you can change it.</value>
+  </data>
+  <data name="Choices_One" xml:space="preserve">
+    <value>This page has only one choice.</value>
+  </data>
+  <data name="Choices_Several" xml:space="preserve">
+    <value>This page has more than one model. Choose the one you want.</value>
+  </data>
+  <data name="Choice_Present" xml:space="preserve">
+    <value>You already have this</value>
+  </data>
+  <data name="Choice_Unverified" xml:space="preserve">
+    <value>The folder has a file of the same size, which is checked before downloading</value>
+  </data>
+  <data name="Choice_Elsewhere" xml:space="preserve">
+    <value>Already on this computer, not downloaded again</value>
+  </data>
+  <data name="Choice_Incomplete" xml:space="preserve">
+    <value>Parts of this choice are missing on the site, so it cannot be downloaded.</value>
+  </data>
+  <data name="Choice_Parts" xml:space="preserve">
+    <value>{0} parts, downloaded together</value>
+  </data>
+  <data name="Quality_2" xml:space="preserve">
+    <value>Smallest, clearly lower quality</value>
+  </data>
+  <data name="Quality_3" xml:space="preserve">
+    <value>Small, lower quality</value>
+  </data>
+  <data name="Quality_4" xml:space="preserve">
+    <value>Balanced size and quality</value>
+  </data>
+  <data name="Quality_5" xml:space="preserve">
+    <value>Larger, close to the original</value>
+  </data>
+  <data name="Quality_8" xml:space="preserve">
+    <value>Large, very close to the original</value>
+  </data>
+  <data name="Quality_16" xml:space="preserve">
+    <value>Largest, hardly compressed</value>
+  </data>
+  <data name="Summary_Nothing" xml:space="preserve">
+    <value>Nothing is selected yet.</value>
+  </data>
+  <data name="Summary_Preparing" xml:space="preserve">
+    <value>Preparing. This can take a few minutes if files in the folder have to be checked.</value>
+  </data>
+  <data name="Summary_Present" xml:space="preserve">
+    <value>You already have everything you selected.</value>
+  </data>
+  <data name="Summary_Free" xml:space="preserve">
+    <value>{0} free on disk</value>
+  </data>
+  <data name="Summary_NoSpace" xml:space="preserve">
+    <value>{0} free on disk, may not be enough</value>
+  </data>
+  <data name="FilesDone" xml:space="preserve">
+    <value>{0}/{1} files done</value>
+  </data>
+  <data name="Cancel_TextSet" xml:space="preserve">
+    <value>Unfinished files will be deleted. The {0} finished files stay in the folder.</value>
+  </data>
+  <data name="Task_text-generation" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="Task_image-text-to-text" xml:space="preserve">
+    <value>Text and pictures</value>
+  </data>
+  <data name="Task_any-to-any" xml:space="preserve">
+    <value>Multi-purpose</value>
+  </data>
+  <data name="Task_automatic-speech-recognition" xml:space="preserve">
+    <value>Speech to text</value>
+  </data>
+  <data name="Task_text-to-speech" xml:space="preserve">
+    <value>Text to speech</value>
+  </data>
+  <data name="Task_text-to-audio" xml:space="preserve">
+    <value>Audio and music</value>
+  </data>
+  <data name="Task_audio-to-audio" xml:space="preserve">
+    <value>Audio conversion</value>
+  </data>
+  <data name="Task_audio-text-to-text" xml:space="preserve">
+    <value>Audio understanding</value>
+  </data>
+  <data name="Task_text-to-image" xml:space="preserve">
+    <value>Image creation</value>
+  </data>
+  <data name="Task_image-to-image" xml:space="preserve">
+    <value>Image editing</value>
+  </data>
+  <data name="Task_image-to-text" xml:space="preserve">
+    <value>Image to text</value>
+  </data>
+  <data name="Task_text-to-video" xml:space="preserve">
+    <value>Video creation</value>
+  </data>
+  <data name="Task_image-to-video" xml:space="preserve">
+    <value>Image to video</value>
+  </data>
+  <data name="Task_image-text-to-video" xml:space="preserve">
+    <value>Image to video</value>
+  </data>
+  <data name="Task_video-to-video" xml:space="preserve">
+    <value>Video editing</value>
+  </data>
+  <data name="Task_image-to-3d" xml:space="preserve">
+    <value>Image to 3D</value>
+  </data>
+  <data name="Error_repository-not-found" xml:space="preserve">
+    <value>This model was not found. It may have been removed or made private.</value>
+  </data>
+  <data name="Error_repository-changed" xml:space="preserve">
+    <value>This model has just changed on the site. Load the list again and choose again.</value>
+  </data>
+  <data name="Error_occupied" xml:space="preserve">
+    <value>The folder already has a different file with the same name. We do not overwrite it. Move that file or choose another folder.</value>
+  </data>
+  <data name="Error_in-list" xml:space="preserve">
+    <value>One of these files is already in your list as a different download. Finish or cancel that one first.</value>
+  </data>
+  <data name="Error_no-space" xml:space="preserve">
+    <value>There is not enough disk space. Free some space or choose another folder.</value>
+  </data>
+  <data name="FolderButtonText.Text" xml:space="preserve">
+    <value>Change</value>
+  </data>
+  <data name="SiteLink" xml:space="preserve">
+    <value>{0} page</value>
+  </data>
+  <data name="DownloadsTitle.Text" xml:space="preserve">
+    <value>Downloads</value>
+  </data>
+  <data name="DiscoverTitle.Text" xml:space="preserve">
+    <value>Discover</value>
+  </data>
+  <data name="Group_Active" xml:space="preserve">
+    <value>In progress</value>
+  </data>
+  <data name="Group_Failed" xml:space="preserve">
+    <value>Needs your attention</value>
+  </data>
+  <data name="Group_Waiting" xml:space="preserve">
+    <value>Waiting</value>
+  </data>
+  <data name="Group_Completed" xml:space="preserve">
+    <value>Finished</value>
+  </data>
+  <data name="Status_intact" xml:space="preserve">
+    <value>Finished, file verified</value>
+  </data>
+  <data name="Status_checking" xml:space="preserve">
+    <value>Downloaded, verifying the file</value>
+  </data>
+  <data name="Kept" xml:space="preserve">
+    <value>was interrupted, {0} kept</value>
+  </data>
+  <data name="ActiveCount" xml:space="preserve">
+    <value>{0} in progress</value>
+  </data>
+  <data name="DiskFree" xml:space="preserve">
+    <value>{0} {1} free</value>
+  </data>
+  <data name="Details_Show" xml:space="preserve">
+    <value>Show details: {0}</value>
+  </data>
+  <data name="Details_Hide" xml:space="preserve">
+    <value>Hide details: {0}</value>
+  </data>
+  <data name="DetailsFolder.Text" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="DetailsSite.Text" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="DetailsCheck.Text" xml:space="preserve">
+    <value>Verification</value>
+  </data>
+  <data name="Check_Later" xml:space="preserve">
+    <value>Compared with the site's checksum when finished</value>
+  </data>
+  <data name="Check_Done" xml:space="preserve">
+    <value>Matches the site's checksum</value>
+  </data>
+  <data name="Check_None" xml:space="preserve">
+    <value>The site gives no checksum, so the content cannot be verified</value>
+  </data>
+  <data name="File_Intact" xml:space="preserve">
+    <value>Verified</value>
+  </data>
+  <data name="File_Checking" xml:space="preserve">
+    <value>Verifying</value>
+  </data>
+  <data name="File_Problem" xml:space="preserve">
+    <value>Problem</value>
+  </data>
+  <data name="File_Starting" xml:space="preserve">
+    <value>Starting</value>
+  </data>
+  <data name="CategoryBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Choices_TitleSize" xml:space="preserve">
+    <value>Which size?</value>
+  </data>
+  <data name="Choices_TitleModel" xml:space="preserve">
+    <value>Which model?</value>
+  </data>
+  <data name="VisionHeading.Text" xml:space="preserve">
+    <value>Extra file</value>
+  </data>
+  <data name="Summary_Files" xml:space="preserve">
+    <value>{0} files selected</value>
+  </data>
+  <data name="SettingsTab.Content" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="SettingsTitle.Text" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="SettingsDownloads.Text" xml:space="preserve">
+    <value>Downloads</value>
+  </data>
+  <data name="SettingsHours.Text" xml:space="preserve">
+    <value>Hours</value>
+  </data>
+  <data name="SettingsComputer.Text" xml:space="preserve">
+    <value>Computer</value>
+  </data>
+  <data name="SettingsLook.Text" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="ActiveTitle.Text" xml:space="preserve">
+    <value>Downloads at the same time</value>
+  </data>
+  <data name="ActiveHint.Text" xml:space="preserve">
+    <value>The others wait in line.</value>
+  </data>
+  <data name="LimitTitle.Text" xml:space="preserve">
+    <value>Limit the speed</value>
+  </data>
+  <data name="LimitHint.Text" xml:space="preserve">
+    <value>For all downloads together. The rest of your connection stays free for other things.</value>
+  </data>
+  <data name="SpeedUnit.Text" xml:space="preserve">
+    <value>MB/s</value>
+  </data>
+  <data name="LimitBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Speed limit in megabytes per second</value>
+  </data>
+  <data name="SlowBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Speed at other times in megabytes per second</value>
+  </data>
+  <data name="HoursTitle.Text" xml:space="preserve">
+    <value>Download only at certain hours</value>
+  </data>
+  <data name="HoursHint.Text" xml:space="preserve">
+    <value>For example at night. The computer has to be on. A download that would have to begin again is completed even after the hours end.</value>
+  </data>
+  <data name="FromBox.Header" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="ToBox.Header" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="Hours_WholeDay" xml:space="preserve">
+    <value>Both times are the same, so it downloads all day.</value>
+  </data>
+  <data name="Hours_NextDay" xml:space="preserve">
+    <value>The end is on the next day.</value>
+  </data>
+  <data name="OtherTitle.Text" xml:space="preserve">
+    <value>At other times</value>
+  </data>
+  <data name="NothingButton.Content" xml:space="preserve">
+    <value>Download nothing</value>
+  </data>
+  <data name="SlowButton.Content" xml:space="preserve">
+    <value>Download slowly</value>
+  </data>
+  <data name="AwakeTitle.Text" xml:space="preserve">
+    <value>Keep the computer awake while downloading</value>
+  </data>
+  <data name="AwakeHint.Text" xml:space="preserve">
+    <value>The screen may still turn off.</value>
+  </data>
+  <data name="ThemeTitle.Text" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="Theme_windows" xml:space="preserve">
+    <value>Same as Windows</value>
+  </data>
+  <data name="Theme_light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Theme_dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="LanguageTitle.Text" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="LanguageHint.Text" xml:space="preserve">
+    <value>Changes when you open the program again.</value>
+  </data>
+  <data name="Language_windows" xml:space="preserve">
+    <value>Same as Windows</value>
+  </data>
+  <data name="Language_tr-TR" xml:space="preserve">
+    <value>Türkçe</value>
+  </data>
+  <data name="Language_en-US" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="TurnOffBox.Content" xml:space="preserve">
+    <value>Then turn off</value>
+  </data>
+  <data name="TurnOffBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Turn off the computer after all downloads</value>
+  </data>
+  <data name="TurnOffBox.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Turns off the computer after all downloads. You have 60 seconds to change your mind. This time only.</value>
+  </data>
+  <data name="EndingBar.Title" xml:space="preserve">
+    <value>Nothing left to download</value>
+  </data>
+  <data name="Ending_Message" xml:space="preserve">
+    <value>The computer turns off in {0} seconds.</value>
+  </data>
+  <data name="StayOnButton.Content" xml:space="preserve">
+    <value>Stay on</value>
+  </data>
+  <data name="Status_hours" xml:space="preserve">
+    <value>Waiting until {0}</value>
+  </data>
+  <data name="HurryItem.Text" xml:space="preserve">
+    <value>Download now</value>
+  </data>
+  <data name="Switch_Search" xml:space="preserve">
+    <value>Look for another source</value>
+  </data>
+  <data name="Switch_Searching" xml:space="preserve">
+    <value>Looking for another source</value>
+  </data>
+  <data name="Switch_Title" xml:space="preserve">
+    <value>Continue from {0}?</value>
+  </data>
+  <data name="Switch_Primary" xml:space="preserve">
+    <value>Continue from there</value>
+  </data>
+  <data name="Switch_Same" xml:space="preserve">
+    <value>{0} has the same file. At the end it is still compared with the checksum from the first site.</value>
+  </data>
+  <data name="Switch_Kept" xml:space="preserve">
+    <value>The {0} you already have are kept.</value>
+  </data>
+  <data name="Switch_Missing" xml:space="preserve">
+    <value>{0} files were not found there and still come from the first site.</value>
+  </data>
+  <data name="Error_no-other-source" xml:space="preserve">
+    <value>No other source has the same file.</value>
+  </data>
+  <data name="SettingsSupport.Text" xml:space="preserve">
+    <value>Support</value>
+  </data>
+  <data name="SupportTitle.Text" xml:space="preserve">
+    <value>Gigaraft is free</value>
+  </data>
+  <data name="SupportHint.Text" xml:space="preserve">
+    <value>You can support it with a donation if you like. It unlocks no extra features. The page opens in your browser.</value>
+  </data>
+  <data name="SupportButton.Content" xml:space="preserve">
+    <value>Support Gigaraft</value>
+  </data>
+  <data name="SettingsNotSaved" xml:space="preserve">
+    <value>The setting could not be saved. It works now but is lost when the program starts again.</value>
+  </data>
+  <data name="Error_too-many-requests" xml:space="preserve">
+    <value>The site received many requests in a short time and asks us to wait. Try again in a few minutes.</value>
+  </data>
+  <data name="NotifyTitle.Text" xml:space="preserve">
+    <value>Tell me when a download finishes or stops</value>
+  </data>
+  <data name="NotifyHint.Text" xml:space="preserve">
+    <value>Only while the window is not in front. Messages appear next to the clock.</value>
+  </data>
+  <data name="Close_Text" xml:space="preserve">
+    <value>Downloads can go on without the window. The icon next to the clock shows them, and you can pause or stop them there.</value>
+  </data>
+  <data name="Error_not-saved" xml:space="preserve">
+    <value>The setting could not be saved. The old one still applies.</value>
+  </data>
+  <data name="ScopeBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Models to show</value>
+  </data>
+  <data name="ScopeNew.Content" xml:space="preserve">
+    <value>Last 30 days</value>
+  </data>
+  <data name="OrderLabel.Text" xml:space="preserve">
+    <value>Sort by</value>
+  </data>
+  <data name="ClearButton.Content" xml:space="preserve">
+    <value>Remove filters</value>
+  </data>
+  <data name="Order_recommended" xml:space="preserve">
+    <value>Recommended</value>
+  </data>
+  <data name="Order_newest" xml:space="preserve">
+    <value>Newest</value>
+  </data>
+  <data name="Order_downloads" xml:space="preserve">
+    <value>Most downloaded</value>
+  </data>
+  <data name="Order_likes" xml:space="preserve">
+    <value>Most liked</value>
+  </data>
+  <data name="Column_newest" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="Column_downloads" xml:space="preserve">
+    <value>Downloads</value>
+  </data>
+  <data name="Column_likes" xml:space="preserve">
+    <value>Likes</value>
+  </data>
+  <data name="Column_Sorted" xml:space="preserve">
+    <value>The list is sorted by this</value>
+  </data>
+  <data name="DateColumn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Sort by newest first</value>
+  </data>
+  <data name="DownloadsColumn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Sort by most downloads in the last 30 days</value>
+  </data>
+  <data name="LikesColumn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Sort by most liked first</value>
+  </data>
+  <data name="Discover_Count" xml:space="preserve">
+    <value>Models: {0}</value>
+  </data>
+  <data name="Discover_CountOf" xml:space="preserve">
+    <value>{0} of {1} models</value>
+  </data>
+  <data name="Discover_First" xml:space="preserve">
+    <value>{0}: first results, there are more</value>
+  </data>
+  <data name="Discover_All" xml:space="preserve">
+    <value>{0}: all results</value>
+  </data>
+  <data name="Discover_Least" xml:space="preserve">
+    <value>Models with at least {0:N0} downloads and {1:N0} likes</value>
+  </data>
+  <data name="Task_text-to-3d" xml:space="preserve">
+    <value>3D from text</value>
+  </data>
+  <data name="Task_feature-extraction" xml:space="preserve">
+    <value>Comparing texts</value>
+  </data>
+  <data name="Task_sentence-similarity" xml:space="preserve">
+    <value>Comparing texts</value>
+  </data>
+  <data name="LibraryTab.Content" xml:space="preserve">
+    <value>Library</value>
+  </data>
+  <data name="LibraryTitle.Text" xml:space="preserve">
+    <value>Library</value>
+  </data>
+  <data name="LibraryOrder.Text" xml:space="preserve">
+    <value>Sort by</value>
+  </data>
+  <data name="LibraryList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Models on your computer</value>
+  </data>
+  <data name="LibraryEmptyTitle.Text" xml:space="preserve">
+    <value>No models yet</value>
+  </data>
+  <data name="LibraryEmptyHint.Text" xml:space="preserve">
+    <value>Models appear here when you download them from their page. Here you can check whether their files are intact.</value>
+  </data>
+  <data name="LibraryOrder_newest" xml:space="preserve">
+    <value>Last added</value>
+  </data>
+  <data name="LibraryOrder_size" xml:space="preserve">
+    <value>Largest</value>
+  </data>
+  <data name="LibraryOrder_name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Library_Summary" xml:space="preserve">
+    <value>Models: {0} · {1}</value>
+  </data>
+  <data name="Library_Files" xml:space="preserve">
+    <value>Files: {0}</value>
+  </data>
+  <data name="Library_Checking" xml:space="preserve">
+    <value>Checking · {0}</value>
+  </data>
+  <data name="Library_Away" xml:space="preserve">
+    <value>The disk {0} is not connected</value>
+  </data>
+  <data name="Library_Arriving" xml:space="preserve">
+    <value>The missing files are in Downloads</value>
+  </data>
+  <data name="Library_Missing" xml:space="preserve">
+    <value>Missing files: {0}</value>
+  </data>
+  <data name="Library_Damaged" xml:space="preserve">
+    <value>Damaged files: {0}</value>
+  </data>
+  <data name="Library_Gone" xml:space="preserve">
+    <value>The files are not in the folder. They may have been deleted or moved</value>
+  </data>
+  <data name="Library_ToRepair" xml:space="preserve">
+    <value>the repair downloads {0}</value>
+  </data>
+  <data name="Library_Unchecked" xml:space="preserve">
+    <value>Files not checked: {0}</value>
+  </data>
+  <data name="Library_Good" xml:space="preserve">
+    <value>Intact · last check {0}</value>
+  </data>
+  <data name="Library_Unreadable" xml:space="preserve">
+    <value>Files that could not be read: {0}. Another program may be using them</value>
+  </data>
+  <data name="Library_Check" xml:space="preserve">
+    <value>Check</value>
+  </data>
+  <data name="Library_Stop" xml:space="preserve">
+    <value>Stop checking</value>
+  </data>
+  <data name="Library_Repair" xml:space="preserve">
+    <value>Repair</value>
+  </data>
+  <data name="LibraryCheckItem.Text" xml:space="preserve">
+    <value>Check</value>
+  </data>
+  <data name="LibraryPageItem.Text" xml:space="preserve">
+    <value>Open model page</value>
+  </data>
+  <data name="LibraryForgetItem.Text" xml:space="preserve">
+    <value>Remove from list (files stay)</value>
+  </data>
+  <data name="Library_Added" xml:space="preserve">
+    <value>The missing files were added to Downloads.</value>
+  </data>
+  <data name="Library_Aside" xml:space="preserve">
+    <value>Damaged files kept in the folder with the ending .bozuk: {0}. You can delete them after the repair.</value>
+  </data>
+  <data name="Condition_good" xml:space="preserve">
+    <value>Intact</value>
+  </data>
+  <data name="Condition_unchecked" xml:space="preserve">
+    <value>Not checked</value>
+  </data>
+  <data name="Condition_missing" xml:space="preserve">
+    <value>Missing</value>
+  </data>
+  <data name="Condition_damaged" xml:space="preserve">
+    <value>Damaged</value>
+  </data>
+  <data name="Condition_arriving" xml:space="preserve">
+    <value>In Downloads</value>
+  </data>
+  <data name="Condition_away" xml:space="preserve">
+    <value>Disk not connected</value>
+  </data>
+  <data name="Repair_Title" xml:space="preserve">
+    <value>Repair this model?</value>
+  </data>
+  <data name="Repair_Text" xml:space="preserve">
+    <value>This downloads {0}. Intact files are not touched. A damaged file is not deleted but kept with the ending .bozuk.</value>
+  </data>
+  <data name="Repair_Primary" xml:space="preserve">
+    <value>Repair</value>
+  </data>
+  <data name="Error_version-gone" xml:space="preserve">
+    <value>The publisher has changed or removed these files. Your version can no longer be downloaded.</value>
+  </data>
+  <data name="Error_disk-away" xml:space="preserve">
+    <value>The disk with this model is not connected.</value>
+  </data>
+  <data name="Library_Queued" xml:space="preserve">
+    <value>Waiting to be checked</value>
+  </data>
+  <data name="SizeColumn.Text" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="FitBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>For my computer</value>
+  </data>
+  <data name="Fitting_all" xml:space="preserve">
+    <value>Any size</value>
+  </data>
+  <data name="Fitting_no" xml:space="preserve">
+    <value>Hide what has no room</value>
+  </data>
+  <data name="Fitting_card" xml:space="preserve">
+    <value>Only what fits the card</value>
+  </data>
+  <data name="Fit_card" xml:space="preserve">
+    <value>Fits the card</value>
+  </data>
+  <data name="Fit_memory" xml:space="preserve">
+    <value>Needs RAM, may be slow</value>
+  </data>
+  <data name="Fit_no" xml:space="preserve">
+    <value>Not enough memory</value>
+  </data>
+  <data name="Size_Unknown" xml:space="preserve">
+    <value>Size not available</value>
+  </data>
+  <data name="Machine_Size" xml:space="preserve">
+    <value>{0} GB</value>
+  </data>
+  <data name="Machine_Card" xml:space="preserve">
+    <value>{0} · {1} video memory · {2} RAM</value>
+  </data>
+  <data name="Machine_NoCard" xml:space="preserve">
+    <value>No suitable graphics card found · {0} RAM</value>
+  </data>
+  <data name="Machine_Estimate" xml:space="preserve">
+    <value>The estimates are for a chat of about 8,000 tokens. Memory use depends on the program and its settings.</value>
+  </data>
+  <data name="Discover_Fitting" xml:space="preserve">
+    <value>{0} of {1} models · {2}</value>
+  </data>
+  <data name="Discover_FittingFirst" xml:space="preserve">
+    <value>{0} of the first {1} results · {2}</value>
+  </data>
+  <data name="Discover_SizesBusy" xml:space="preserve">
+    <value>The site gives no more sizes right now. It is asked again in a few minutes.</value>
+  </data>
+  <data name="Machine_NoCardShort" xml:space="preserve">
+    <value>no suitable graphics card found</value>
+  </data>
+  <data name="Helper_adapter" xml:space="preserve">
+    <value>LoRA: an add-on that changes how the model behaves. Downloading the model alone is usually enough. Only select it if the publisher’s page asks for it.</value>
+  </data>
+  <data name="Helper_draft" xml:space="preserve">
+    <value>Accelerator: can make answers faster, but uses extra memory. Only useful if your program supports it.</value>
+  </data>
+  <data name="VisionOne.Text" xml:space="preserve">
+    <value>These do the same, one is enough.</value>
+  </data>
+  <data name="Discover_NoEstimate" xml:space="preserve">
+    <value>memory estimates are only for text models</value>
+  </data>
+  <data name="Culture" xml:space="preserve">
+    <value>en-US</value>
+  </data>
+  <data name="Model_DownloadsEver" xml:space="preserve">
+    <value>{0} downloads ever</value>
+  </data>
+  <data name="CardTab.Content" xml:space="preserve">
+    <value>Graphics card</value>
+  </data>
+  <data name="CardTitle.Text" xml:space="preserve">
+    <value>Graphics card</value>
+  </data>
+  <data name="CardNone.Text" xml:space="preserve">
+    <value>No graphics card was found in this computer.</value>
+  </data>
+  <data name="CardBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Choose a card</value>
+  </data>
+  <data name="CardLoad.Text" xml:space="preserve">
+    <value>Load</value>
+  </data>
+  <data name="CardMemory.Text" xml:space="preserve">
+    <value>Memory in use</value>
+  </data>
+  <data name="CardHeat.Text" xml:space="preserve">
+    <value>Temperature</value>
+  </data>
+  <data name="CardPower.Text" xml:space="preserve">
+    <value>Power</value>
+  </data>
+  <data name="CardSilent.Text" xml:space="preserve">
+    <value>The driver of this card gives no live information.</value>
+  </data>
+  <data name="CardSpan.Text" xml:space="preserve">
+    <value>The curves show the last two minutes. Nothing of this leaves the computer.</value>
+  </data>
+  <data name="CardRoomHint.Text" xml:space="preserve">
+    <value>An estimate for a chat of about 8,000 tokens.</value>
+  </data>
+  <data name="CardFacts.Text" xml:space="preserve">
+    <value>About the card</value>
+  </data>
+  <data name="CardPrograms.Text" xml:space="preserve">
+    <value>Programs using most of the memory</value>
+  </data>
+  <data name="CardCopy.Text" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="Card_Copied" xml:space="preserve">
+    <value>Copied</value>
+  </data>
+  <data name="Card_Percent" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="Card_Size" xml:space="preserve">
+    <value>{0} GB of memory</value>
+  </data>
+  <data name="Card_Driver" xml:space="preserve">
+    <value>driver {0}</value>
+  </data>
+  <data name="Card_Of" xml:space="preserve">
+    <value>of {0} GB</value>
+  </data>
+  <data name="Card_Turns" xml:space="preserve">
+    <value>Fan {0} rpm</value>
+  </data>
+  <data name="Card_Fan" xml:space="preserve">
+    <value>Fan {0}</value>
+  </data>
+  <data name="Card_FanOff" xml:space="preserve">
+    <value>Fan is off</value>
+  </data>
+  <data name="Card_Most" xml:space="preserve">
+    <value>at most {0} W</value>
+  </data>
+  <data name="Card_PowerShare" xml:space="preserve">
+    <value>of the power limit</value>
+  </data>
+  <data name="Card_Room" xml:space="preserve">
+    <value>A text model of about {0} can fit on the card now.</value>
+  </data>
+  <data name="Card_RoomNone" xml:space="preserve">
+    <value>There is no room for a text model on the card. Close the programs that use the card first.</value>
+  </data>
+  <data name="Card_SlowHeat" xml:space="preserve">
+    <value>The card is slowing itself down because it is too hot. Check the airflow and the fans.</value>
+  </data>
+  <data name="Card_SlowPower" xml:space="preserve">
+    <value>The card is working at its power limit. That is normal under heavy load.</value>
+  </data>
+  <data name="Card_Clocks" xml:space="preserve">
+    <value>{0} / at most {1} MHz</value>
+  </data>
+  <data name="Card_Link" xml:space="preserve">
+    <value>{0} / at most {1}</value>
+  </data>
+  <data name="Card_FactMemory" xml:space="preserve">
+    <value>Memory</value>
+  </data>
+  <data name="Card_FactArchitecture" xml:space="preserve">
+    <value>Architecture</value>
+  </data>
+  <data name="Card_FactCores" xml:space="preserve">
+    <value>Cores (CUDA)</value>
+  </data>
+  <data name="Card_FactBus" xml:space="preserve">
+    <value>Memory bus</value>
+  </data>
+  <data name="Card_FactClock" xml:space="preserve">
+    <value>Core clock</value>
+  </data>
+  <data name="Card_FactMemoryClock" xml:space="preserve">
+    <value>Memory clock</value>
+  </data>
+  <data name="Card_FactLink" xml:space="preserve">
+    <value>Link to the mainboard</value>
+  </data>
+  <data name="Card_FactDriver" xml:space="preserve">
+    <value>Driver</value>
+  </data>
+  <data name="Card_FactCuda" xml:space="preserve">
+    <value>CUDA supported by the driver</value>
+  </data>
+  <data name="Card_FactFirmware" xml:space="preserve">
+    <value>VBIOS</value>
+  </data>
+  <data name="Card_SlowSpill" xml:space="preserve">
+    <value>The memory of the card is full, and a part went to the ordinary memory, which is much slower. If a model is slow, this may be why.</value>
+  </data>
+  <data name="Card_FactShared" xml:space="preserve">
+    <value>Ordinary memory in use</value>
+  </data>
+  <data name="App_lmstudio" xml:space="preserve">
+    <value>LM Studio</value>
+  </data>
+  <data name="App_ollama" xml:space="preserve">
+    <value>Ollama</value>
+  </data>
+  <data name="App_comfyui" xml:space="preserve">
+    <value>ComfyUI</value>
+  </data>
+  <data name="LibraryUseItem.Text" xml:space="preserve">
+    <value>Use in</value>
+  </data>
+  <data name="UseLmStudioItem.Text" xml:space="preserve">
+    <value>LM Studio</value>
+  </data>
+  <data name="UseOllamaItem.Text" xml:space="preserve">
+    <value>Ollama</value>
+  </data>
+  <data name="UseComfyItem.Text" xml:space="preserve">
+    <value>ComfyUI</value>
+  </data>
+  <data name="StopWorkButton.Content" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="Use_Working" xml:space="preserve">
+    <value>Getting it ready for {0}.</value>
+  </data>
+  <data name="Use_lmstudio" xml:space="preserve">
+    <value>The model was added to LM Studio. Press "New chat" there, choose it with "Pick a model" and press "Load Model".</value>
+  </data>
+  <data name="Use_comfyui" xml:space="preserve">
+    <value>The files were added to the ComfyUI folders. If ComfyUI is open, press R to refresh its list of models.</value>
+  </data>
+  <data name="Use_comfyui_gguf" xml:space="preserve">
+    <value>The files were added to the ComfyUI folders. ComfyUI shows .gguf files only if the extension "ComfyUI-GGUF" is installed.</value>
+  </data>
+  <data name="Use_Ollama" xml:space="preserve">
+    <value>The model was added to Ollama: {0}. To use it, type in PowerShell: ollama run {1}</value>
+  </data>
+  <data name="Use_Already" xml:space="preserve">
+    <value>This model is already in {0}.</value>
+  </data>
+  <data name="UseCopy_Title" xml:space="preserve">
+    <value>Make a copy?</value>
+  </data>
+  <data name="UseCopy_Text" xml:space="preserve">
+    <value>The other program keeps its models on another disk. A copy there takes up another {0}.</value>
+  </data>
+  <data name="UseCopy_Primary" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="ComfyFolder_Title" xml:space="preserve">
+    <value>Where is ComfyUI?</value>
+  </data>
+  <data name="ComfyFolder_Text" xml:space="preserve">
+    <value>Choose the ComfyUI folder. We ask only once, and you can change it in Settings later.</value>
+  </data>
+  <data name="ComfyFolder_Primary" xml:space="preserve">
+    <value>Choose folder</value>
+  </data>
+  <data name="UseKind_Title" xml:space="preserve">
+    <value>What kind of file is this?</value>
+  </data>
+  <data name="UseKind_Text" xml:space="preserve">
+    <value>ComfyUI has a folder for each type. Choose the type of {0}. The model's page on the site usually says it.</value>
+  </data>
+  <data name="UseKind_Told" xml:space="preserve">
+    <value>ComfyUI has a folder for each type. We suggest the type below for {0}. Change it if you know that it is another one.</value>
+  </data>
+  <data name="UseKind_Primary" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Kind_checkpoints" xml:space="preserve">
+    <value>Complete model (checkpoint)</value>
+  </data>
+  <data name="Kind_diffusion_models" xml:space="preserve">
+    <value>Diffusion model only</value>
+  </data>
+  <data name="Kind_loras" xml:space="preserve">
+    <value>LoRA</value>
+  </data>
+  <data name="Kind_vae" xml:space="preserve">
+    <value>VAE</value>
+  </data>
+  <data name="Kind_text_encoders" xml:space="preserve">
+    <value>Text encoder</value>
+  </data>
+  <data name="Kind_clip_vision" xml:space="preserve">
+    <value>CLIP Vision</value>
+  </data>
+  <data name="Kind_controlnet" xml:space="preserve">
+    <value>ControlNet</value>
+  </data>
+  <data name="Kind_upscale_models" xml:space="preserve">
+    <value>Upscale model</value>
+  </data>
+  <data name="Error_no-lmstudio" xml:space="preserve">
+    <value>LM Studio was not found on this computer. After installing it, open it once.</value>
+  </data>
+  <data name="Error_no-ollama" xml:space="preserve">
+    <value>Ollama does not answer. Make sure that it is installed, and open it.</value>
+  </data>
+  <data name="Error_no-ollama-folder" xml:space="preserve">
+    <value>The folder in which Ollama keeps its models was not found.</value>
+  </data>
+  <data name="Error_ollama-refused" xml:space="preserve">
+    <value>Ollama did not accept this model:</value>
+  </data>
+  <data name="Error_wrong-comfyui" xml:space="preserve">
+    <value>ComfyUI was not found in this folder. Choose the folder that contains "models".</value>
+  </data>
+  <data name="Error_nothing-usable" xml:space="preserve">
+    <value>This model has no file that the other program can use.</value>
+  </data>
+  <data name="Error_other-file" xml:space="preserve">
+    <value>The other program has a different file with the same name. It was left alone:</value>
+  </data>
+  <data name="Error_repair-first" xml:space="preserve">
+    <value>Files of this model are missing or damaged. Repair it first.</value>
+  </data>
+  <data name="Error_still-arriving" xml:space="preserve">
+    <value>Files of this model are still being downloaded. Try again when they are done.</value>
+  </data>
+  <data name="NewerButton.Content" xml:space="preserve">
+    <value>Check for new versions</value>
+  </data>
+  <data name="Newer_Working" xml:space="preserve">
+    <value>Asking the site: {0} of {1}</value>
+  </data>
+  <data name="Newer_Found" xml:space="preserve">
+    <value>Models with a new version: {0}</value>
+  </data>
+  <data name="Newer_None" xml:space="preserve">
+    <value>Your models are up to date.</value>
+  </data>
+  <data name="Newer_Failed" xml:space="preserve">
+    <value>Could not be checked: {0}</value>
+  </data>
+  <data name="Library_Newer" xml:space="preserve">
+    <value>New version available ({0})</value>
+  </data>
+  <data name="Library_Update" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>Download the new version?</value>
+  </data>
+  <data name="Update_Text" xml:space="preserve">
+    <value>Only the files that have changed are downloaded: {0}. The old files are kept next to them with the ending .eski. You can delete them from the menu later.</value>
+  </data>
+  <data name="Update_Primary" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="Update_Added" xml:space="preserve">
+    <value>The new version is being downloaded. See Downloads.</value>
+  </data>
+  <data name="Library_DeleteAside" xml:space="preserve">
+    <value>Delete old and damaged files ({0})</value>
+  </data>
+  <data name="LibraryDeleteItem.Text" xml:space="preserve">
+    <value>Delete files…</value>
+  </data>
+  <data name="Delete_Title" xml:space="preserve">
+    <value>Delete this model?</value>
+  </data>
+  <data name="Delete_Text" xml:space="preserve">
+    <value>{0}: {1} files, {2}. They are moved to the Recycle Bin. The space becomes free when you empty it.</value>
+  </data>
+  <data name="Delete_Primary" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Delete_Shared" xml:space="preserve">
+    <value>Another program uses this model too. It keeps working there, but no space becomes free until it is deleted there as well.</value>
+  </data>
+  <data name="Delete_Failed" xml:space="preserve">
+    <value>Some files could not be deleted. Another program may be using them.</value>
+  </data>
+  <data name="Delete_Done" xml:space="preserve">
+    <value>Moved to the Recycle Bin.</value>
+  </data>
+  <data name="DeleteAside_Title" xml:space="preserve">
+    <value>Delete the old files?</value>
+  </data>
+  <data name="DeleteAside_Text" xml:space="preserve">
+    <value>{0}: {1} old or damaged files, {2}. The current files stay. The deleted ones are moved to the Recycle Bin.</value>
+  </data>
+  <data name="DeleteAside_Primary" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Summary_Found" xml:space="preserve">
+    <value>{0} is on this computer already</value>
+  </data>
+  <data name="Summary_Comparing" xml:space="preserve">
+    <value>Comparing the file on your computer: {0}</value>
+  </data>
+  <data name="ReportModelButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Report this model</value>
+  </data>
+  <data name="ReportModelText.Text" xml:space="preserve">
+    <value>Report</value>
+  </data>
+  <data name="ReportItem.Text" xml:space="preserve">
+    <value>Report the problem…</value>
+  </data>
+  <data name="ShowInLibraryItem.Text" xml:space="preserve">
+    <value>Show in the library</value>
+  </data>
+  <data name="SettingsHelp.Text" xml:space="preserve">
+    <value>Help</value>
+  </data>
+  <data name="ReportTitle.Text" xml:space="preserve">
+    <value>Report a problem</value>
+  </data>
+  <data name="ReportHint.Text" xml:space="preserve">
+    <value>You see first what would be sent.</value>
+  </data>
+  <data name="ReportButton.Content" xml:space="preserve">
+    <value>Report…</value>
+  </data>
+  <data name="Report_Title" xml:space="preserve">
+    <value>Report a problem</value>
+  </data>
+  <data name="Report_Text" xml:space="preserve">
+    <value>This is everything that would be sent. You can change it as you like. The program sends nothing by itself, you send the e-mail.</value>
+  </data>
+  <data name="Report_Primary" xml:space="preserve">
+    <value>Write e-mail</value>
+  </data>
+  <data name="Report_Copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="Report_Download" xml:space="preserve">
+    <value>What happened during the download?</value>
+  </data>
+  <data name="Report_Model" xml:space="preserve">
+    <value>What is wrong with this model?</value>
+  </data>
+  <data name="Report_General" xml:space="preserve">
+    <value>What happened, and what did you expect?</value>
+  </data>
+  <data name="Report_Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Report_Site" xml:space="preserve">
+    <value>Site</value>
+  </data>
+  <data name="Report_Size" xml:space="preserve">
+    <value>Downloaded</value>
+  </data>
+  <data name="Report_Repo" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="SettingsPrograms.Text" xml:space="preserve">
+    <value>Other programs</value>
+  </data>
+  <data name="ProgramsHint.Text" xml:space="preserve">
+    <value>A model that is already in one of these folders is not downloaded again. The folders are only read, and nothing about them leaves your computer.</value>
+  </data>
+  <data name="Programs_Missing" xml:space="preserve">
+    <value>Not found</value>
+  </data>
+  <data name="Programs_Unknown" xml:space="preserve">
+    <value>No folder chosen yet</value>
+  </data>
+  <data name="Programs_Choose" xml:space="preserve">
+    <value>Choose</value>
+  </data>
+  <data name="Programs_Folder" xml:space="preserve">
+    <value>Another folder</value>
+  </data>
+  <data name="Programs_Remove" xml:space="preserve">
+    <value>Remove from list</value>
+  </data>
+  <data name="Programs_More" xml:space="preserve">
+    <value>Another folder</value>
+  </data>
+  <data name="Programs_MoreHint" xml:space="preserve">
+    <value>You can add a folder in which you keep models yourself</value>
+  </data>
+  <data name="Programs_Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="ManyButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Add several links</value>
+  </data>
+  <data name="ManyButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Add several links</value>
+  </data>
+  <data name="Many_Title" xml:space="preserve">
+    <value>Several links</value>
+  </data>
+  <data name="Many_Text" xml:space="preserve">
+    <value>Paste one link per line.</value>
+  </data>
+  <data name="Many_Placeholder" xml:space="preserve">
+    <value>https://…</value>
+  </data>
+  <data name="Many_Primary" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="Many_Count" xml:space="preserve">
+    <value>Links found: {0}</value>
+  </data>
+  <data name="Many_TooMany" xml:space="preserve">
+    <value>At most {0} links can be added at once.</value>
+  </data>
+  <data name="Many_Added" xml:space="preserve">
+    <value>Added: {0}.</value>
+  </data>
+  <data name="Many_Known" xml:space="preserve">
+    <value>Already in the list: {0}.</value>
+  </data>
+  <data name="Many_Models" xml:space="preserve">
+    <value>Pages of models: {0}. Paste them one by one to choose the files.</value>
+  </data>
+  <data name="Many_Failed" xml:space="preserve">
+    <value>Could not be added: {0}. They are still there behind the same button.</value>
+  </data>
+  <data name="Report_Paste" xml:space="preserve">
+    <value>The report is long, so it was copied. Paste it here (Ctrl+V).</value>
+  </data>
+  <data name="Error_ollama-remote" xml:space="preserve">
+    <value>Ollama is set to another computer. Models can only be added to Ollama on this computer.</value>
+  </data>
+  <data name="Error_rearranged" xml:space="preserve">
+    <value>The publisher has rearranged the files of this model. Open its page and choose the new files there.</value>
+  </data>
+  <data name="SignIn_Title" xml:space="preserve">
+    <value>Hugging Face login</value>
+  </data>
+  <data name="SignIn_Text" xml:space="preserve">
+    <value>Some models are only given to people who are logged in. Create an access token on the site and paste it here. If you have no account yet, create one on the site first.</value>
+  </data>
+  <data name="SignIn_Create" xml:space="preserve">
+    <value>Create a token on the site</value>
+  </data>
+  <data name="SignIn_Key" xml:space="preserve">
+    <value>Access token</value>
+  </data>
+  <data name="SignIn_Hint" xml:space="preserve">
+    <value>Windows keeps the token encrypted. It is sent only to huggingface.co, and only for files that need a login. If the permission is already selected on the page, just press "Create token". Otherwise select only the permission to read gated repositories.</value>
+  </data>
+  <data name="SignIn_Primary" xml:space="preserve">
+    <value>Log in</value>
+  </data>
+  <data name="SignIn_Done" xml:space="preserve">
+    <value>Logged in as {0}.</value>
+  </data>
+  <data name="SignIn_CanWrite" xml:space="preserve">
+    <value>This token can also change things in your account. A token that can only read is safer.</value>
+  </data>
+  <data name="Next_SignIn" xml:space="preserve">
+    <value>Log in</value>
+  </data>
+  <data name="SettingsAccount.Text" xml:space="preserve">
+    <value>Account</value>
+  </data>
+  <data name="Account_None" xml:space="preserve">
+    <value>Not logged in. Only needed for models that ask for it.</value>
+  </data>
+  <data name="Account_Name" xml:space="preserve">
+    <value>Logged in as {0}</value>
+  </data>
+  <data name="Account_SignIn" xml:space="preserve">
+    <value>Log in…</value>
+  </data>
+  <data name="Account_SignOut" xml:space="preserve">
+    <value>Log out</value>
+  </data>
+  <data name="TermsButton.Content" xml:space="preserve">
+    <value>Open the model page</value>
+  </data>
+  <data name="KeyButton.Content" xml:space="preserve">
+    <value>Add access token</value>
+  </data>
+  <data name="LookAgainButton.Content" xml:space="preserve">
+    <value>Check again</value>
+  </data>
+  <data name="Gate_login-needed" xml:space="preserve">
+    <value>The owner gives this model only to people who log in and accept the terms. First accept them on the model page, then add your access token. The site may share your name and e-mail with the owner.</value>
+  </data>
+  <data name="Gate_login-refused" xml:space="preserve">
+    <value>Hugging Face did not accept your access token. It may have been deleted or has expired.</value>
+  </data>
+  <data name="Gate_not-admitted" xml:space="preserve">
+    <value>You do not have access to this model yet. Accept the terms on the model page.</value>
+  </data>
+  <data name="Gate_ByHand" xml:space="preserve">
+    <value>The owner decides about access: it can come at once or take days.</value>
+  </data>
+  <data name="Gate_unsupported" xml:space="preserve">
+    <value>Models that need a login are not supported for this site yet.</value>
+  </data>
+  <data name="Error_login-needed" xml:space="preserve">
+    <value>This model needs a Hugging Face login.</value>
+  </data>
+  <data name="Error_login-refused" xml:space="preserve">
+    <value>Hugging Face did not accept this access token.</value>
+  </data>
+  <data name="Error_login-too-little" xml:space="preserve">
+    <value>This token may not read models that need a login. Create one that can read gated repositories.</value>
+  </data>
+  <data name="Error_login-mirror" xml:space="preserve">
+    <value>The program is set to another address instead of Hugging Face. Your token is not sent there.</value>
+  </data>
+  <data name="Error_not-admitted" xml:space="preserve">
+    <value>You do not have access to this model. Accept the terms on its page, then try again.</value>
+  </data>
+  <data name="TooMuch_Title" xml:space="preserve">
+    <value>This token can do more than needed</value>
+  </data>
+  <data name="TooMuch_Primary" xml:space="preserve">
+    <value>Open my tokens</value>
+  </data>
+  <data name="TooMuch_Keep" xml:space="preserve">
+    <value>Keep this one</value>
+  </data>
+  <data name="Gate_admitted" xml:space="preserve">
+    <value>You have access to this model on Hugging Face and can download it.</value>
+  </data>
+  <data name="Files_Needed" xml:space="preserve">
+    <value>The files that this model needs are selected. Descriptions and pictures for the page are not.</value>
+  </data>
+  <data name="Files_Several" xml:space="preserve">
+    <value>There are several formats or parts here, and usually not all are needed. The page on the site says which one to use.</value>
+  </data>
+  <data name="GuideButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>How do I use it?</value>
+  </data>
+  <data name="GuideButtonText.Text" xml:space="preserve">
+    <value>How do I use it?</value>
+  </data>
+  <data name="Next_Guide" xml:space="preserve">
+    <value>Use</value>
+  </data>
+  <data name="GuideTip" xml:space="preserve">
+    <value>Which program opens it, and how?</value>
+  </data>
+  <data name="Way_chat" xml:space="preserve">
+    <value>Use it with LM Studio or Ollama.</value>
+  </data>
+  <data name="Way_comfy" xml:space="preserve">
+    <value>Use it with ComfyUI.</value>
+  </data>
+  <data name="Way_comfy-gguf" xml:space="preserve">
+    <value>Use it with ComfyUI and an extension.</value>
+  </data>
+  <data name="Way_mac" xml:space="preserve">
+    <value>This version is for Mac computers.</value>
+  </data>
+  <data name="Way_code-chat" xml:space="preserve">
+    <value>A format for programmers. To chat, the GGUF version is a better choice.</value>
+  </data>
+  <data name="Way_code" xml:space="preserve">
+    <value>A model for programmers, used with Python.</value>
+  </data>
+  <data name="Way_addon" xml:space="preserve">
+    <value>Does not work alone, it adds to another model.</value>
+  </data>
+  <data name="Way_data" xml:space="preserve">
+    <value>This is a dataset, not a model.</value>
+  </data>
+  <data name="Way_special" xml:space="preserve">
+    <value>The publisher's page says how to use it.</value>
+  </data>
+  <data name="Guide_Title" xml:space="preserve">
+    <value>How to use {0}</value>
+  </data>
+  <data name="Guide_Primary" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Guide_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Guide_chat" xml:space="preserve">
+    <value>This is a model to chat with. It does not open by itself but runs inside a program. One of these is enough. If you are not sure, LM Studio is easier.</value>
+  </data>
+  <data name="Guide_comfy" xml:space="preserve">
+    <value>This model is for making pictures or videos and runs in ComfyUI. Most models also need "VAE" and "text encoder" files. The page on the site says which ones.</value>
+  </data>
+  <data name="Guide_comfy-gguf" xml:space="preserve">
+    <value>This model is for making pictures or videos. ComfyUI opens this format (GGUF) only with the "ComfyUI-GGUF" extension. Most models also need "VAE" and "text encoder" files. The page on the site says which ones.</value>
+  </data>
+  <data name="Guide_mac-chat" xml:space="preserve">
+    <value>This version (MLX) is made for Macs with an Apple chip. On Windows, download the GGUF version of the same model. LM Studio and Ollama open it.</value>
+  </data>
+  <data name="Guide_code-chat" xml:space="preserve">
+    <value>These files are the original format of the model, meant for programmers. It is used in Python with libraries such as "Transformers".
+
+If you only want to chat, download the GGUF version of the same model. LM Studio and Ollama open it directly.</value>
+  </data>
+  <data name="Guide_code" xml:space="preserve">
+    <value>This model is for programmers and is usually used in Python. The page on the site names the library and shows example code.</value>
+  </data>
+  <data name="Guide_addon" xml:space="preserve">
+    <value>This is an add-on (LoRA). It changes how another model behaves and does not work alone. The page on the site says which model it belongs to.</value>
+  </data>
+  <data name="Guide_data" xml:space="preserve">
+    <value>This is a dataset. It is used for training or research and does not open in chat programs.</value>
+  </data>
+  <data name="Guide_special" xml:space="preserve">
+    <value>The files do not show which program this model needs. The publisher says it on the page of the site.</value>
+  </data>
+  <data name="Guide_FindGguf" xml:space="preserve">
+    <value>Look for the GGUF version</value>
+  </data>
+  <data name="Guide_mac" xml:space="preserve">
+    <value>This version (MLX) is made for Macs with an Apple chip. If there is a version for Windows, the page on the site says so.</value>
+  </data>
+  <data name="Guide_Page" xml:space="preserve">
+    <value>Open the page on the site</value>
+  </data>
+  <data name="Guide_Installed" xml:space="preserve">
+    <value>Installed on this computer</value>
+  </data>
+  <data name="Guide_NotInstalled" xml:space="preserve">
+    <value>Not found on this computer</value>
+  </data>
+  <data name="Guide_Unknown" xml:space="preserve">
+    <value>Its folder has not been chosen yet</value>
+  </data>
+  <data name="Guide_Install" xml:space="preserve">
+    <value>Install {0} first if you do not have it.</value>
+  </data>
+  <data name="Guide_Add" xml:space="preserve">
+    <value>Press "Add to {0}" here.</value>
+  </data>
+  <data name="Guide_Get" xml:space="preserve">
+    <value>Download the model. Then press "Use" to add it to {0}.</value>
+  </data>
+  <data name="Guide_AddButton" xml:space="preserve">
+    <value>Add to {0}</value>
+  </data>
+  <data name="Guide_Download" xml:space="preserve">
+    <value>Open the {0} site</value>
+  </data>
+  <data name="Guide_lmstudio_open" xml:space="preserve">
+    <value>Open LM Studio. Under "Chat", press "New chat".</value>
+  </data>
+  <data name="Guide_lmstudio_use" xml:space="preserve">
+    <value>Choose this model with "Pick a model" below the text box. Press "Load Model" in the window that opens, then start typing.</value>
+  </data>
+  <data name="Guide_ollama_open" xml:space="preserve">
+    <value>Open PowerShell from the Start menu.</value>
+  </data>
+  <data name="Guide_ollama_use" xml:space="preserve">
+    <value>Type the "ollama run" command that is shown after adding. Type /⁠bye to leave.</value>
+  </data>
+  <data name="Guide_comfyui_open" xml:space="preserve">
+    <value>Open ComfyUI. If it is already open, press R to refresh the list of models.</value>
+  </data>
+  <data name="Guide_comfyui_use" xml:space="preserve">
+    <value>Search for the model's name under "Templates" on the left and open its template. Select this file in the model box and press "Run". If there is no suitable template, look for an example workflow on the model's page.</value>
+  </data>
+  <data name="Guide_AddLater" xml:space="preserve">
+    <value>Then open this window again and press "Add to {0}", which will be here.</value>
+  </data>
+  <data name="Use_Copy" xml:space="preserve">
+    <value>Copy command</value>
+  </data>
+  <data name="Use_Copied" xml:space="preserve">
+    <value>Copied</value>
+  </data>
+  <data name="Guide_Unchecked" xml:space="preserve">
+    <value>Could not check whether it is installed</value>
+  </data>
+  <data name="Way_mac-chat" xml:space="preserve">
+    <value>This version is for Mac computers.</value>
+  </data>
+  <data name="Way_comfy-addon" xml:space="preserve">
+    <value>Use it with ComfyUI. It adds to another picture model.</value>
+  </data>
+  <data name="Guide_comfy-addon" xml:space="preserve">
+    <value>This is an add-on (LoRA). It changes the results of a picture or video model and does not work alone. Download the main model and add it to ComfyUI first. The page on the site says which one it is.</value>
+  </data>
+</root>

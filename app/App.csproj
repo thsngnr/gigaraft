@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.22000.0</TargetPlatformMinVersion>
+    <RootNamespace>Gigaraft</RootNamespace>
+    <AssemblyName>Gigaraft</AssemblyName>
+    <Product>Gigaraft</Product>
+    <AssemblyTitle>Gigaraft</AssemblyTitle>
+    <ApplicationIcon>Assets\Gigaraft.ico</ApplicationIcon>
+    <Platforms>x64</Platforms>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <UseWinUI>true</UseWinUI>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <DefaultLanguage>en-US</DefaultLanguage>
+    <!-- Runs from its folder without installation, unless it is built with -p:Packaged=true. -->
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <SelfContained>true</SelfContained>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+    <ServiceProgram>..\target\release\dm-service.exe</ServiceProgram>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Packaged)' == 'true'">
+    <WindowsPackageType>MSIX</WindowsPackageType>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <GenerateAppxPackageOnBuild>true</GenerateAppxPackageOnBuild>
+    <AppxPackageSigningEnabled>false</AppxPackageSigningEnabled>
+    <!-- No separate file, or the packaging looks for a tool of Visual Studio. -->
+    <DebugType>embedded</DebugType>
+    <AppxBundle>Never</AppxBundle>
+    <UapAppxPackageBuildMode>SideloadOnly</UapAppxPackageBuildMode>
+    <AppxPackageDir>$(MSBuildProjectDirectory)\..\target\package\</AppxPackageDir>
+    <!-- Its own folders, so that the two kinds never mix. -->
+    <IntermediateOutputPath>obj\packaged\</IntermediateOutputPath>
+    <OutputPath>bin\packaged\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Assets\**" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\LICENSE" Link="LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\NOTICE.md" Link="NOTICE.md" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\catalog\catalog.json" Condition="Exists('..\catalog\catalog.json')" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(ServiceProgram)" Link="gigaraft-service.exe" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Packaged)' == 'true'">
+    <Content Include="Package\*.png" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Packaged)' != 'true'">
+    <AppxManifest Remove="Package.appxmanifest" />
+  </ItemGroup>
+</Project>

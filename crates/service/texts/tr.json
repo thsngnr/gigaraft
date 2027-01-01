@@ -1,0 +1,19 @@
+{
+  "open": "Gigaraft'ı aç",
+  "pause": "Tümünü duraklat",
+  "resume": "Tümünü sürdür",
+  "turn-off": "Bitince bilgisayarı kapat",
+  "quit": "Durdur ve çık",
+  "tip-active": "{n} indirme · {speed}/sn",
+  "tip-percent": "%{percent} · {tip}",
+  "tip-waiting": "{n} indirme bekliyor",
+  "tip-paused": "Duraklatıldı",
+  "tip-finished": "İndirmeler bitti",
+  "tip-failed": "Bir indirme sizi bekliyor",
+  "done-title": "İndirme bitti",
+  "done-many-title": "{n} indirme bitti",
+  "failed-title": "İndirme tamamlanamadı",
+  "failed-text": "{names}\nNedenini görmek için tıklayın.",
+  "ending-title": "Bilgisayar bir dakika içinde kapanacak",
+  "ending-text": "Açık kalması için tıklayın, pencerede “Açık kalsın” düğmesine basın."
+}

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Application x:Class="Gigaraft.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+        <ResourceDictionary Source="ms-appx:///Theme.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <!-- Check marks, links and selections. Windows uses the light ones on dark and the dark ones on light. -->
+      <Color x:Key="SystemAccentColor">#2F7082</Color>
+      <Color x:Key="SystemAccentColorLight1">#F4EFE3</Color>
+      <Color x:Key="SystemAccentColorLight2">#F4EFE3</Color>
+      <Color x:Key="SystemAccentColorLight3">#F4EFE3</Color>
+      <Color x:Key="SystemAccentColorDark1">#0B3C49</Color>
+      <Color x:Key="SystemAccentColorDark2">#0B3C49</Color>
+      <Color x:Key="SystemAccentColorDark3">#0B3C49</Color>
+      <CornerRadius x:Key="ControlCornerRadius">6</CornerRadius>
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>
