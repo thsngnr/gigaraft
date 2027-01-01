@@ -2,6 +2,7 @@
 export const texts = {
   en: {
     home: '/', privacy: '/privacy', other: 'Türkçe', shots: 'en-US',
+    lost: 'This page does not exist', lostText: 'The address may be mistyped, or the page has moved.', lostBack: 'Go to the home page',
     title: 'Gigaraft: download manager for large AI models on Windows',
     about: 'A free, open source download manager for Windows 11. Finishes large AI models on a bad connection, checks them and opens them in LM Studio, Ollama or ComfyUI.',
     skip: 'Skip to the content', navCode: 'Source code', navPrivacy: 'Privacy',
@@ -38,6 +39,7 @@ export const texts = {
   },
   tr: {
     home: '/tr/', privacy: '/tr/gizlilik', other: 'English', shots: 'tr-TR',
+    lost: 'Böyle bir sayfa yok', lostText: 'Adres yanlış yazılmış ya da sayfa taşınmış olabilir.', lostBack: 'Ana sayfaya dön',
     title: 'Gigaraft: Windows için büyük yapay zekâ modeli indirme yöneticisi',
     about: 'Windows 11 için ücretsiz, açık kaynak indirme yöneticisi. Büyük yapay zekâ modellerini kötü internette bile bitirir, denetler, LM Studio, Ollama veya ComfyUI ile açar.',
     skip: 'İçeriğe geç', navCode: 'Kaynak kod', navPrivacy: 'Gizlilik',

@@ -17,25 +17,25 @@ use dm_huggingface::Depth;
 use options::Options;
 use session::{Outcome, Session};
 
-const USAGE: &str = "Kullanım:
-  dm-cli get <bağlantı> <klasör> [sha256]        tek dosya indirir
-  dm-cli batch <liste.txt> <klasör>              dosyadaki bütün bağlantıları indirir (- : yapıştırılan metin)
-  dm-cli repo-list <depo> [süzgeç]               Hugging Face deposundaki dosyaları gösterir
-  dm-cli repo-get <depo> <klasör> [süzgeç]       eksik dosyaları indirir
-  dm-cli repo-check <depo> <klasör> [süzgeç]     klasörü depoyla karşılaştırır
-  dm-cli repo-repair <depo> <klasör> [süzgeç]    eksik ve bozuk dosyaları yeniden indirir
-  dm-cli repo-updates <klasör>                   indirilen depoların yeni sürümü var mı, gösterir
-  dm-cli repo-update <klasör>                    yalnızca değişen dosyaları indirir
-Süzgeç örneği: \"*Q4_K_M*.gguf\"
+const USAGE: &str = "Usage:
+  dm-cli get <link> <folder> [sha256]            downloads one file
+  dm-cli batch <list.txt> <folder>               downloads every link in the file (-: pasted text)
+  dm-cli repo-list <repository> [filter]         shows the files of a Hugging Face repository
+  dm-cli repo-get <repository> <folder> [filter]     downloads the missing files
+  dm-cli repo-check <repository> <folder> [filter]   compares the folder with the repository
+  dm-cli repo-repair <repository> <folder> [filter]  downloads missing and damaged files again
+  dm-cli repo-updates <folder>                   shows whether the repositories have new versions
+  dm-cli repo-update <folder>                    downloads new, changed and missing files
+Example of a filter: \"*Q4_K_M*.gguf\"
 
-Seçenekler:
-  --speed 2,5            en fazla saniyede 2,5 MB
-  --hours 01:00-08:00    yalnızca bu saatlerde indirir
-  --outside-speed 1      bu saatlerin dışında durmak yerine saniyede 1 MB ile sürer
-  --parallel 3           aynı anda inen dosya sayısı
-  --shutdown             bitince bilgisayarı kapatır (60 saniye içinde vazgeçilebilir)
-  --again                başka klasörde olsa bile yeniden indirir
-  --data <klasör>        indirme listesinin yeri; ortak kullanılırsa aynı dosyalar fark edilir";
+Options:
+  --speed 2.5            at most 2.5 MB per second
+  --hours 01:00-08:00    pauses downloads outside these hours
+  --outside-speed 1      limits downloads to 1 MB per second outside these hours instead
+  --parallel 3           how many files download at once
+  --shutdown             turns the computer off when finished (Ctrl+C within 60 seconds cancels it)
+  --again                downloads even if the file is already in another folder
+  --data <folder>        where the download list is kept; sharing one reveals duplicates";
 
 #[tokio::main]
 async fn main() -> ExitCode {
@@ -43,7 +43,7 @@ async fn main() -> ExitCode {
         Ok(Outcome::Done(true)) => ExitCode::SUCCESS,
         Ok(_) => ExitCode::FAILURE,
         Err(error) => {
-            eprintln!("Hata: {error}");
+            eprintln!("Error: {error}");
             ExitCode::FAILURE
         }
     }
@@ -109,9 +109,9 @@ async fn batch(list: &str, folder: &Path, options: &Options) -> Result<Outcome, 
     };
     let links = dm_engine::links_in_text(&text);
     if links.is_empty() {
-        return Err("Listede bağlantı bulunamadı.".into());
+        return Err("There are no links in the list.".into());
     }
-    println!("{} bağlantı bulundu.", links.len());
+    println!("Links found: {}", links.len());
     let session = Session::open(folder, options)?;
     fetch_links(&session, &links, folder, None).await
 }
@@ -125,8 +125,8 @@ async fn fetch_links(
     let mut jobs = Vec::new();
     for link in links {
         if let Some(copy) = session.existing_copy(link, sha256, None)? {
-            println!("Bu dosya zaten var, indirilmedi: {}", copy.display());
-            println!("Yine de indirmek için --again ekleyin.");
+            println!("Skipped, there is a copy at: {}", copy.display());
+            println!("Add --again to download it anyway.");
             continue;
         }
         let id = session.prepare(link, folder, None, sha256).await?;
@@ -137,7 +137,7 @@ async fn fetch_links(
     session
         .work(jobs, |info| {
             if let Some(path) = &info.final_path {
-                println!("Tamamlandı: {}", path.display());
+                println!("Finished: {}", path.display());
             }
             Ok(true)
         })

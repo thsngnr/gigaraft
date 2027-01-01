@@ -22,16 +22,16 @@ async fn load(link: &str, filter: &str) -> Result<Repo> {
         dm_huggingface::list(&endpoint, link).await.map_err(|e| text::explain_repo(&e))?;
     repo.select(filter);
     if repo.files.is_empty() {
-        return Err("Seçime uyan dosya yok.".into());
+        return Err("No file matches the filter.".into());
     }
     println!(
-        "{}: {} dosya, {}",
+        "{}: files: {}, size: {}",
         repo.name,
         repo.files.len(),
         text::size(repo.files.iter().map(|file| file.size).sum())
     );
     if repo.needs_login {
-        println!("Uyarı: Bu depo oturum açmayı gerektiriyor, dosyaları indirilemeyebilir.");
+        println!("Warning: this repository needs a login. Some files may fail to download.");
     }
     Ok(repo)
 }
@@ -54,7 +54,7 @@ fn compare<'a>(repo: &'a Repo, folder: &Path, depth: Depth) -> Result<Vec<(&'a R
     let show_progress = depth == Depth::Content && std::io::stdout().is_terminal();
     for (i, file) in repo.files.iter().enumerate() {
         if show_progress {
-            print!("\rKontrol ediliyor: {}/{}", i + 1, repo.files.len());
+            print!("\rChecking: {}/{}", i + 1, repo.files.len());
             std::io::stdout().flush()?;
         }
         results.push((file, dm_huggingface::check(folder, file, depth)?));
@@ -64,9 +64,9 @@ fn compare<'a>(repo: &'a Repo, folder: &Path, depth: Depth) -> Result<Vec<(&'a R
     }
     let count = |wanted| results.iter().filter(|(_, state)| *state == wanted).count();
     println!(
-        "{} {}, {} eksik, {} boyutu yanlış, {} bozuk",
+        "{} {}, {} missing, {} wrong size, {} damaged",
         count(State::Good),
-        if depth == Depth::Content { "sağlam" } else { "mevcut" },
+        if depth == Depth::Content { "intact" } else { "present" },
         count(State::Missing),
         count(State::WrongSize),
         count(State::Damaged)
@@ -74,9 +74,9 @@ fn compare<'a>(repo: &'a Repo, folder: &Path, depth: Depth) -> Result<Vec<(&'a R
     for (file, state) in &results {
         let label = match state {
             State::Good => continue,
-            State::Missing => "eksik",
-            State::WrongSize => "boyutu yanlış",
-            State::Damaged => "bozuk",
+            State::Missing => "missing",
+            State::WrongSize => "wrong size",
+            State::Damaged => "damaged",
         };
         println!("  {label}: {}", file.path);
     }
@@ -110,7 +110,7 @@ pub async fn fetch(
     let outcome = delivery.run(&session, &mut library, wanted).await?;
     let untouched = !repair && results.iter().any(|(_, state)| *state == State::WrongSize);
     if untouched {
-        println!("Boyutu yanlış dosyalara dokunulmadı. Yenilemek için repo-repair kullanın.");
+        println!("Files with a wrong size were left alone. Use repo-repair to replace them.");
     }
     Ok(conclude(outcome, !untouched))
 }
@@ -120,7 +120,7 @@ pub async fn fetch(
 pub async fn update(folder: &Path, download: bool, options: &Options) -> Result<Outcome> {
     let mut library = Library::open(folder)?;
     if library.projects.is_empty() {
-        return Err("Bu klasöre depo indirilmemiş.".into());
+        return Err("No repository was downloaded to this folder.".into());
     }
     let session = if download { Some(Session::open(folder, options)?) } else { None };
     let mut complete = true;
@@ -159,7 +159,7 @@ pub async fn update(folder: &Path, download: bool, options: &Options) -> Result<
 
 fn describe(changes: &Changes) {
     if changes.is_empty() {
-        println!("  Güncel.");
+        println!("  Up to date.");
         return;
     }
     let size = changes
@@ -170,30 +170,33 @@ fn describe(changes: &Changes) {
         .map(|file| file.size)
         .sum();
     println!(
-        "  {} dosya güncellendi, {} yeni dosya var, {} dosya klasörde eksik, indirilecek: {}",
+        "  {} updated, {} new, {} missing in the folder, to download: {}",
         changes.updated.len(),
         changes.added.len(),
         changes.lost.len(),
         text::size(size)
     );
     for file in &changes.lost {
-        println!("  eksik: {} ({})", file.path, text::size(file.size));
+        println!("  missing: {} ({})", file.path, text::size(file.size));
     }
     for file in &changes.updated {
-        println!("  güncellendi: {} ({})", file.path, text::size(file.size));
+        println!("  updated: {} ({})", file.path, text::size(file.size));
     }
     for file in &changes.added {
-        println!("  yeni: {} ({})", file.path, text::size(file.size));
+        println!("  new: {} ({})", file.path, text::size(file.size));
     }
     for path in &changes.removed {
-        println!("  depodan kaldırılmış, sizdeki duruyor: {path}");
+        println!("  removed from the repository, yours is kept: {path}");
     }
 }
 
 fn conclude(outcome: Outcome, rest_is_good: bool) -> Outcome {
     let Outcome::Done(good) = outcome else { return outcome };
     let complete = good && rest_is_good;
-    println!("{}", if complete { "Hepsi tamam." } else { "Bazı dosyalar tamamlanamadı." });
+    println!(
+        "{}",
+        if complete { "Everything is complete." } else { "Some files could not be completed." }
+    );
     Outcome::Done(complete)
 }
 
@@ -222,8 +225,8 @@ impl Delivery<'_> {
                 None => None,
             };
             if let Some(copy) = copy {
-                println!("  Bu dosya zaten var, indirilmedi: {}", copy.display());
-                println!("  Yine de indirmek için --again ekleyin.");
+                println!("  Skipped, there is a copy at: {}", copy.display());
+                println!("  Add --again to download it anyway.");
                 complete = false;
             } else {
                 missing.push(file);
@@ -242,7 +245,8 @@ impl Delivery<'_> {
         let outcome = session
             .work(jobs, |info| {
                 let file = &files[&info.id];
-                let arrived = info.final_path.as_deref().ok_or("dosya yolu eksik")?;
+                let arrived =
+                    info.final_path.as_deref().ok_or("the path of the file is missing")?;
                 let good = self.put_in_place(file, arrived)?;
                 if good {
                     library.record(self.repo, self.filter, file)?;
@@ -274,7 +278,7 @@ impl Delivery<'_> {
         if needed > free {
             let (needed, free) = (text::size(needed), text::size(free));
             return Err(format!(
-                "Diskte yer yetmiyor: {needed} gerekiyor, {free} boş. Hiçbir şey indirilmedi."
+                "Not enough space: {needed} needed, {free} free. Nothing was downloaded."
             )
             .into());
         }
@@ -285,7 +289,7 @@ impl Delivery<'_> {
         let target = std::path::absolute(file.location(self.folder))?;
         if arrived != target {
             if let Some(aside) = dm_huggingface::move_aside(&target, self.suffix)? {
-                println!("Önceki dosya saklandı: {}", aside.display());
+                println!("The earlier file was kept: {}", aside.display());
             }
             dm_engine::move_new(arrived, &target)?;
         }
@@ -294,7 +298,9 @@ impl Delivery<'_> {
         let depth = if file.sha256().is_some() { Depth::Size } else { Depth::Content };
         let good = dm_huggingface::check(self.folder, file, depth)? == State::Good;
         if !good {
-            eprintln!("İnen dosya depodakiyle aynı değil. repo-repair ile yeniden deneyin.");
+            eprintln!(
+                "The file differs from the one in the repository. Try again with repo-repair."
+            );
         }
         Ok(good)
     }

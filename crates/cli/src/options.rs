@@ -21,25 +21,25 @@ pub fn parse(arguments: &[String]) -> Result<(Vec<&str>, Options), String> {
     let mut outside = None;
     let mut rest = arguments.iter().map(String::as_str);
     while let Some(argument) = rest.next() {
-        let mut value = || rest.next().ok_or(format!("{argument} için bir değer gerekiyor."));
+        let mut value = || rest.next().ok_or(format!("{argument} needs a value."));
         match argument {
             "--speed" => options.rules.bytes_per_second = Some(speed(value()?)?),
             "--outside-speed" => outside = Some(speed(value()?)?),
             "--hours" => options.rules.hours = Some(hours(value()?)?),
             "--parallel" => {
                 let number = value()?.parse().ok().filter(|n| (1..=20).contains(n));
-                options.rules.max_active = number.ok_or("--parallel 1 ile 20 arasında olmalı.")?;
+                options.rules.max_active = number.ok_or("--parallel must be between 1 and 20.")?;
             }
             "--data" => options.data = Some(value()?.into()),
             "--shutdown" => options.shut_down = true,
             "--again" => options.again = true,
-            other if other.starts_with("--") => return Err(format!("Bilinmeyen seçenek: {other}")),
+            other if other.starts_with("--") => return Err(format!("Unknown option: {other}")),
             other => plain.push(other),
         }
     }
     match (&mut options.rules.hours, outside) {
         (Some(hours), outside) => hours.otherwise = outside,
-        (None, Some(_)) => return Err("--outside-speed yalnızca --hours ile kullanılır.".into()),
+        (None, Some(_)) => return Err("--outside-speed only works together with --hours.".into()),
         (None, None) => {}
     }
     Ok((plain, options))
@@ -48,7 +48,7 @@ pub fn parse(arguments: &[String]) -> Result<(Vec<&str>, Options), String> {
 /// Megabytes per second, with a point or a comma.
 fn speed(text: &str) -> Result<u64, String> {
     let number = text.replace(',', ".").parse::<f64>().ok().filter(|n| *n >= 0.01 && *n < 1e6);
-    Ok((number.ok_or(format!("Hız anlaşılamadı: {text}. Örnek: 2,5"))? * 1e6) as u64)
+    Ok((number.ok_or(format!("Not a speed: {text}. Example: 2.5"))? * 1e6) as u64)
 }
 
 /// `01:00-08:00`
@@ -61,7 +61,7 @@ fn hours(text: &str) -> Result<Hours, String> {
     text.split_once('-')
         .and_then(|(from, to)| Some((minute(from)?, minute(to)?)))
         .map(|(from, to)| Hours { from, to, otherwise: None })
-        .ok_or(format!("Saat anlaşılamadı: {text}. Örnek: 01:00-08:00"))
+        .ok_or(format!("Not a time range: {text}. Example: 01:00-08:00"))
 }
 
 #[cfg(test)]

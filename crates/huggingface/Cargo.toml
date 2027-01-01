@@ -7,7 +7,7 @@ license.workspace = true
 publish.workspace = true
 
 [dependencies]
-dm-engine = { version = "0.1.0", path = "../engine" }
+dm-engine = { version = "1.0.2", path = "../engine" }
 percent-encoding = "2.3.2"
 reqwest = { version = "0.13.6", default-features = false, features = ["native-tls", "system-proxy"] }
 serde = { version = "1.0.230", features = ["derive"] }

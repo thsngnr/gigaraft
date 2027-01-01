@@ -63,13 +63,13 @@ impl Site {
 fn downloads_checks_and_repairs_a_folder() {
     let site = Site::new("repair", |_| {});
     let (ok, text) = site.run("repo-check");
-    assert!(!ok && text.contains("0 sağlam, 2 eksik"), "{text}");
+    assert!(!ok && text.contains("0 intact, 2 missing"), "{text}");
 
     let (ok, text) = site.run("repo-get");
     assert!(ok, "{text}");
     assert_eq!(std::fs::read_to_string(site.folder.join(".gitattributes")).unwrap(), SMALL);
     let (ok, text) = site.run("repo-check");
-    assert!(ok && text.contains("2 sağlam, 0 eksik"), "{text}");
+    assert!(ok && text.contains("2 intact, 0 missing"), "{text}");
 
     // The same size, one byte changed: only the checksum can tell.
     let mut data = std::fs::read(site.model()).unwrap();
@@ -77,7 +77,7 @@ fn downloads_checks_and_repairs_a_folder() {
     std::fs::write(site.model(), &data).unwrap();
     std::fs::write(site.folder.join(".gitattributes"), "hello earth\n").unwrap();
     let (ok, text) = site.run("repo-check");
-    assert!(!ok && text.contains("0 sağlam, 0 eksik, 0 boyutu yanlış, 2 bozuk"), "{text}");
+    assert!(!ok && text.contains("0 intact, 0 missing, 0 wrong size, 2 damaged"), "{text}");
 
     let (ok, text) = site.run("repo-repair");
     assert!(ok, "{text}");
@@ -96,7 +96,7 @@ fn never_accepts_wrong_data() {
     // The site announces one file and delivers another of the same size.
     let site = Site::new("wrong", |behavior| behavior.content.seed = 6);
     let (ok, text) = site.run("repo-get");
-    assert!(!ok && text.contains("doğrulama kodu tutmuyor"), "{text}");
+    assert!(!ok && text.contains("does not match"), "{text}");
     assert!(!site.model().exists());
 }
 
@@ -104,7 +104,7 @@ fn never_accepts_wrong_data() {
 fn an_expired_or_refused_file_does_not_stop_the_others() {
     let site = Site::new("refused", |behavior| behavior.faults = [Fault::Status(404, None)].into());
     let (ok, text) = site.run("repo-get");
-    assert!(!ok && text.contains("bulunamadı"), "{text}");
+    assert!(!ok && text.contains("was not found"), "{text}");
     assert!(site.folder.join(".gitattributes").exists());
     let (ok, text) = site.run("repo-get");
     assert!(ok, "{text}");
@@ -115,7 +115,7 @@ fn notices_and_fetches_new_versions() {
     let site = Site::new("update", |_| {});
     assert!(site.run("repo-get").0);
     let (ok, text) = site.folder_only("repo-updates");
-    assert!(ok && text.contains("Güncel."), "{text}");
+    assert!(ok && text.contains("Up to date."), "{text}");
 
     let old = std::fs::read(site.model()).unwrap();
     site.server.change(|behavior| {
@@ -125,18 +125,18 @@ fn notices_and_fetches_new_versions() {
         behavior.pages[0].1 = behavior.pages[0].1.replace(&before, &behavior.content.sha256());
     });
     let (ok, text) = site.folder_only("repo-updates");
-    assert!(ok && text.contains("1 dosya güncellendi, 0 yeni"), "{text}");
+    assert!(ok && text.contains("1 updated, 0 new"), "{text}");
     assert_eq!(std::fs::read(site.model()).unwrap(), old, "looking must not change anything");
 
     let (ok, text) = site.folder_only("repo-update");
     assert!(ok, "{text}");
     assert!(site.run("repo-check").0);
     assert!(std::fs::read(site.folder.join("q4").join("model.gguf.eski")).unwrap() == old);
-    assert!(site.folder_only("repo-updates").1.contains("Güncel."));
+    assert!(site.folder_only("repo-updates").1.contains("Up to date."));
 
     std::fs::remove_file(site.model()).unwrap();
     let (ok, text) = site.folder_only("repo-updates");
-    assert!(ok && text.contains("1 dosya klasörde eksik"), "{text}");
+    assert!(ok && text.contains("1 missing in the folder"), "{text}");
     assert!(site.folder_only("repo-update").0);
     assert!(site.model().exists());
 }
@@ -155,7 +155,7 @@ fn does_not_download_the_same_model_twice() {
     assert!(get("one", &[]).0);
     let sent = site.server.sent();
     let (ok, text) = get("two", &[]);
-    assert!(!ok && text.contains("zaten var"), "{text}");
+    assert!(!ok && text.contains("there is a copy"), "{text}");
     assert_eq!(site.server.sent(), sent);
     let (ok, text) = get("two", &["--again"]);
     assert!(ok, "{text}");
@@ -170,9 +170,9 @@ fn downloads_a_pasted_list() {
     std::fs::write(&list, lines).unwrap();
     let (list, folder) = (list.to_str().unwrap(), site.folder.to_str().unwrap());
     let (ok, text) = site.command(&["batch", list, folder, "--parallel", "2"]);
-    assert!(ok && text.contains("2 bağlantı bulundu"), "{text}");
+    assert!(ok && text.contains("Links found: 2"), "{text}");
     assert!(site.folder.join("a.bin").exists() && site.folder.join("b.bin").exists());
     let sent = site.server.sent();
-    assert!(site.command(&["batch", list, folder]).1.contains("zaten var"));
+    assert!(site.command(&["batch", list, folder]).1.contains("there is a copy"));
     assert_eq!(site.server.sent(), sent);
 }

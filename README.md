@@ -56,7 +56,7 @@ cargo test     # runs the tests against a local server that cuts connections on 
 | `crates/engine` | The download engine (Rust) |
 | `crates/huggingface` | Hugging Face and ModelScope |
 | `crates/service` | The background process: queue, library and tray icon |
-| `crates/cli` | Command line for developers, its messages are still in Turkish |
+| `crates/cli` | Command line for developers |
 | `crates/test-server` | A server that misbehaves, for the tests |
 | `app` | The window (C#, WinUI 3) |
 | `site` | The website, gigaraft.com |

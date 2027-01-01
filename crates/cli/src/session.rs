@@ -111,7 +111,7 @@ impl<'a> Session<'a> {
         let mut names: HashMap<DownloadId, String> = jobs.iter().cloned().collect();
         let already: u64 = self.bytes(&names)?;
         if already > 0 {
-            println!("Kaldığı yerden devam ediyor: {} hazır", text::size(already));
+            println!("Continuing: {} already here", text::size(already));
         }
         for (id, _) in &jobs {
             engine.enqueue(*id)?;
@@ -137,7 +137,7 @@ impl<'a> Session<'a> {
                             ErrorKind::HashMismatch | ErrorKind::RemoteChanged
                         );
                         if start_over && restarted.insert(info.id) {
-                            println!("{name}: baştan indiriliyor");
+                            println!("{name}: starting over");
                             engine.restart(info.id)?;
                             continue;
                         }
@@ -146,7 +146,7 @@ impl<'a> Session<'a> {
                     (Status::Waiting, Some(error)) => {
                         if complaints.insert(info.id, error.kind) != Some(error.kind) {
                             clear_line();
-                            println!("{name}: {} Sonra yeniden denenecek.", text::explain(error));
+                            println!("{name}: {} Will try again later.", text::explain(error));
                         }
                         continue;
                     }
@@ -154,7 +154,7 @@ impl<'a> Session<'a> {
                 };
                 clear_line();
                 let left = names.len() - 1;
-                let mark = if good { "tamam" } else { "olmadı" };
+                let mark = if good { "done" } else { "failed" };
                 println!("[{}/{total}] {name}: {mark}", total - left);
                 all_good &= good;
                 names.remove(&info.id);
@@ -164,7 +164,7 @@ impl<'a> Session<'a> {
             if let Some(hours) = self.options.rules.hours.filter(|_| idle && !names.is_empty())
                 && !std::mem::replace(&mut told_hours, true)
             {
-                println!("Saat {} bekleniyor.", text::clock(hours.from));
+                println!("Waiting until {}.", text::clock(hours.from));
             }
             speed.show(&list);
             tokio::select! {
@@ -172,7 +172,7 @@ impl<'a> Session<'a> {
                 _ = tokio::signal::ctrl_c() => {
                     engine.shutdown().await;
                     clear_line();
-                    println!("Durduruldu. Aynı komut kaldığı yerden devam eder.");
+                    println!("Stopped. The same command continues from here.");
                     return Ok(Outcome::Interrupted);
                 }
             }
@@ -209,7 +209,7 @@ impl Speed {
             *self = Self {
                 since: Instant::now(),
                 before: now,
-                text: format!(", saniyede {}", text::size(rate as u64)),
+                text: format!(", {}/s", text::size(rate as u64)),
             };
         }
         let total = list.iter().filter_map(|info| info.total).sum::<u64>();
@@ -226,12 +226,12 @@ fn clear_line() {
 
 /// Leaves a minute to change one's mind, then turns the computer off.
 pub async fn shut_down() -> std::io::Result<()> {
-    println!("Bilgisayar 60 saniye sonra kapanacak. Vazgeçmek için Ctrl+C.");
+    println!("The computer turns off in 60 seconds. Press Ctrl+C to prevent it.");
     tokio::select! {
         () = tokio::time::sleep(Duration::from_secs(60)) => {
             dm_engine::turn_off()?;
         }
-        _ = tokio::signal::ctrl_c() => println!("Kapatılmayacak."),
+        _ = tokio::signal::ctrl_c() => println!("It stays on."),
     }
     Ok(())
 }

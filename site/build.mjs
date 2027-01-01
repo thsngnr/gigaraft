@@ -44,21 +44,27 @@ const home = t => `
 
 const page = (lang, kind) => {
   const t = texts[lang], o = texts[lang === 'en' ? 'tr' : 'en'];
-  const path = kind === 'home' ? 'home' : 'privacy';
-  const title = kind === 'home' ? t.title : t.privTitle;
+  const path = kind === 'privacy' ? 'privacy' : 'home';
+  const title = { home: t.title, privacy: t.privTitle, lost: t.lost }[kind];
+  const body = {
+    home: () => home(t),
+    privacy: () => `<div class="wrap page"><h1>${t.privTitle}</h1>${t.privBody}</div>`,
+    lost: () => `<div class="wrap page"><h1>${t.lost}</h1><p>${t.lostText}</p><p><a href="${t.home}">${t.lostBack}</a></p></div>`,
+  }[kind]();
+  const place = kind === 'lost' ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE}${t[path]}">
+<link rel="alternate" hreflang="en" href="${SITE}${texts.en[path]}"><link rel="alternate" hreflang="tr" href="${SITE}${texts.tr[path]}">`;
   return `<!DOCTYPE html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title><meta name="description" content="${t.about}">
-<link rel="canonical" href="${SITE}${t[path]}">
-<link rel="alternate" hreflang="en" href="${SITE}${texts.en[path]}"><link rel="alternate" hreflang="tr" href="${SITE}${texts.tr[path]}">
+${place}
 <link rel="icon" href="/gigaraft.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${t.about}">
-<meta property="og:type" content="website"><meta property="og:url" content="${SITE}${t[path]}">
+<meta property="og:type" content="website">${kind === 'lost' ? '' : `<meta property="og:url" content="${SITE}${t[path]}">`}
 <meta property="og:image" content="${SITE}/img/${t.shots}/1-downloads.png"><meta name="twitter:card" content="summary_large_image">
 </head><body><a class="skip" href="#content">${t.skip}</a>
 <header><div class="wrap"><a class="name" href="${t.home}"><img src="/gigaraft.svg" width="36" height="36" alt="">Gigaraft</a>
 <nav><a href="${CODE}">${t.navCode}</a><a href="${t.privacy}">${t.navPrivacy}</a><a href="${o[path]}" lang="${lang === 'en' ? 'tr' : 'en'}">${t.other}</a></nav></div></header>
-<main id="content">${kind === 'home' ? home(t) : `<div class="wrap page"><h1>${t.privTitle}</h1>${t.privBody}</div>`}</main>
+<main id="content">${body}</main>
 <footer><div class="wrap"><div class="links"><a href="${CODE}">GitHub</a><a href="${t.privacy}">${t.navPrivacy}</a><a href="${SUPPORT}">${t.support}</a><a href="mailto:support@gigaraft.com">${t.mail}</a></div><p>${t.legal}</p></div></footer>
 </body></html>
 `;
@@ -70,12 +76,14 @@ writeFileSync(join(dist, 'index.html'), page('en', 'home'));
 writeFileSync(join(dist, 'privacy.html'), page('en', 'privacy'));
 writeFileSync(join(dist, 'tr/index.html'), page('tr', 'home'));
 writeFileSync(join(dist, 'tr/gizlilik.html'), page('tr', 'privacy'));
+// Without these the host shows the home page for every wrong address.
+writeFileSync(join(dist, '404.html'), page('en', 'lost'));
+writeFileSync(join(dist, 'tr/404.html'), page('tr', 'lost'));
 copyFileSync(join(here, 'style.css'), join(dist, 'style.css'));
 copyFileSync(join(here, '../docs/logo/gigaraft.svg'), join(dist, 'gigaraft.svg'));
 for (const lang of ['en-US', 'tr-TR']) {
   mkdirSync(join(dist, 'img', lang), { recursive: true });
-  for (const name of ['1-downloads', '2-discover', '3-model'])
-  {
+  for (const name of ['1-downloads', '2-discover', '3-model']) {
     copyFileSync(join(here, '../docs/store', lang, `${name}.png`), join(dist, 'img', lang, `${name}.png`));
     // A whole window is too small to read on a phone. These show the app in a small window.
     copyFileSync(join(here, 'img', lang, `${name}.png`), join(dist, 'img', lang, `${name}-small.png`));
