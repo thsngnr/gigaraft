@@ -88,7 +88,7 @@
 
           <InfoBar x:Name="MessageBar" Visibility="{x:Bind MessageBar.IsOpen, Mode=OneWay}" Grid.Row="1" Margin="28,0,28,8">
             <InfoBar.ActionButton>
-              <Button x:Name="MessageButton" x:Uid="AgainButton" Click="OnAddAgain" />
+              <Button x:Name="MessageButton" Click="OnMessageButton" />
             </InfoBar.ActionButton>
           </InfoBar>
 

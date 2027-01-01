@@ -15,6 +15,81 @@ public sealed partial class MainWindow
     /// <summary>Links that were not added the last time.</summary>
     private string leftLinks = "";
 
+    /// <summary>Came from the browser and is still waiting for the user.</summary>
+    private string? receivedLink;
+
+    /// <summary>More links from the browser, for which there was no place in the box.</summary>
+    private readonly List<string> moreLinks = [];
+
+    /// <summary>Arrived before the engine was there.</summary>
+    private readonly Queue<Incoming> heldLinks = new();
+    private bool isReady;
+
+    /// <summary>Shows what the browser has sent. Only the user can start the download.</summary>
+    internal void Receive(Incoming? incoming)
+    {
+        if (incoming is null)
+        {
+            return;
+        }
+
+        if (!isReady)
+        {
+            if (heldLinks.Count < MostLinks)
+            {
+                heldLinks.Enqueue(incoming);
+            }
+
+            return;
+        }
+
+        if (incoming.IsModel)
+        {
+            OpenModel(incoming.Link.AbsoluteUri, incoming.File);
+            return;
+        }
+
+        Tabs.SelectedItem = DownloadsTab;
+        Show(DownloadsPage);
+        var link = incoming.Link.AbsoluteUri;
+        if (LinkBox.Text.Trim().Length == 0)
+        {
+            receivedLink = link;
+            LinkBox.Text = link;
+        }
+        else if (LinkBox.Text != link && !moreLinks.Contains(link) && moreLinks.Count < MostLinks)
+        {
+            // What the user has typed, or the link that came before, stays.
+            moreLinks.Add(link);
+        }
+
+        TellReceived();
+    }
+
+    private void TellReceived()
+    {
+        if (moreLinks.Count > 0)
+        {
+            Show(InfoBarSeverity.Informational, Text.Get("Received_More", moreLinks.Count), Text.Get("Received_Show"), ShowMore);
+        }
+        else if (receivedLink is not null)
+        {
+            Show(InfoBarSeverity.Informational, Text.Get("Received", new Uri(receivedLink).Host));
+        }
+    }
+
+    private async void ShowMore()
+    {
+        if (receivedLink is not null)
+        {
+            moreLinks.Insert(0, receivedLink);
+            LinkBox.Text = "";
+        }
+
+        MessageBar.IsOpen = false;
+        await AddManyAsync(leftLinks);
+    }
+
     private static List<string> LinksIn(string text) =>
         [.. text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)
             .Where(part => Uri.TryCreate(part, UriKind.Absolute, out var link) && link.Scheme is "http" or "https")
@@ -72,7 +147,8 @@ public sealed partial class MainWindow
         }
 
         box.TextChanged += (_, _) => Recount();
-        box.Text = text;
+        box.Text = string.Join("\n", ((string[])[text, .. moreLinks]).Where(part => part.Length > 0));
+        moreLinks.Clear();
         Recount();
         dialog.Content = new StackPanel
         {

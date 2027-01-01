@@ -1,20 +1,19 @@
 // SPDX-License-Identifier: GPL-3.0-only. Additional permission: see NOTICE.md
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
-using Microsoft.Windows.AppLifecycle;
 
 namespace Gigaraft;
 
 public partial class App : Application
 {
     private readonly Settings settings;
-    private readonly AppInstance instance;
+    private readonly Inbox inbox;
     private MainWindow? window;
 
-    public App(Settings settings, AppInstance instance)
+    internal App(Settings settings, Inbox inbox)
     {
         this.settings = settings;
-        this.instance = instance;
+        this.inbox = inbox;
         Text.UseOneLanguage();
         InitializeComponent();
         UnhandledException += (_, e) => WriteDown(e.Exception);
@@ -39,6 +38,10 @@ public partial class App : Application
         window = new MainWindow(settings);
         window.Activate();
         var queue = DispatcherQueue.GetForCurrentThread();
-        instance.Activated += (_, _) => queue.TryEnqueue(window.BringToFront);
+        inbox.Open(link => queue.TryEnqueue(() =>
+        {
+            window.BringToFront();
+            window.Receive(link);
+        }));
     }
 }

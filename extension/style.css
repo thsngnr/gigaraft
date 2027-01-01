@@ -1,0 +1,34 @@
+/* SPDX-License-Identifier: GPL-3.0-only. The colors of app/Theme.xaml. */
+:root { color-scheme: light dark;
+  --page: light-dark(#FAF8F2, #101E22); --band: light-dark(#F4EFE3, #082C35); --ink: light-dark(#0B3C49, #F4EFE3); --sub: light-dark(#425B61, #B8CDCF);
+  --line: light-dark(#74838680, #77919680); --card: light-dark(#FFFFFF, #192D33); --chosen: light-dark(#DCECEB, #0B3C49); --go: #FF7A3D; --go-text: #101E22; }
+* { box-sizing: border-box; }
+body { margin: 0; width: 360px; background: var(--page); color: var(--ink); font: 14px/1.45 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+header { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: var(--band); }
+h1 { font-size: 15px; font-weight: 600; margin: 0; overflow-wrap: anywhere; }
+main { padding: 14px 16px; }
+p { margin: 0 0 12px; color: var(--sub); }
+p:empty { display: none; }
+fieldset { border: 0; padding: 0; margin: 0 0 14px; }
+legend { padding: 0; margin-bottom: 8px; color: var(--sub); }
+fieldset:not([hidden]) { max-height: 300px; overflow-y: auto; }
+label { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 6px 12px; background: var(--card); border: 1px solid var(--line); border-top-width: 0; cursor: pointer; }
+legend + label { border-top-width: 1px; }
+label:has(:checked) { background: var(--chosen); }
+label span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+label b { font: 600 13px "Cascadia Mono", Consolas, monospace; white-space: nowrap; }
+input { accent-color: var(--ink); margin: 0; width: 16px; height: 16px; flex: none; }
+button, .button { display: block; width: 100%; min-height: 40px; padding: 8px 16px; border: 0; border-radius: 6px; background: var(--go); color: var(--go-text); font: 600 14px "Segoe UI", system-ui, sans-serif; text-align: center; text-decoration: none; cursor: pointer; }
+button:hover, .button:hover { filter: brightness(1.06); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: -2px; }
+label :focus-visible { outline: 0; }
+[hidden] { display: none; }
+footer { padding: 10px 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--sub); }
+a { color: inherit; }
+.welcome { width: auto; max-width: 40rem; margin: 0 auto; font-size: 16px; }
+.welcome header { background: none; padding: 48px 24px 8px; }
+.welcome h1 { font-size: 28px; text-wrap: balance; }
+.welcome main { padding: 16px 24px 48px; }
+.welcome li { margin-bottom: 10px; }
+.welcome .button { display: inline-block; width: auto; }

@@ -18,6 +18,8 @@ It finishes big files on a bad connection, checks them, and helps you open them.
   and explains where to click.
 - **Keeps working in the background** with a queue, hours, a speed limit and "then turn off".
 - **Models that need a login.** Your Hugging Face key stays in the Windows Credential Manager.
+- **Works from the browser** with an optional extension for Chrome and Edge (not in the stores yet,
+  see [`extension`](extension)). Nothing downloads before you press the button in Gigaraft.
 - Downloads ordinary files too. The app speaks English and Turkish.
 
 It does not download from video sites, bypass DRM or support torrents.
@@ -59,7 +61,11 @@ cargo test     # runs the tests against a local server that cuts connections on 
 | `crates/cli` | Command line for developers |
 | `crates/test-server` | A server that misbehaves, for the tests |
 | `app` | The window (C#, WinUI 3) |
+| `extension` | The extension for Chrome and Edge, packed by `extension/build.ps1` |
 | `site` | The website, gigaraft.com |
+
+To try the extension, load the folder `extension` as an unpacked extension and let `gigaraft:` links open
+your build: `extension\register.ps1 -Program <path of Gigaraft.exe>` (`-Remove` undoes it).
 
 After a change to the packages, run `node licenses.mjs` to renew the list of their licenses.
 

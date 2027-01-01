@@ -19,6 +19,9 @@ public sealed partial class ModelPage : UserControl
     private EngineClient? engine;
     private Settings? settings;
     private string link = "";
+
+    /// <summary>The file that the user has already chosen in the browser.</summary>
+    private string? asked;
     private ModelOffer? offer;
     private int latest;
     private bool filling;
@@ -48,9 +51,10 @@ public sealed partial class ModelPage : UserControl
         settings = choices;
     }
 
-    public async Task OpenAsync(string repository)
+    public async Task OpenAsync(string repository, string? file = null)
     {
         link = repository;
+        asked = file;
         var name = repository.Split("://")[^1];
         foreach (var start in (string[])["www.", "huggingface.co/", "hf.co/", "modelscope.cn/", "models/"])
         {
@@ -172,7 +176,8 @@ public sealed partial class ModelPage : UserControl
 
         var models = offer.Choices.Where(choice => choice.Kind == "model").ToList();
         var several = models.Select(choice => choice.Model.ToLowerInvariant()).Distinct().Count() > 1;
-        var suggested = offer.Suggested is { } at ? offer.Choices[at] : null;
+        var wanted = models.Find(choice => choice.Complete && choice.Files.Any(position => offer.Files[position].Path == asked));
+        var suggested = wanted ?? (asked is null && offer.Suggested is { } at ? offer.Choices[at] : null);
         var titles = Titles(models, several);
         ChoiceList.ItemsSource = models
             .Select((choice, position) => new ChoiceRow(choice, titles[position], models.Max(model => model.Size)))
@@ -180,7 +185,7 @@ public sealed partial class ModelPage : UserControl
         ChoiceList.SelectedItem = ((List<ChoiceRow>)ChoiceList.ItemsSource).Find(row => row.Choice == suggested);
         ChoicesTitle.Text = Text.Get(several ? "Choices_TitleModel" : "Choices_TitleSize");
         ChoicesTitle.Visibility = models.Count > 1 ? Visibility.Visible : Visibility.Collapsed;
-        ChoicesHint.Text = Text.Get(models.Count == 1 ? "Choices_One" : suggested is not null ? "Choices_Suggested" : several ? "Choices_Several" : "Choices_Hint");
+        ChoicesHint.Text = Text.Get(asked is not null && wanted is null ? "Choices_Gone" : models.Count == 1 ? "Choices_One" : wanted is not null ? "Choices_Asked" : suggested is not null ? "Choices_Suggested" : several ? "Choices_Several" : "Choices_Hint");
 
         MachineHint.Text = $"{offer.Machine.Describe()}. {Text.Get("Machine_Estimate")}";
         MachineHint.Visibility = models.Any(choice => choice.Fit is not null) ? Visibility.Visible : Visibility.Collapsed;

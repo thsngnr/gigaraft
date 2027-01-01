@@ -24,7 +24,7 @@ public sealed partial class MainWindow : Window
     private readonly nint handle;
     private readonly Dictionary<long, DownloadItem> items = [];
     private readonly DispatcherTimer diskTimer = new() { Interval = TimeSpan.FromSeconds(15) };
-    private string refusedLink = "";
+    private Action? messageAction;
     private readonly DispatcherTimer endingTimer = new() { Interval = TimeSpan.FromSeconds(1) };
     private DateTime endsAt;
     private bool asking;
@@ -192,10 +192,12 @@ public sealed partial class MainWindow : Window
         }
     }
 
-    private async void OpenModel(string repository)
+    private void OpenModel(string repository) => OpenModel(repository, file: null);
+
+    private async void OpenModel(string repository, string? file)
     {
         Show(Model);
-        await Model.OpenAsync(repository);
+        await Model.OpenAsync(repository, file);
     }
 
     private void OnModelAdded()
@@ -335,6 +337,12 @@ public sealed partial class MainWindow : Window
             _ => Text.Get("ListProblem", Text.Error(problem)),
         };
         ConnectionBar.IsOpen = problem is not null;
+        isReady = problem is null;
+        while (isReady && heldLinks.TryDequeue(out var held))
+        {
+            Receive(held);
+        }
+
         if (problem is null && Preferences.Visibility == Visibility.Visible)
         {
             Preferences.Enter();
@@ -389,6 +397,14 @@ public sealed partial class MainWindow : Window
     {
         AddButton.IsEnabled = LinkBox.Text.Trim().Length > 0;
         MessageBar.IsOpen = false;
+        if (LinkBox.Text == receivedLink)
+        {
+            TellReceived();
+        }
+        else
+        {
+            receivedLink = null;
+        }
     }
 
     private async void OnLinkKeyDown(object sender, KeyRoutedEventArgs e)
@@ -402,7 +418,7 @@ public sealed partial class MainWindow : Window
 
     private async void OnAdd(object sender, RoutedEventArgs e) => await AddAsync(LinkBox.Text, again: false);
 
-    private async void OnAddAgain(object sender, RoutedEventArgs e) => await AddAsync(refusedLink, again: true);
+    private void OnMessageButton(object sender, RoutedEventArgs e) => messageAction?.Invoke();
 
     private async Task AddAsync(string link, bool again)
     {
@@ -416,8 +432,7 @@ public sealed partial class MainWindow : Window
                 "add", new() { ["url"] = link.Trim(), ["folder"] = settings.DownloadFolder(), ["again"] = again });
             if (result?["duplicate"] is { } duplicate)
             {
-                refusedLink = link;
-                Show(InfoBarSeverity.Informational, Text.Get("Duplicate"), offerAgain: true);
+                Show(InfoBarSeverity.Informational, Text.Get("Duplicate"), Text.Get("Again"), async () => await AddAsync(link, again: true));
                 Highlight((long)duplicate);
                 return;
             }
@@ -447,11 +462,13 @@ public sealed partial class MainWindow : Window
         }
     }
 
-    private void Show(InfoBarSeverity severity, string message, bool offerAgain = false)
+    private void Show(InfoBarSeverity severity, string message, string? button = null, Action? action = null)
     {
+        messageAction = action;
+        MessageButton.Content = button;
         MessageBar.Severity = severity;
         MessageBar.Message = message;
-        MessageButton.Visibility = offerAgain ? Visibility.Visible : Visibility.Collapsed;
+        MessageButton.Visibility = button is not null ? Visibility.Visible : Visibility.Collapsed;
         MessageBar.IsOpen = true;
     }
 

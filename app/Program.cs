@@ -14,6 +14,10 @@ public static class Program
         WinRT.ComWrappersSupport.InitializeComWrappers();
         var settings = Settings.Load();
 
+        // Before the key: from then on, other starts may already send their links here.
+        var inbox = new Inbox();
+        AppInstance.GetCurrent().Activated += (_, activation) => inbox.Add(Incoming.Of(activation));
+
         // One window per download list. A second start only brings the first one forward.
         var first = AppInstance.FindOrRegisterForKey(Settings.PipeName);
         if (!first.IsCurrent)
@@ -24,6 +28,7 @@ public static class Program
             return;
         }
 
+        inbox.Add(Incoming.Of(AppInstance.GetCurrent().GetActivatedEventArgs()));
         if (settings.Language is { Length: > 0 } language)
         {
             ApplicationLanguages.PrimaryLanguageOverride = language;
@@ -33,7 +38,7 @@ public static class Program
         {
             var queue = DispatcherQueue.GetForCurrentThread();
             SynchronizationContext.SetSynchronizationContext(new CarefulContext(queue));
-            _ = new App(settings, first);
+            _ = new App(settings, inbox);
         });
     }
 }

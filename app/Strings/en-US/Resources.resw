@@ -30,7 +30,7 @@
   <data name="FolderButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Change where files are saved</value>
   </data>
-  <data name="AgainButton.Content" xml:space="preserve">
+  <data name="Again" xml:space="preserve">
     <value>Download anyway</value>
   </data>
   <data name="DownloadList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
@@ -323,6 +323,21 @@
   </data>
   <data name="Choices_Hint" xml:space="preserve">
     <value>These are all the same model. Smaller ones take less space, larger ones answer better.</value>
+  </data>
+  <data name="Choices_Gone" xml:space="preserve">
+    <value>The size in the link is not on this page. Choose one from the list.</value>
+  </data>
+  <data name="Received_More" xml:space="preserve">
+    <value>{0} more links came from the browser. Nothing is downloading yet.</value>
+  </data>
+  <data name="Received_Show" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="Choices_Asked" xml:space="preserve">
+    <value>The size in the link is selected. You can change it.</value>
+  </data>
+  <data name="Received" xml:space="preserve">
+    <value>Link from the browser, leading to {0}. Nothing is downloading yet. Press Download if you want this file.</value>
   </data>
   <data name="Choices_Suggested" xml:space="preserve">
     <value>These are all the same model. Smaller ones take less space, larger ones answer better. A medium one is selected, and you can change it.</value>

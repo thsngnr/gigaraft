@@ -21,6 +21,14 @@
     <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="$targetentrypoint$">
       <uap:VisualElements DisplayName="Gigaraft" Description="Gigaraft" BackgroundColor="transparent"
           Square150x150Logo="Package\Square150x150Logo.png" Square44x44Logo="Package\Square44x44Logo.png" />
+      <!-- For links from the browser extension. The app only shows them, see Incoming.cs. -->
+      <Extensions>
+        <uap:Extension Category="windows.protocol">
+          <uap:Protocol Name="gigaraft">
+            <uap:DisplayName>Gigaraft</uap:DisplayName>
+          </uap:Protocol>
+        </uap:Extension>
+      </Extensions>
     </Application>
   </Applications>
   <Capabilities>
