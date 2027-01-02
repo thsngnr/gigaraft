@@ -35,7 +35,11 @@ public sealed partial class SettingsPage : UserControl
     private bool isFilling;
     private bool isSending;
 
-    public SettingsPage() => InitializeComponent();
+    public SettingsPage()
+    {
+        InitializeComponent();
+        VersionText.Text = Gigaraft.Report.Program;
+    }
 
     public Func<Task<bool>>? ChooseFolder { get; set; }
 

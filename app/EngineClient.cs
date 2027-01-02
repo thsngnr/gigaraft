@@ -51,7 +51,7 @@ public sealed class EngineException(string kind, string detail) : Exception(deta
 /// </summary>
 public sealed class EngineClient
 {
-    private const int Protocol = 13;
+    private const int Protocol = 14;
 
     /// <summary>Every request is answered within moments, except on a very busy disk.</summary>
     private static readonly TimeSpan Patience = TimeSpan.FromSeconds(20);

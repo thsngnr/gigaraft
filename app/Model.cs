@@ -22,6 +22,7 @@ public sealed record ModelOffer(
     string Name,
     string Link,
     string Commit,
+    string? Branch,
     string? License,
     string? Obstacle,
     bool Admitted,

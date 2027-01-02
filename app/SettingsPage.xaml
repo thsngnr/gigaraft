@@ -179,6 +179,8 @@
           <Button x:Uid="SupportButton" Grid.Column="1" Click="OnSupport" />
         </Grid>
       </Border>
+
+      <TextBlock x:Name="VersionText" Margin="0,24,0,0" Style="{StaticResource InfoStyle}" IsTextSelectionEnabled="True" />
     </StackPanel>
     </Grid>
   </ScrollViewer>

@@ -8,7 +8,7 @@ use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
 
-use crate::{Checksum, Depth, Repo, RepoFile, State, check};
+use crate::{Checksum, Depth, Repo, RepoFile, State, check, is_description};
 
 const FILE: &str = ".model-library.json";
 
@@ -101,7 +101,8 @@ impl Library {
 
 impl Project {
     /// Compares with a freshly loaded `repo` that has the same filter applied. Damage that
-    /// does not change the size of a file is only found by `check`.
+    /// does not change the size of a file is only found by `check`. A new description alone is
+    /// not a new version.
     pub fn changes(&self, repo: &Repo, folder: &Path) -> io::Result<Changes> {
         let mut changes = Changes::default();
         for file in &repo.files {
@@ -117,6 +118,12 @@ impl Project {
         }
         let offered = |path: &String| repo.files.iter().any(|file| file.path == *path);
         changes.removed = self.files.keys().filter(|path| !offered(path)).cloned().collect();
+        let news = changes.updated.iter().chain(&changes.added).map(|file| &file.path);
+        if news.chain(&changes.removed).all(|path| is_description(path)) {
+            changes.updated.clear();
+            changes.added.clear();
+            changes.removed.clear();
+        }
         Ok(changes)
     }
 }

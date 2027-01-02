@@ -7,6 +7,7 @@
 
 mod account;
 mod apps;
+mod browser;
 mod cards;
 mod catalog;
 mod connection;
@@ -22,6 +23,7 @@ mod placing;
 mod protocol;
 mod repository;
 mod rules;
+mod scan;
 mod sizes;
 mod tray;
 mod words;
@@ -45,7 +47,8 @@ struct Service {
     library: Arc<library::Library>,
     sizes: Arc<sizes::Sizes>,
     apps: apps::Apps,
-    accounts: account::Accounts,
+    accounts: Arc<account::Accounts>,
+    scans: Arc<scan::Scans>,
     folder: PathBuf,
     decisions: tokio::sync::Mutex<rules::Decisions>,
     /// Held while files of a repository are added.
@@ -64,14 +67,16 @@ async fn main() -> ExitCode {
 
     let folder = PathBuf::from(folder);
     let decisions = rules::Decisions::load(&folder);
-    let accounts = account::Accounts::open(&repository::endpoint());
+    let accounts = Arc::new(account::Accounts::open(&repository::endpoint()));
+    // Otherwise downloads would begin with a key that has ended. It is only due after hours.
+    let _ = tokio::time::timeout(Duration::from_secs(4), accounts.renew()).await;
     let (engine, kept) = match open(&folder, &decisions, &accounts) {
         Ok((engine, kept)) => (Ok(engine), kept),
         Err(error) => (Err(error), HashMap::new()),
     };
     let catalog = catalog::Catalog::open(&folder);
     let list = engine.as_ref().ok().and_then(|engine| engine.list().ok()).unwrap_or_default();
-    let library = library::Library::open(&folder, &repository::endpoint(), &list);
+    let library = library::Library::open(&folder, repository::sites(), &list);
     if let Ok(engine) = &engine {
         repository::pin(engine, &library, &list);
     }
@@ -83,6 +88,7 @@ async fn main() -> ExitCode {
         sizes: sizes::Sizes::open(&folder),
         apps: apps::Apps::open(&folder),
         accounts,
+        scans: Default::default(),
         folder,
         decisions: decisions.into(),
         adding: Default::default(),
@@ -95,10 +101,12 @@ async fn main() -> ExitCode {
         () = connection::accept(listener, service) => {}
         () = obey(received, service) => {}
         () = remember(service) => {}
+        () = service.accounts.stay_signed_in() => {}
     }
     if let Ok(engine) = &service.engine {
         engine.shutdown().await;
     }
+    let _ = tokio::time::timeout(Duration::from_secs(5), service.accounts.settle()).await;
     ExitCode::SUCCESS
 }
 
@@ -125,7 +133,7 @@ async fn remember(service: &'static Service) {
         if finished != known {
             known = finished;
             if let Ok(list) = engine.list() {
-                service.library.sync(&list);
+                service.library.sync(repository::sites(), &list);
             }
         }
     }

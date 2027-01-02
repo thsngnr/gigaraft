@@ -8,7 +8,7 @@
     <Product>Gigaraft</Product>
     <AssemblyTitle>Gigaraft</AssemblyTitle>
     <!-- The same as in Cargo.toml and Package.appxmanifest. A test compares them. -->
-    <Version>1.0.2</Version>
+    <Version>1.1.0</Version>
     <ApplicationIcon>Assets\Gigaraft.ico</ApplicationIcon>
     <Platforms>x64</Platforms>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>

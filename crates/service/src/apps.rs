@@ -80,6 +80,8 @@ pub struct Chosen {
     /// `owner/name`
     pub repo: String,
     pub is_modelscope: bool,
+    /// If it is not the version that everybody gets.
+    pub branch: Option<String>,
     /// With the place of each file on this computer.
     pub files: Vec<(RepoFile, PathBuf)>,
     /// Nobody has looked into these yet, by the position in `files`.
@@ -151,6 +153,11 @@ fn ollama() -> Option<PathBuf> {
     folder.is_dir().then_some(folder)
 }
 
+/// Where the tools of Hugging Face keep what they download.
+fn cache() -> Option<PathBuf> {
+    Some(home()?.join(".cache").join("huggingface").join("hub"))
+}
+
 /// The folder `models`, whichever of the folders around it was chosen.
 fn comfyui(chosen: &Path) -> Option<PathBuf> {
     [chosen.to_owned(), chosen.join("models"), chosen.join("ComfyUI").join("models")]
@@ -175,6 +182,7 @@ impl Apps {
     pub fn places(&self) -> Value {
         let places = lock(&self.places);
         json!({ "lmstudio": lmstudio(), "ollama": ollama(), "comfyui": places.comfyui,
+                "cache": cache().filter(|folder| folder.is_dir()),
                 "folders": places.folders })
     }
 
@@ -257,7 +265,11 @@ impl Apps {
 
     fn to_lmstudio(&self, chosen: &Chosen, may_copy: bool) -> Result<Value, Failure> {
         let models = lmstudio().ok_or_else(|| failure("no-lmstudio", ""))?;
-        let root = chosen.repo.split('/').fold(models, |path, part| path.join(part));
+        let branch =
+            chosen.branch.as_ref().map(|name| format!("-{}", dm_huggingface::as_folder(name)));
+        let name = format!("{}{}", chosen.repo, branch.unwrap_or_default());
+        let parts = name.split('/').map(dm_engine::safe_file_name);
+        let root = parts.fold(models, |path, part| path.join(part));
         let wanted = chosen.files.iter().filter(|(file, _)| has_extension(file, &["gguf"]));
         let wanted = wanted.map(|(file, from)| (file, from.clone(), root.join(&file.name)));
         let wanted = wanted.collect();
@@ -348,7 +360,9 @@ impl Apps {
         let mut copies = Vec::new();
         for (from, to) in files {
             std::fs::create_dir_all(to.parent().unwrap_or(to)).map_err(failed)?;
-            if std::fs::hard_link(from, to).is_ok() {
+            // A second name for a link would not lead to the file any more.
+            let real = std::fs::canonicalize(from);
+            if real.is_ok_and(|real| std::fs::hard_link(real, to).is_ok()) {
                 made.push(to.clone());
             } else {
                 copies.push((from, to, std::fs::metadata(from).map_err(failed)?.len()));
@@ -502,8 +516,7 @@ impl Apps {
             return found.clone();
         }
         let places = lock(&self.places).clone();
-        let cache = home().map(|home| home.join(".cache").join("huggingface").join("hub"));
-        let folders = [lmstudio(), ollama(), places.comfyui, cache].into_iter().flatten();
+        let folders = [lmstudio(), ollama(), places.comfyui, cache()].into_iter().flatten();
         let mut found = Vec::new();
         for folder in folders.chain(places.folders) {
             walk(&folder, DEEPEST, &mut found);
@@ -639,7 +652,7 @@ pub fn is_shared(path: &Path) -> bool {
 }
 
 /// Two names for one file.
-fn is_same_file(a: &Path, b: &Path) -> bool {
+pub fn is_same_file(a: &Path, b: &Path) -> bool {
     let id =
         |path| about(path).map(|it| (it.dwVolumeSerialNumber, it.nFileIndexHigh, it.nFileIndexLow));
     id(a).is_some_and(|a| Some(a) == id(b))

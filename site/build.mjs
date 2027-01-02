@@ -89,7 +89,22 @@ for (const lang of ['en-US', 'tr-TR']) {
     copyFileSync(join(here, 'img', lang, `${name}.png`), join(dist, 'img', lang, `${name}-small.png`));
   }
 }
-writeFileSync(join(dist, '_headers'), `/*
+// Hugging Face reads here who asks when somebody signs in with the browser. The address is in
+// crates/huggingface/src/oauth.rs and must never change. Any port of this computer may answer.
+mkdirSync(join(dist, '.well-known'));
+writeFileSync(join(dist, '.well-known/oauth-cimd'), `${JSON.stringify({
+  client_id: `${SITE}/.well-known/oauth-cimd`,
+  client_name: 'Gigaraft',
+  client_uri: SITE,
+  logo_uri: `${SITE}/gigaraft.svg`,
+  redirect_uris: ['http://127.0.0.1/callback'],
+  grant_types: ['authorization_code', 'refresh_token'],
+  response_types: ['code'],
+  token_endpoint_auth_method: 'none',
+}, null, 2)}\n`);
+writeFileSync(join(dist, '_headers'), `/.well-known/oauth-cimd
+  Content-Type: application/json
+/*
   Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer

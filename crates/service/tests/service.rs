@@ -8,7 +8,9 @@ use std::time::Duration;
 
 use dm_test_server::{Behavior, Server};
 use serde_json::{Value, json};
-use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader, Lines, ReadHalf, WriteHalf};
+use tokio::io::{
+    AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader, Lines, ReadHalf, WriteHalf,
+};
 use tokio::net::windows::named_pipe::{ClientOptions, NamedPipeClient};
 use tokio::time::{sleep, timeout};
 
@@ -104,7 +106,7 @@ impl Client {
 
     async fn greeted(name: &str) -> Self {
         let mut client = Self::connect(name).await;
-        client.ask(json!({ "action": "hello", "protocol": 13 })).await["result"]
+        client.ask(json!({ "action": "hello", "protocol": 14 })).await["result"]
             .as_object()
             .expect("not welcome");
         client
@@ -235,7 +237,7 @@ async fn explains_what_it_refuses() {
     let add = |url: &str| json!({ "action": "add", "url": url, "folder": folder });
     assert_eq!(kind(client.ask(add("http://127.0.0.1/a")).await), "invalid-input");
     assert_eq!(kind(client.ask(json!({ "action": "hello", "protocol": 129 })).await), "version");
-    client.ask(json!({ "action": "hello", "protocol": 13 })).await;
+    client.ask(json!({ "action": "hello", "protocol": 14 })).await;
     assert_eq!(kind(client.ask(add("not a link")).await), "invalid-input");
     assert_eq!(kind(client.ask(add("https://huggingface.co/a/b")).await), "repository");
     assert_eq!(kind(client.ask(json!({ "action": "dance" })).await), "invalid-input");
@@ -249,7 +251,7 @@ async fn explains_what_it_refuses() {
     let other = format!("{}-b", setup.name);
     let mut second = start(&other, &setup.folder);
     let mut stranger = Client::connect(&other).await;
-    let answer = stranger.ask(json!({ "action": "hello", "protocol": 13 })).await;
+    let answer = stranger.ask(json!({ "action": "hello", "protocol": 14 })).await;
     assert_ne!(kind(answer), "none");
     second.kill().unwrap();
     second.wait().unwrap();
@@ -817,11 +819,11 @@ async fn updates_what_the_publisher_has_replaced() {
     let model = client.model(all).await;
     assert_eq!((&model["newer"], &model["aside"]), (&Value::Null, &json!(2 * MB)), "{model}");
     // A folder can have such a name too, but it is not ours.
-    std::fs::create_dir(models.join("o").join("n").join("README.md.eski")).unwrap();
+    std::fs::create_dir(models.join("o").join("n").join("README.md.old")).unwrap();
     let aside = client.ask(json!({ "action": "paths", "model": id, "aside": true })).await;
     assert_eq!(aside["result"]["paths"].as_array().unwrap().len(), 1, "{aside}");
     let aside = aside["result"]["paths"][0].as_str().unwrap().to_owned();
-    assert!(aside.ends_with(".eski") && std::fs::read(aside).unwrap() == old);
+    assert!(aside.ends_with(".old") && std::fs::read(aside).unwrap() == old);
 
     // With other file names only the person can choose, and nothing is touched.
     server.change(|b| {
@@ -899,7 +901,7 @@ async fn keeps_a_library_and_repairs_it() {
     let model = client.model(good).await;
     assert_eq!(model["toRepair"], 0);
     assert!(server.sent() - sent < 7 * MB, "more than what was broken");
-    let aside = place.join(format!("{}.bozuk", paths[0]));
+    let aside = place.join(format!("{}.damaged", paths[0]));
     assert!(std::fs::read(aside).unwrap() == content);
 
     // The publisher has another version now, which must not be mixed with this one. The site
@@ -1097,6 +1099,272 @@ async fn downloads_models_that_need_a_login() {
     }
     client.ask(json!({ "action": "sign-out" })).await;
     assert_eq!(client.ask(look).await["result"]["obstacle"], "login-needed");
+}
+
+fn is_intact(model: &Value) -> bool {
+    let bad = ["missing", "damaged", "unchecked", "arriving", "other"];
+    model["check"].is_null() && model["queued"] == false && bad.iter().all(|kind| model[*kind] == 0)
+}
+
+/// Opens an address like a browser and returns the whole answer.
+async fn visit(url: &str) -> String {
+    let rest = url.strip_prefix("http://").unwrap();
+    let (host, path) = rest.split_once('/').unwrap();
+    let mut stream = tokio::net::TcpStream::connect(host).await.unwrap();
+    let question = format!("GET /{path} HTTP/1.1\r\nHost: {host}\r\n\r\n");
+    stream.write_all(question.as_bytes()).await.unwrap();
+    let mut answer = String::new();
+    stream.read_to_string(&mut answer).await.unwrap();
+    answer
+}
+
+#[tokio::test]
+async fn signs_in_with_the_browser() {
+    let mut behavior = Behavior::new(81, MB);
+    repository(&mut behavior);
+    behavior.pages[0].1 = behavior.pages[0].1.replace("\"gated\":false", "\"gated\":\"auto\"");
+    behavior.gate = Some(("first".into(), true));
+    // It is due at once, so that the renewal shows.
+    let keys = |key: &str, renewal: &str, lasts: u32| {
+        format!(
+            r#"{{"access_token":"{key}","refresh_token":"{renewal}","expires_in":{lasts},
+                "token_type":"bearer","scope":"openid profile gated-repos"}}"#
+        )
+    };
+    behavior.pages.push(("/oauth/token".into(), keys("first", "again-1", 28800)));
+    behavior.pages.push(("/oauth/revoke".into(), "{}".into()));
+    let about = r#"{"sub":"1","preferred_username":"someone"}"#;
+    behavior.private_pages = vec![("/oauth/userinfo".into(), "first".into(), about.into())];
+    let server = Server::start(behavior);
+    let mut setup = Setup::with_site("browser", &server.url(""));
+    let mut client = Client::greeted(&setup.name).await;
+    let ask = |action: &str| json!({ "action": action });
+    let asked = |page: &str, name: &str| {
+        let page = reqwest::Url::parse(page).unwrap();
+        page.query_pairs().find(|(key, _)| key == name).unwrap().1.into_owned()
+    };
+
+    // The person says no.
+    let page = client.ask(ask("browser-sign-in")).await["result"]["page"].clone();
+    let page = page.as_str().unwrap();
+    assert!(page.starts_with(&server.url("oauth/authorize?")), "{page}");
+    let (back, state) = (asked(page, "redirect_uri"), asked(page, "state"));
+    assert!(visit(&format!("{back}?code=x&state=wrong")).await.contains("404"));
+    visit(&format!("{back}?error=access_denied&state={state}")).await;
+    let answer = client.ask(ask("browser-signed-in")).await;
+    assert_eq!(answer["error"]["kind"], "login-declined");
+    assert!(server.forms().is_empty());
+
+    // A new try ends the one before.
+    client.ask(ask("browser-sign-in")).await;
+    let page = client.ask(ask("browser-sign-in")).await["result"]["page"].clone();
+    let page = page.as_str().unwrap();
+    let (back, state) = (asked(page, "redirect_uri"), asked(page, "state"));
+    let last = visit(&format!("{back}?code=the-code&state={state}")).await;
+    assert!(last.contains("no-store") && !last.contains("the-code"), "{last}");
+    assert_eq!(client.ask(ask("browser-signed-in")).await["result"]["name"], "someone");
+    let form = server.forms().remove(0).1;
+    assert!(form.contains("code=the-code") && form.contains("code_verifier="), "{form}");
+    let account = client.ask(ask("account")).await["result"].clone();
+    assert_eq!((&account["name"], &account["byBrowser"]), (&json!("someone"), &json!(true)));
+    let models = setup.folder.join("models");
+    let look = json!({ "action": "look", "url": "o/n", "folder": models });
+    assert_eq!(client.ask(look.clone()).await["result"]["admitted"], true);
+
+    // The next start still knows the key. Then it ends, and a new one is fetched.
+    client.ask(ask("quit")).await;
+    setup.service.wait().unwrap();
+    setup.service = start_with(&setup.name, &setup.folder, &server.url(""));
+    let mut client = Client::greeted(&setup.name).await;
+    assert_eq!(client.ask(look.clone()).await["result"]["admitted"], true);
+    assert_eq!(server.forms().len(), 1);
+    client.ask(ask("sign-out")).await;
+    for _ in 0..100 {
+        if server.forms().len() > 1 {
+            break;
+        }
+        sleep(Duration::from_millis(50)).await;
+    }
+    let form = server.forms().remove(1);
+    assert!(form.0 == "/oauth/revoke" && form.1.ends_with("token=again-1"), "{form:?}");
+
+    server.change(|b| {
+        b.pages.iter_mut().find(|page| page.0 == "/oauth/token").unwrap().1 =
+            keys("first", "again-2", 60);
+    });
+    let page = client.ask(ask("browser-sign-in")).await["result"]["page"].clone();
+    let page = page.as_str().unwrap();
+    let (back, state) = (asked(page, "redirect_uri"), asked(page, "state"));
+    visit(&format!("{back}?code=other&state={state}")).await;
+    assert_eq!(client.ask(ask("browser-signed-in")).await["result"]["name"], "someone");
+    server.change(|b| {
+        b.gate = Some(("second".into(), true));
+        b.pages.iter_mut().find(|page| page.0 == "/oauth/token").unwrap().1 =
+            keys("second", "again-3", 28800);
+    });
+    assert_eq!(client.ask(look.clone()).await["result"]["admitted"], true);
+    let forms = server.forms();
+    let form = &forms.last().unwrap().1;
+    assert!(form.contains("grant_type=refresh_token") && form.ends_with("again-2"), "{form}");
+
+    // Nothing of it is in a file.
+    for entry in std::fs::read_dir(&setup.folder).unwrap().flatten() {
+        let text = std::fs::read(entry.path()).unwrap_or_default();
+        assert!(!text.windows(6).any(|part| part == b"again-"), "{:?}", entry.path());
+    }
+    client.ask(ask("sign-out")).await;
+    assert_eq!(client.ask(look).await["result"]["obstacle"], "login-needed");
+}
+
+#[tokio::test]
+async fn a_single_file_is_checked_and_gets_into_the_library() {
+    let mut behavior = Behavior::new(82, MB);
+    let sha256 = repository(&mut behavior);
+    let server = Server::start(behavior);
+    let setup = Setup::with_site("single", &server.url(""));
+    let mut client = Client::greeted(&setup.name).await;
+    let link = "https://huggingface.co/o/n/blob/main/m-Q8_0.gguf";
+    let add = json!({ "action": "add", "url": link, "folder": setup.folder });
+    let id = client.ask(add.clone()).await["result"]["download"].clone();
+    let done = client.until(&id, |d| d["status"] == "completed").await;
+    assert_eq!(done["verifiable"], true, "{done}");
+    assert_eq!(client.ask(add).await["result"]["duplicate"], id);
+    let model = client.model(is_intact).await;
+    assert_eq!((&model["repo"], &model["found"]), (&json!("o/n"), &json!(false)), "{model}");
+
+    // It stays away after the user has taken it off.
+    client.ask(json!({ "action": "forget", "model": model["id"] })).await;
+    client.ask(json!({ "action": "remove", "download": id })).await;
+    let library = client.ask(json!({ "action": "library" })).await["result"].clone();
+    assert_eq!(library, json!([]));
+    assert_eq!(sha256.len(), 64);
+}
+
+#[tokio::test]
+async fn finds_models_that_are_already_here() {
+    let len = 12 * MB;
+    let mut behavior = Behavior::new(83, len);
+    repository(&mut behavior);
+    let content = behavior.content;
+    let list = behavior.pages[0].1.clone();
+    let names = |names: &[&str]| {
+        let names: Vec<_> = names.iter().map(|n| json!({ "rfilename": n })).collect();
+        json!([{ "id": "o/n", "siblings": names }]).to_string()
+    };
+    let asked =
+        |text: &str| format!("/api/models?search={text}&sort=downloads&limit=50&expand=siblings");
+    behavior.pages.extend([
+        ("/api/models/o/n/revision/c0?blobs=true".into(), list),
+        (asked("m-q8_0"), names(&["m-Q8_0.gguf"])),
+        (asked("mine"), "[]".into()),
+        (asked("mmproj-f16"), names(&["mmproj-F16.gguf"])),
+        (asked("mmproj"), names(&["mmproj-F16.gguf"])),
+    ]);
+    let server = Server::start(behavior);
+    let setup = Setup::with_site("scan", &server.url(""));
+    let folder = setup.folder.join("old");
+    let mut bytes = vec![0; len as usize];
+    content.fill(0, &mut bytes);
+    std::fs::create_dir_all(folder.join("n")).unwrap();
+    std::fs::write(folder.join("n").join("m-Q8_0.gguf"), &bytes).unwrap();
+    std::fs::write(folder.join("m-Q8_0 (1).gguf"), &bytes).unwrap();
+    std::fs::write(folder.join("mine.gguf"), &bytes[1..]).unwrap();
+    std::fs::write(folder.join("mmproj-F16.gguf"), &bytes[..11 * MB as usize]).unwrap();
+    std::fs::write(folder.join("small.gguf"), b"x").unwrap();
+
+    let mut client = Client::greeted(&setup.name).await;
+    client.ask(json!({ "action": "scan", "folder": folder })).await;
+    let state = loop {
+        let state = client.ask(json!({ "action": "scan-state" })).await["result"].clone();
+        if state["running"].is_null() {
+            break state;
+        }
+        sleep(Duration::from_millis(50)).await;
+    };
+    let report = &state["report"];
+    assert_eq!((&report["files"], &report["problem"]), (&json!(4), &Value::Null), "{report}");
+    let found = report["matches"].as_array().unwrap();
+    assert_eq!(found.len(), 2, "{report}");
+    assert!(found.iter().all(|found| found["repo"] == "o/n"));
+    assert_eq!(report["different"][0]["expected"], json!(len));
+    assert_eq!(report["unknown"].as_array().unwrap().len(), 1);
+    assert_eq!(report["twins"][0]["paths"].as_array().unwrap().len(), 2);
+
+    let in_folder = |found: &Value| found["root"].as_str().unwrap().ends_with("\\n");
+    let at = found.iter().position(in_folder).unwrap();
+    let take = json!({ "action": "take", "scan": state["scan"], "matches": [at] });
+    let id = client.ask(take).await["result"]["models"][0].clone();
+    let model = client.model(|_| true).await;
+    assert_eq!((&model["found"], &model["unchecked"]), (&json!(true), &json!(1)), "{model}");
+    client.ask(json!({ "action": "check", "model": id })).await;
+    client.model(is_intact).await;
+
+    // A download into this folder takes it as it is, and it still does not belong to Gigaraft.
+    let parent = folder.join("o");
+    std::fs::create_dir(&parent).unwrap();
+    std::fs::rename(folder.join("n"), parent.join("n")).unwrap();
+    client.ask(json!({ "action": "forget", "model": id })).await;
+    client.ask(json!({ "action": "scan", "folder": parent })).await;
+    let scan = loop {
+        let state = client.ask(json!({ "action": "scan-state" })).await["result"].clone();
+        if state["running"].is_null() {
+            break state["scan"].clone();
+        }
+        sleep(Duration::from_millis(50)).await;
+    };
+    let take = json!({ "action": "take", "scan": scan, "matches": [0] });
+    let id = client.ask(take).await["result"]["models"][0].clone();
+    let get = json!({ "action": "get", "link": "o/n/tree/main", "name": "n", "folder": folder,
+                      "paths": ["m-Q8_0.gguf"] });
+    let answer = client.ask(get).await;
+    assert_eq!(answer["result"]["downloads"], 0, "{answer}");
+    let library = client.ask(json!({ "action": "library" })).await["result"].clone();
+    assert_eq!(library.as_array().unwrap().len(), 1, "{library}");
+    assert_eq!((&library[0]["id"], &library[0]["found"]), (&id, &json!(true)));
+    client.ask(json!({ "action": "check", "model": id })).await;
+    client.model(is_intact).await;
+    let folder = parent;
+
+    // Gigaraft never repairs or deletes what it has not brought.
+    std::fs::write(folder.join("n").join("m-Q8_0.gguf"), vec![0; len as usize]).unwrap();
+    client.ask(json!({ "action": "check", "model": id })).await;
+    client.model(|model| model["damaged"] == 1).await;
+    for action in ["repair", "paths", "update"] {
+        let answer = client.ask(json!({ "action": action, "model": id })).await;
+        assert_eq!(answer["error"]["kind"], "not-ours", "{action}");
+    }
+}
+
+#[tokio::test]
+async fn branches_have_their_own_folder() {
+    let mut behavior = Behavior::new(84, MB);
+    repository(&mut behavior);
+    let list = behavior.pages[0].1.clone();
+    let versions = r#"{"tags":[],"branches":[{"name":"main","ref":"refs/heads/main","targetCommit":"c0"},
+        {"name":"a/b","ref":"refs/heads/a/b","targetCommit":"c0"}],"converts":[]}"#;
+    behavior.pages.extend([
+        ("/api/models/o/n/refs".into(), versions.into()),
+        ("/api/models/o/n/revision/a%2Fb?blobs=true".into(), list.clone()),
+        ("/api/models/o/n/revision/c0?blobs=true".into(), list),
+    ]);
+    let server = Server::start(behavior);
+    let setup = Setup::with_site("branches", &server.url(""));
+    let mut client = Client::greeted(&setup.name).await;
+    let ask = json!({ "action": "versions", "link": "o/n/tree/main" });
+    let versions = client.ask(ask).await["result"].clone();
+    let link = versions["branches"][1]["link"].clone();
+    assert_eq!(link, "o/n/tree/a%2Fb");
+    let models = setup.folder.join("models");
+    let look = json!({ "action": "look", "url": link, "folder": models });
+    let offer = client.ask(look).await["result"].clone();
+    assert_eq!(offer["folder"], json!(models.join("o").join("n [a-b-c14cdd]")), "{offer}");
+    assert_eq!(offer["branch"], "a/b");
+    let get = json!({ "action": "get", "link": offer["link"], "commit": offer["commit"], "name": "n",
+                      "folder": models, "paths": ["m-Q8_0.gguf"] });
+    let answer = client.ask(get).await;
+    assert_eq!(answer["result"]["downloads"], 1, "{answer}");
+    let model = client.model(is_intact).await;
+    assert_eq!(model["branch"], "a/b", "{model}");
 }
 
 #[tokio::test]

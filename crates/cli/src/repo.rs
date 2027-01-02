@@ -101,7 +101,7 @@ pub async fn fetch(
         .map(|(file, _)| (*file).clone())
         .collect();
 
-    let mut delivery = Delivery { repo: &repo, filter, folder, suffix: ".bozuk" };
+    let mut delivery = Delivery { repo: &repo, filter, folder, suffix: ".damaged" };
     let mut library = Library::open(folder)?;
     // Only a checksum proves which version a file is.
     for (file, _) in results.iter().filter(|(_, state)| repair && *state == State::Good) {
@@ -148,7 +148,7 @@ pub async fn update(folder: &Path, download: bool, options: &Options) -> Result<
                 wanted.push(file);
             }
         }
-        let mut delivery = Delivery { repo: &repo, filter, folder, suffix: ".eski" };
+        let mut delivery = Delivery { repo: &repo, filter, folder, suffix: ".old" };
         match delivery.run(session, &mut library, wanted).await? {
             Outcome::Done(good) => complete &= good,
             Outcome::Interrupted => return Ok(Outcome::Interrupted),

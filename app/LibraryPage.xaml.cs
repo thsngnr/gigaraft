@@ -39,6 +39,9 @@ public sealed partial class LibraryPage : UserControl
     /// <summary>The user wants to see the page of this repository.</summary>
     public event Action<string>? Chosen;
 
+    /// <summary>The user wants to look for models that are here already.</summary>
+    public event Action? Scanning;
+
     public ObservableCollection<LibraryItem> Items { get; } = [];
 
     /// <summary>Asks the user a question with these texts and this amount.</summary>
@@ -192,7 +195,7 @@ public sealed partial class LibraryPage : UserControl
         {
             await UpdateAsync(item);
         }
-        else if (!item.IsBroken)
+        else if (!item.IsRepairable)
         {
             await OrderAsync("check", item);
         }
@@ -206,6 +209,8 @@ public sealed partial class LibraryPage : UserControl
             }
         }
     }
+
+    private void OnScan(object sender, RoutedEventArgs e) => Scanning?.Invoke();
 
     private async void OnCheck(object sender, RoutedEventArgs e)
     {

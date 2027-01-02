@@ -817,7 +817,7 @@
     <value>Henüz model yok</value>
   </data>
   <data name="LibraryEmptyHint.Text" xml:space="preserve">
-    <value>Modeller, sayfalarından indirince burada görünür. Dosyaların sağlam olup olmadığını buradan denetleyebilirsiniz.</value>
+    <value>İndirdiğiniz modeller burada görünür, dosyalarının sağlam olup olmadığını denetleyebilirsiniz. Bu bilgisayarda zaten bulunan modelleri de ekleyebilirsiniz.</value>
   </data>
   <data name="LibraryOrder_newest" xml:space="preserve">
     <value>Son eklenen</value>
@@ -886,7 +886,7 @@
     <value>Eksik dosyalar İndirmeler listesine eklendi.</value>
   </data>
   <data name="Library_Aside" xml:space="preserve">
-    <value>Bozuk {0} dosya .bozuk adıyla klasörde duruyor, onarım bitince silebilirsiniz.</value>
+    <value>Bozuk {0} dosya .damaged adıyla klasörde duruyor, onarım bitince silebilirsiniz.</value>
   </data>
   <data name="Condition_good" xml:space="preserve">
     <value>Sağlam</value>
@@ -910,7 +910,7 @@
     <value>Model onarılsın mı?</value>
   </data>
   <data name="Repair_Text" xml:space="preserve">
-    <value>{0} inecek. Sağlam dosyalara dokunulmaz. Bozuk dosya varsa silinmez, .bozuk adıyla saklanır.</value>
+    <value>{0} inecek. Sağlam dosyalara dokunulmaz. Bozuk dosya varsa silinmez, .damaged adıyla saklanır.</value>
   </data>
   <data name="Repair_Primary" xml:space="preserve">
     <value>Onar</value>
@@ -1267,7 +1267,7 @@
     <value>Yeni sürüm indirilsin mi?</value>
   </data>
   <data name="Update_Text" xml:space="preserve">
-    <value>Yalnızca değişen dosyalar iner: {0}. Eski dosyalar silinmez, yanında .eski ekiyle kalır. Beğenirseniz eskileri menüden silebilirsiniz.</value>
+    <value>Yalnızca değişen dosyalar iner: {0}. Eski dosyalar silinmez, yanında .old ekiyle kalır. Beğenirseniz eskileri menüden silebilirsiniz.</value>
   </data>
   <data name="Update_Primary" xml:space="preserve">
     <value>İndir</value>
@@ -1447,10 +1447,10 @@
     <value>Yayıncı bu modelin dosyalarını yeniden düzenlemiş. Modelin sayfasını açıp yeni dosyaları oradan seçin.</value>
   </data>
   <data name="SignIn_Title" xml:space="preserve">
-    <value>Hugging Face girişi</value>
+    <value>Giriş anahtarı kullan</value>
   </data>
   <data name="SignIn_Text" xml:space="preserve">
-    <value>Bazı modelleri yayıncı yalnızca giriş yapanlara verir. Bunun için sitede bir giriş anahtarı oluşturup buraya yapıştırın. Hesabınız yoksa önce sitede hesap açın.</value>
+    <value>Hugging Face’te bir giriş anahtarı oluşturup buraya yapıştırın. Yalnızca "gated" depoları okuyabilmesi yeterli.</value>
   </data>
   <data name="SignIn_Create" xml:space="preserve">
     <value>Sitede anahtar oluştur</value>
@@ -1459,7 +1459,7 @@
     <value>Giriş anahtarı</value>
   </data>
   <data name="SignIn_Hint" xml:space="preserve">
-    <value>Anahtarı Windows şifreli olarak saklar. Yalnızca huggingface.co adresine, yalnızca giriş isteyen dosyalar için gönderilir. Açılan sayfada yetki seçiliyse bir şey değiştirmeden "Create token" düğmesine basın. Değilse yalnızca "gated" depoları okuma yetkisini seçin.</value>
+    <value>Anahtarı Windows şifreli olarak saklar. Yalnızca huggingface.co adresine, yalnızca giriş isteyen dosyalar için gönderilir. Açılan sayfada yetki seçiliyse bir şey değiştirmeden "Create token" düğmesine basın.</value>
   </data>
   <data name="SignIn_Primary" xml:space="preserve">
     <value>Giriş yap</value>
@@ -1498,10 +1498,10 @@
     <value>Yeniden denetle</value>
   </data>
   <data name="Gate_login-needed" xml:space="preserve">
-    <value>Bu modeli yayıncısı yalnızca giriş yapıp koşullarını kabul edenlere veriyor. Önce modelin sayfasında koşulları kabul edin, sonra giriş anahtarınızı ekleyin. Site, adınızı ve e-postanızı yayıncıyla paylaşabilir.</value>
+    <value>Bu modeli yayıncısı yalnızca giriş yapıp koşullarını kabul edenlere veriyor. Önce modelin sayfasında koşulları kabul edin, sonra buradan giriş yapın. Site, adınızı ve e-postanızı yayıncıyla paylaşabilir.</value>
   </data>
   <data name="Gate_login-refused" xml:space="preserve">
-    <value>Hugging Face giriş anahtarınızı kabul etmedi. Silinmiş veya süresi dolmuş olabilir.</value>
+    <value>Hugging Face girişinizi kabul etmedi. Süresi dolmuş olabilir. Yeniden giriş yapın.</value>
   </data>
   <data name="Gate_not-admitted" xml:space="preserve">
     <value>Bu model için henüz izniniz yok. Modelin sayfasında koşulları kabul edin.</value>
@@ -1516,13 +1516,13 @@
     <value>Bu model Hugging Face girişi istiyor.</value>
   </data>
   <data name="Error_login-refused" xml:space="preserve">
-    <value>Hugging Face bu giriş anahtarını kabul etmedi.</value>
+    <value>Hugging Face girişi kabul etmedi. Yeniden giriş yapın.</value>
   </data>
   <data name="Error_login-too-little" xml:space="preserve">
-    <value>Bu anahtarın giriş isteyen modelleri okuma yetkisi yok. "Gated" depoları okuyabilen bir anahtar oluşturun.</value>
+    <value>Bu giriş, izin isteyen modelleri okuyamıyor. "Gated" depoları okuma iznini verip yeniden deneyin.</value>
   </data>
   <data name="Error_login-mirror" xml:space="preserve">
-    <value>Program Hugging Face yerine başka bir adrese ayarlı. Anahtarınız oraya gönderilmez.</value>
+    <value>Program Hugging Face yerine başka bir adrese ayarlı. Giriş bilginiz oraya gönderilmez.</value>
   </data>
   <data name="Error_not-admitted" xml:space="preserve">
     <value>Bu model için izniniz yok. Modelin sayfasında koşulları kabul edin, sonra yeniden deneyin.</value>
@@ -1693,5 +1693,203 @@ Yalnızca sohbet etmek istiyorsanız aynı modelin GGUF sürümünü indirin. On
   </data>
   <data name="Guide_comfy-addon" xml:space="preserve">
     <value>Bu bir ek (LoRA). Bir görüntü veya video modelinin sonuçlarını değiştirir ve tek başına çalışmaz. Önce asıl modeli indirip ComfyUI'ye ekleyin. Hangi model olduğu sitedeki sayfasında yazar.</value>
+  </data>
+  <data name="Account_Lapsed" xml:space="preserve">
+    <value>Hugging Face, {0} hesabının girişini sonlandırdı. Giriş isteyen modeller için yeniden giriş yapın.</value>
+  </data>
+  <data name="Error_key-refused" xml:space="preserve">
+    <value>Hugging Face bu giriş anahtarını kabul etmedi. Denetleyip yeniden deneyin.</value>
+  </data>
+  <data name="Error_login-declined" xml:space="preserve">
+    <value>Giriş iptal edildi. Hiçbir şey değişmedi.</value>
+  </data>
+  <data name="Error_login-late" xml:space="preserve">
+    <value>Giriş çok uzun sürdü. Yeniden deneyin.</value>
+  </data>
+  <data name="Error_not-ours" xml:space="preserve">
+    <value>Gigaraft kendi indirmediği dosyaları değiştirmez.</value>
+  </data>
+  <data name="Error_other-content" xml:space="preserve">
+    <value>Bir dosyanın adı sitedekiyle aynı ama içeriği farklı.</value>
+  </data>
+  <data name="Error_folder-gone" xml:space="preserve">
+    <value>Bu klasör artık yok.</value>
+  </data>
+  <data name="Browser_Title" xml:space="preserve">
+    <value>Hugging Face’e giriş yap</value>
+  </data>
+  <data name="Browser_Text" xml:space="preserve">
+    <value>Bazı modeller yalnızca giriş yapıp koşulları kabul edenlere verilir. Tarayıcınız açılır, girişi ve onayı orada yaparsınız. Gigaraft parolanızı hiç görmez.</value>
+  </data>
+  <data name="Browser_Hint" xml:space="preserve">
+    <value>Gigaraft bundan sonra kullanıcı adınızı okuyabilir ve erişiminiz olan giriş istekli modelleri indirebilir. Hesabınızda hiçbir şeyi değiştiremez. Girişi Windows şifreli saklar, Ayarlar’dan çıkış yapabilirsiniz.</value>
+  </data>
+  <data name="Browser_Primary" xml:space="preserve">
+    <value>Tarayıcıyı aç</value>
+  </data>
+  <data name="Browser_Again" xml:space="preserve">
+    <value>Tarayıcıyı yeniden aç</value>
+  </data>
+  <data name="Browser_Key" xml:space="preserve">
+    <value>Giriş anahtarı kullan</value>
+  </data>
+  <data name="Browser_Waiting" xml:space="preserve">
+    <value>Girişi tarayıcınızda tamamlayın. Gigaraft en fazla 5 dakika bekler.</value>
+  </data>
+  <data name="Browser_Closed" xml:space="preserve">
+    <value>Tarayıcı açılamadı. Yeniden deneyin.</value>
+  </data>
+  <data name="VersionLabel.Text" xml:space="preserve">
+    <value>Sürüm</value>
+  </data>
+  <data name="Version_Tag" xml:space="preserve">
+    <value>{0} (etiket)</value>
+  </data>
+  <data name="Library_Found" xml:space="preserve">
+    <value>bilgisayarda bulundu</value>
+  </data>
+  <data name="Library_Other" xml:space="preserve">
+    <value>Sitedekiyle uyuşmayan dosya: {0}</value>
+  </data>
+  <data name="Condition_other" xml:space="preserve">
+    <value>Uyuşmuyor</value>
+  </data>
+  <data name="ScanButton.Content" xml:space="preserve">
+    <value>Bilgisayardaki modelleri bul</value>
+  </data>
+  <data name="ScanTitle.Text" xml:space="preserve">
+    <value>Bilgisayardaki modelleri bul</value>
+  </data>
+  <data name="ScanHint.Text" xml:space="preserve">
+    <value>Zaten sizde olan modelleri yeniden indirmeden kitaplığa ekleyin.</value>
+  </data>
+  <data name="ScanFolders.Text" xml:space="preserve">
+    <value>Gigaraft nereye baksın?</value>
+  </data>
+  <data name="ScanPrivacyTitle.Text" xml:space="preserve">
+    <value>Ne gönderilir</value>
+  </data>
+  <data name="ScanPrivacy.Text" xml:space="preserve">
+    <value>Gigaraft, model dosyalarınızın ve gelmiş olabilecekleri depoların adlarını giriş yapmadan Hugging Face’te arar. Klasörleriniz ve dosyalarınızın içeriği bu bilgisayardan çıkmaz.</value>
+  </data>
+  <data name="ScanSafe.Text" xml:space="preserve">
+    <value>Dosyalarınız yalnızca okunur. Gigaraft onları taşımaz, adını değiştirmez ve silmez.</value>
+  </data>
+  <data name="ScanLimits.Text" xml:space="preserve">
+    <value>Alt klasörlere de bakılır. 10 MB’tan küçük dosyalar atlanır, yalnızca en büyük 300 dosya aranır.</value>
+  </data>
+  <data name="ScanProgress.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Aramanın ilerlemesi</value>
+  </data>
+  <data name="ScanStopButton.Content" xml:space="preserve">
+    <value>Durdur</value>
+  </data>
+  <data name="ScanCheckButton.Content" xml:space="preserve">
+    <value>Hepsini şimdi denetle</value>
+  </data>
+  <data name="ScanAgainButton.Content" xml:space="preserve">
+    <value>Başka klasöre bak</value>
+  </data>
+  <data name="ScanTakeButton.Content" xml:space="preserve">
+    <value>Kitaplığa ekle</value>
+  </data>
+  <data name="ScanTakeHint.Text" xml:space="preserve">
+    <value>Dosyalar yerinde kalır.</value>
+  </data>
+  <data name="Scan_Cache" xml:space="preserve">
+    <value>Hugging Face önbelleği</value>
+  </data>
+  <data name="Scan_Other" xml:space="preserve">
+    <value>Başka bir klasör</value>
+  </data>
+  <data name="Scan_OtherHint" xml:space="preserve">
+    <value>İçinde model dosyaları olan bir klasör seçin</value>
+  </data>
+  <data name="Scan_Choose" xml:space="preserve">
+    <value>Seç…</value>
+  </data>
+  <data name="Scan_Start" xml:space="preserve">
+    <value>Tara</value>
+  </data>
+  <data name="Scan_looking" xml:space="preserve">
+    <value>Model dosyaları aranıyor…</value>
+  </data>
+  <data name="Scan_comparing" xml:space="preserve">
+    <value>Olası kopyalar aranıyor…</value>
+  </data>
+  <data name="Scan_asking" xml:space="preserve">
+    <value>Hugging Face’te aranıyor…</value>
+  </data>
+  <data name="Scan_Found" xml:space="preserve">
+    <value>Bulunan dosya: {0}</value>
+  </data>
+  <data name="Scan_Of" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="Scan_Wait" xml:space="preserve">
+    <value>Siteye çok sık sormamak için {0} bekleniyor</value>
+  </data>
+  <data name="Scan_Lost" xml:space="preserve">
+    <value>Arama yarıda kaldı. Yeniden başlatın.</value>
+  </data>
+  <data name="Scan_Nothing" xml:space="preserve">
+    <value>Bu klasörde model dosyası bulunamadı. Gigaraft 10 MB ve daha büyük dosyalara bakar, örneğin .gguf ve .safetensors.</value>
+  </data>
+  <data name="Scan_Summary" xml:space="preserve">
+    <value>Model dosyası: {0} · zaten kitaplıkta: {1} · {2}</value>
+  </data>
+  <data name="Scan_Matches" xml:space="preserve">
+    <value>Olası eşleşmeler</value>
+  </data>
+  <data name="Scan_MatchesHint" xml:space="preserve">
+    <value>Ad ve boyut Hugging Face’tekiyle aynı. İçeriğin de aynı olup olmadığını yalnızca denetim gösterir.</value>
+  </data>
+  <data name="Scan_Different" xml:space="preserve">
+    <value>Boyutu farklı</value>
+  </data>
+  <data name="Scan_DifferentHint" xml:space="preserve">
+    <value>Adı biliniyor ama boyutu aynı değil. Dosya yarım kalmış veya başka bir sürüm olabilir.</value>
+  </data>
+  <data name="Scan_Unknown" xml:space="preserve">
+    <value>Eşleşme bulunamadı</value>
+  </data>
+  <data name="Scan_UnknownHint" xml:space="preserve">
+    <value>Hugging Face’te eşleşen dosya bulunamadı. Bu, dosyada bir sorun olduğu anlamına gelmez.</value>
+  </data>
+  <data name="Scan_Twins" xml:space="preserve">
+    <value>Olası kopyalar</value>
+  </data>
+  <data name="Scan_TwinsHint" xml:space="preserve">
+    <value>Bu dosyaların boyutu ve karşılaştırılan birkaç yeri aynı. Gigaraft hiçbirini silmez.</value>
+  </data>
+  <data name="Scan_TwinsLine" xml:space="preserve">
+    <value>Her biri {1} olan {0} dosya</value>
+  </data>
+  <data name="Scan_Sizes" xml:space="preserve">
+    <value>{0} · burada {1}, sitede {2}</value>
+  </data>
+  <data name="Scan_Parts" xml:space="preserve">
+    <value>eksik parça: {0}</value>
+  </data>
+  <data name="Scan_More" xml:space="preserve">
+    <value>Ve {0} tane daha</value>
+  </data>
+  <data name="Scan_NoMatch" xml:space="preserve">
+    <value>Eklenecek bir şey yok</value>
+  </data>
+  <data name="Scan_Selected" xml:space="preserve">
+    <value>Seçilen: {0} · {1}</value>
+  </data>
+  <data name="Scan_Taken" xml:space="preserve">
+    <value>Kitaplığa eklendi. Gigaraft bu dosyaları henüz denetlemedi. Denetim her dosyayı baştan sona okur, biraz sürebilir.</value>
+  </data>
+  <data name="Scan_Stopped" xml:space="preserve">
+    <value>Arama durduruldu. O zamana kadar bulunanlar bunlar.</value>
+  </data>
+  <data name="Scan_Unasked" xml:space="preserve">
+    <value>Aranamayan dosya: {0}</value>
+  </data>
+  <data name="Scan_Skipped" xml:space="preserve">
+    <value>Atlanan dosya: {0}. Sayıları çok fazlaydı veya yalnızca bulutta duruyorlar.</value>
   </data>
 </root>

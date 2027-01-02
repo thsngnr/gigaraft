@@ -82,7 +82,7 @@ fn downloads_checks_and_repairs_a_folder() {
     let (ok, text) = site.run("repo-repair");
     assert!(ok, "{text}");
     assert!(site.run("repo-check").0);
-    let kept = site.folder.join("q4").join("model.gguf.bozuk");
+    let kept = site.folder.join("q4").join("model.gguf.damaged");
     assert!(std::fs::read(kept).unwrap() == data, "the old file was not kept");
 
     let sent = site.server.sent();
@@ -117,12 +117,20 @@ fn notices_and_fetches_new_versions() {
     let (ok, text) = site.folder_only("repo-updates");
     assert!(ok && text.contains("Up to date."), "{text}");
 
+    // Another description is not another model.
+    site.server.change(|behavior| {
+        behavior.pages[0].1 = behavior.pages[0].1.replace(SMALL_HASH, &"0".repeat(40));
+    });
+    let (ok, text) = site.folder_only("repo-updates");
+    assert!(ok && text.contains("Up to date."), "{text}");
+
     let old = std::fs::read(site.model()).unwrap();
     site.server.change(|behavior| {
         let before = behavior.content.sha256();
         behavior.content.seed = 77;
         behavior.etag = Some("\"v77\"".into());
-        behavior.pages[0].1 = behavior.pages[0].1.replace(&before, &behavior.content.sha256());
+        let list = behavior.pages[0].1.replace(&before, &behavior.content.sha256());
+        behavior.pages[0].1 = list.replace(&"0".repeat(40), SMALL_HASH);
     });
     let (ok, text) = site.folder_only("repo-updates");
     assert!(ok && text.contains("1 updated, 0 new"), "{text}");
@@ -131,7 +139,7 @@ fn notices_and_fetches_new_versions() {
     let (ok, text) = site.folder_only("repo-update");
     assert!(ok, "{text}");
     assert!(site.run("repo-check").0);
-    assert!(std::fs::read(site.folder.join("q4").join("model.gguf.eski")).unwrap() == old);
+    assert!(std::fs::read(site.folder.join("q4").join("model.gguf.old")).unwrap() == old);
     assert!(site.folder_only("repo-updates").1.contains("Up to date."));
 
     std::fs::remove_file(site.model()).unwrap();

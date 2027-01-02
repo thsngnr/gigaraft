@@ -21,8 +21,11 @@ public sealed partial class SettingsPage
     {
         try
         {
-            account = (string?)(await engine!.SendAsync("account"))!["name"];
-            AccountText.Text = account is null ? Text.Get("Account_None") : Text.Get("Account_Name", account);
+            var answer = (await engine!.SendAsync("account"))!;
+            account = (string?)answer["name"];
+            AccountText.Text = account is not null ? Text.Get("Account_Name", account)
+                : (string?)answer["lapsed"] is { } lapsed ? Text.Get("Account_Lapsed", lapsed)
+                : Text.Get("Account_None");
             AccountButton.Content = Text.Get(account is null ? "Account_SignIn" : "Account_SignOut");
         }
         catch (EngineException)

@@ -4,7 +4,7 @@
     xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
     IgnorableNamespaces="uap rescap">
   <!-- Name and publisher come from Partner Center. The Store refuses 0 as the first number of the version and wants 0 as the last one. -->
-  <Identity Name="TahsinGuner.Gigaraft" Publisher="CN=DF7B3531-A4AB-45D6-A503-5911A3F5E146" Version="1.0.2.0" />
+  <Identity Name="TahsinGuner.Gigaraft" Publisher="CN=DF7B3531-A4AB-45D6-A503-5911A3F5E146" Version="1.1.0.0" />
   <Properties>
     <DisplayName>Gigaraft</DisplayName>
     <PublisherDisplayName>TahsinGuner</PublisherDisplayName>

@@ -7,6 +7,8 @@
 mod choices;
 mod elsewhere;
 mod modelscope;
+mod named;
+pub mod oauth;
 mod saved;
 mod search;
 mod usage;
@@ -27,6 +29,7 @@ use sha2::{Digest, Sha256};
 
 pub use choices::{Choice, Kind, choices, suggested, suggested_vision, typical};
 pub use elsewhere::{MODELSCOPE, Site, Sites, Source, elsewhere};
+pub use named::{Hit, Version, Versions, named, of_owner, versions};
 pub use saved::{Changes, Library, Project};
 pub use search::{Found, Least, Order, Results, Wish, search};
 pub use usage::{Way, needed, way};
@@ -114,6 +117,41 @@ pub struct Origin {
     pub commit: Option<String>,
 }
 
+/// The same for both sites.
+pub fn origin_at(sites: &Sites, url: &str) -> Option<Origin> {
+    origin(&sites.huggingface, url).or_else(|| modelscope::origin(&sites.modelscope, url))
+}
+
+/// The repository that a link leads to, and the file in it, which is empty if the link leads to
+/// the repository itself.
+pub fn parts(text: &str) -> Option<(String, String)> {
+    if let Some(place) = modelscope::Place::parse(text) {
+        return Some(place.parts());
+    }
+    let mut link = Link::parse(text)?;
+    let inside = std::mem::take(&mut link.inside);
+    Some((link.canonical(), inside))
+}
+
+/// The branch or tag that a link names, if it is not what everybody gets. Nothing for a commit.
+pub fn branch(link: &str) -> Option<String> {
+    let (revision, usual) = match modelscope::Place::parse(link) {
+        Some(place) => (place.revision().to_owned(), modelscope::NEWEST),
+        None => (Link::parse(link)?.revision, MAIN),
+    };
+    (revision != usual && !is_commit(&revision)).then_some(revision)
+}
+
+/// A name for the folder of a branch, different for every branch.
+pub fn as_folder(branch: &str) -> String {
+    let name = dm_engine::safe_file_name(&branch.replace('/', "-"));
+    if name == branch {
+        return name;
+    }
+    let hash = Sha256::digest(branch);
+    format!("{name}-{:02x}{:02x}{:02x}", hash[0], hash[1], hash[2])
+}
+
 /// Understands the address of a file.
 pub fn origin(endpoint: &str, url: &str) -> Option<Origin> {
     let (site, url) = (Url::parse(endpoint).ok()?, Url::parse(url).ok()?);
@@ -187,7 +225,9 @@ impl Link {
     /// The same text for every way of writing the same link.
     fn canonical(&self) -> String {
         let kind = if self.dataset { "datasets/" } else { "" };
-        let mut text = format!("{kind}{}/{}/tree/{}", self.owner, self.name, self.revision);
+        // A branch can have a slash in its name.
+        let revision = self.revision.replace('%', "%25").replace('/', "%2F");
+        let mut text = format!("{kind}{}/{}/tree/{revision}", self.owner, self.name);
         if !self.inside.is_empty() {
             text = format!("{text}/{}", self.inside);
         }
@@ -604,6 +644,29 @@ fn hash(
         }
     }
     Ok(Some(hasher.finalize().iter().map(|byte| format!("{byte:02x}")).collect()))
+}
+
+/// Whether this is about a model instead of being a part of it. Nobody wants to download a model
+/// again because of its description.
+pub fn is_description(path: &str) -> bool {
+    let name = path.to_lowercase();
+    let ends = [
+        ".md",
+        ".txt",
+        ".pdf",
+        ".png",
+        ".jpg",
+        ".jpeg",
+        ".gif",
+        ".webp",
+        ".svg",
+        ".mp4",
+        ".gitattributes",
+        ".gitignore",
+        "license",
+        "notice",
+    ];
+    ends.iter().any(|end| name.ends_with(end))
 }
 
 /// Gives the file another name, because the user's file is never deleted, even if it is damaged

@@ -21,8 +21,11 @@ Resume interrupted downloads, verify and repair files, and open models in your f
   on the same drive, and explains where to click.
 - **Downloads in the background.** Queue downloads, set a schedule, limit the speed, or shut down
   the PC when everything is finished.
-- **Models that need a login.** Your Hugging Face access token is stored in the Windows Credential
-  Manager and sent only to Hugging Face.
+- **Finds the models you already have.** Scans a folder, looks up the files on Hugging Face and
+  checks them against the originals. Nothing is moved, renamed or deleted.
+- **Branches and tags.** Choose the version of a model. Each one gets its own folder.
+- **Models that require signing in.** Sign in to Hugging Face in your browser. Windows keeps the
+  sign-in encrypted, and it is sent only to Hugging Face.
 - **Works from the browser** with an optional extension for Chrome and Edge (not in the stores yet,
   see [`extension`](extension)). Nothing downloads before you press the button in Gigaraft.
 - Downloads ordinary files too. The app speaks English and Turkish.

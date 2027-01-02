@@ -14,6 +14,10 @@
   "done-many-title": "{n} indirme bitti",
   "failed-title": "İndirme tamamlanamadı",
   "failed-text": "{names}\nNedenini görmek için tıklayın.",
+  "login-done": "Gigaraft’a giriş yaptınız",
+  "login-done-text": "Bu sekmeyi kapatıp Gigaraft’a dönebilirsiniz.",
+  "login-failed": "Giriş yapılmadı",
+  "login-failed-text": "Nedenini görmek için Gigaraft’a dönün. Bu sekmeyi kapatabilirsiniz.",
   "ending-title": "Bilgisayar bir dakika içinde kapanacak",
   "ending-text": "Açık kalması için tıklayın, pencerede “Açık kalsın” düğmesine basın."
 }

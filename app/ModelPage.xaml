@@ -27,6 +27,10 @@
     </Grid>
 
     <StackPanel Grid.Row="1" Margin="28,12,28,0" Spacing="8">
+      <StackPanel x:Name="VersionPanel" Orientation="Horizontal" Spacing="10" Visibility="Collapsed">
+        <TextBlock x:Name="VersionLabel" x:Uid="VersionLabel" VerticalAlignment="Center" Style="{StaticResource InfoStyle}" />
+        <ComboBox x:Name="VersionBox" MinWidth="180" MaxWidth="420" AutomationProperties.LabeledBy="{x:Bind VersionLabel}" SelectionChanged="OnVersion" />
+      </StackPanel>
       <InfoBar x:Name="Problem" Visibility="{x:Bind Problem.IsOpen, Mode=OneWay}" Severity="Error" IsClosable="False">
         <InfoBar.ActionButton>
           <Button x:Name="TryAgain" x:Uid="TryAgainButton" Click="OnTryAgain" />

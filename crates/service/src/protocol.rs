@@ -16,7 +16,7 @@ use crate::library::ModelId;
 use crate::rules::Decisions;
 
 /// Must be equal on both sides. Changes whenever a message changes its meaning.
-pub const VERSION: u32 = 13;
+pub const VERSION: u32 = 14;
 
 #[derive(Debug, Deserialize)]
 pub struct Request {
@@ -125,7 +125,6 @@ pub enum Command {
     Repair {
         model: ModelId,
     },
-    /// Takes the model off the list. The files stay.
     /// Gives a model to another program.
     Use {
         model: ModelId,
@@ -145,7 +144,30 @@ pub enum Command {
     SignIn {
         key: Key,
     },
+    /// Begins a login in the browser and returns the page to open.
+    BrowserSignIn,
+    /// Waits until the user has agreed there, or has not.
+    BrowserSignedIn,
+    CancelSignIn,
     SignOut,
+    /// The branches and tags of a repository.
+    Versions {
+        link: String,
+    },
+    /// Looks for models that are on this computer already.
+    Scan {
+        folder: String,
+    },
+    /// How far it is, and what it has found.
+    ScanState,
+    StopScan,
+    /// Puts some of what was found into the library.
+    Take {
+        /// Which search this is about.
+        scan: u64,
+        /// By the position among the matches.
+        matches: Vec<usize>,
+    },
     /// Where other programs have their models.
     Places,
     SetPlaces {
@@ -166,6 +188,7 @@ pub enum Command {
         #[serde(default)]
         aside: bool,
     },
+    /// Takes the model off the list. The files stay.
     Forget {
         model: ModelId,
     },

@@ -6,6 +6,9 @@ using System.Globalization;
 namespace Gigaraft;
 
 /// <summary>A model on this computer, as the engine describes it.</summary>
+/// <param name="Branch">Null if it is the version that everybody gets.</param>
+/// <param name="Found">It was here already. Gigaraft does not change its files.</param>
+/// <param name="Other">Files that only have the name of those on the site.</param>
 /// <param name="Size">Of the files that are there.</param>
 /// <param name="Arriving">Files that are in the list of downloads.</param>
 /// <param name="Away">The disk is not connected.</param>
@@ -19,6 +22,9 @@ public sealed record LibraryModel(
     string Repo,
     string Link,
     string Folder,
+    string? Branch,
+    bool Found,
+    int Other,
     int Files,
     long Size,
     int Missing,
@@ -46,18 +52,29 @@ public sealed partial class LibraryItem(LibraryModel model) : INotifyPropertyCha
 
     public LibraryModel Model { get; private set; } = model;
 
-    public string Name { get; } = model.Repo[(model.Repo.IndexOf('/') + 1)..];
+    public string Name { get; } = model.Repo[(model.Repo.IndexOf('/') + 1)..] + (model.Branch is null ? "" : $" [{model.Branch}]");
+
+    public bool IsOurs => !Model.Found;
 
     public string Folder { get; } = model.Folder;
 
-    public string About => string.Join(
-        " · ", Model.Repo.Split('/')[0], Text.Get("Library_Files", Model.Files), Text.Size(Model.Size));
+    public string About
+    {
+        get
+        {
+            var about = string.Join(" · ", Model.Repo.Split('/')[0], Text.Get("Library_Files", Model.Files), Text.Size(Model.Size));
+            return Model.Found ? $"{about} · {Text.Get("Library_Found")}" : about;
+        }
+    }
 
     public bool IsChecking => Model.Check is not null || Model.Queued;
 
     public double Percent => Model.Check ?? 0;
 
-    public bool IsBroken => !IsChecking && !Model.Away && Model.Missing + Model.Damaged > 0;
+    public bool IsBroken => !IsChecking && !Model.Away && Model.Missing + Model.Damaged + Model.Other > 0;
+
+    /// <summary>Only what Gigaraft has downloaded.</summary>
+    public bool IsRepairable => IsBroken && IsOurs;
 
     public Look Look => Model switch
     {
@@ -103,7 +120,12 @@ public sealed partial class LibraryItem(LibraryModel model) : INotifyPropertyCha
                 parts.Add(Text.Get("Library_Damaged", Model.Damaged));
             }
 
-            if (IsBroken)
+            if (Model.Other > 0)
+            {
+                parts.Add(Text.Get("Library_Other", Model.Other));
+            }
+
+            if (IsRepairable)
             {
                 parts.Add(Text.Get("Library_ToRepair", Text.Size(Model.ToRepair)));
             }
@@ -142,7 +164,7 @@ public sealed partial class LibraryItem(LibraryModel model) : INotifyPropertyCha
     public bool IsNewer => !IsChecking && !IsBroken && !Model.Away && Model.Arriving == 0 && Model.Newer is not null;
 
     /// <summary>The button of the row has another purpose at the moment.</summary>
-    public bool HasCheckItem => IsBroken || IsNewer;
+    public bool HasCheckItem => IsRepairable || IsNewer;
 
     public bool HasAside => Model.Aside > 0 && !Model.Away;
 
@@ -151,14 +173,14 @@ public sealed partial class LibraryItem(LibraryModel model) : INotifyPropertyCha
     public bool HasNext => IsChecking || !Model.Away;
 
     /// <summary>Something is open. Otherwise the button is there, but does not ask for attention.</summary>
-    public bool IsNextUseful => IsBroken || IsNewer || (!IsChecking && Model.Unchecked > 0);
+    public bool IsNextUseful => IsRepairable || IsNewer || (!IsChecking && Model.Unchecked > 0);
 
-    public string NextLabel => Text.Get(IsChecking ? "Library_Stop" : IsBroken ? "Library_Repair" : IsNewer ? "Library_Update" : "Library_Check");
+    public string NextLabel => Text.Get(IsChecking ? "Library_Stop" : IsRepairable ? "Library_Repair" : IsNewer ? "Library_Update" : "Library_Check");
 
     /// <summary>For screen readers, which meet the same button in every row.</summary>
     public string NextName => $"{NextLabel}: {Name}";
 
-    public string NextGlyph => IsChecking ? "\uE71A" : IsBroken ? "\uE90F" : IsNewer ? "\uE896" : "\uEA18";
+    public string NextGlyph => IsChecking ? "\uE71A" : IsRepairable ? "\uE90F" : IsNewer ? "\uE896" : "\uEA18";
 
     /// <summary>All of it is there, as far as anybody knows.</summary>
     public bool IsUsable => !IsChecking && !Model.Queued && !IsBroken && !Model.Away && Model.Arriving == 0;
@@ -232,7 +254,7 @@ public sealed partial class LibraryFileItem(LibraryFile file) : INotifyPropertyC
     public Look Look => condition switch
     {
         "good" => Look.Done,
-        "missing" or "damaged" => Look.Problem,
+        "missing" or "damaged" or "other" => Look.Problem,
         "away" => Look.Away,
         _ => Look.Wait,
     };

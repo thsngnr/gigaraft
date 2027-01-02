@@ -7,8 +7,8 @@ license.workspace = true
 publish.workspace = true
 
 [dependencies]
-dm-engine = { version = "1.0.2", path = "../engine" }
-dm-huggingface = { version = "1.0.2", path = "../huggingface" }
+dm-engine = { version = "1.1.0", path = "../engine" }
+dm-huggingface = { version = "1.1.0", path = "../huggingface" }
 tokio = { version = "1.55.1", features = ["rt-multi-thread", "macros", "signal", "time"] }
 
 [dev-dependencies]

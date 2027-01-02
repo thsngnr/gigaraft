@@ -15,6 +15,9 @@ internal static class Report
     /// <summary>Longer links are cut off or refused by some mail programs.</summary>
     private const int LongestLink = 1900;
 
+    /// <summary>For example <c>Gigaraft 1.0.3</c>.</summary>
+    public static string Program { get; } = $"Gigaraft {Assembly.GetExecutingAssembly().GetName().Version?.ToString(3)}";
+
     public static string Of(DownloadItem item)
     {
         var state = item.State;
@@ -41,14 +44,13 @@ internal static class Report
 
     private static string Write(string question, params (string Key, string Value)[] facts)
     {
-        var version = Assembly.GetExecutingAssembly().GetName().Version;
         var text = new StringBuilder().AppendLine(Text.Get(question)).AppendLine().AppendLine();
         foreach (var (key, value) in facts)
         {
             text.AppendLine($"{Text.Get(key)}: {value}");
         }
 
-        return text.AppendLine($"Gigaraft {version?.ToString(3)}")
+        return text.AppendLine(Program)
             .Append($"Windows {Environment.OSVersion.Version.ToString(3)}, {System.Globalization.CultureInfo.CurrentUICulture.Name}")
             .ToString();
     }

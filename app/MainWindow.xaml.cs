@@ -65,6 +65,11 @@ public sealed partial class MainWindow : Window
         VisibilityChanged += (_, e) => Card.Watch(e.Visible && Card.Visibility == Visibility.Visible);
         Models.Chosen += OpenModel;
         Models.Guide += OnGuideModel;
+        Models.Scanning += () => Show(Scan);
+        Scan.Start(engine);
+        Scan.PickFolder = PickFolderAsync;
+        Scan.Chosen += OpenModel;
+        Scan.Left += () => Show(Models);
         Model.Guide += async offer => await GuideAsync(offer.Name, offer.Link, offer.Way, model: null);
         Models.MakeDialog = Dialog;
         Models.Ask = AskAsync;
@@ -168,7 +173,7 @@ public sealed partial class MainWindow : Window
 
     private void Show(FrameworkElement page)
     {
-        foreach (var other in (FrameworkElement[])[DownloadsPage, Discover, Models, Model, Card, Preferences])
+        foreach (var other in (FrameworkElement[])[DownloadsPage, Discover, Models, Model, Scan, Card, Preferences])
         {
             other.Visibility = other == page ? Visibility.Visible : Visibility.Collapsed;
         }
@@ -181,6 +186,10 @@ public sealed partial class MainWindow : Window
         else if (page == Models)
         {
             Models.Enter();
+        }
+        else if (page == Scan)
+        {
+            Scan.Enter();
         }
         else if (page == Preferences)
         {

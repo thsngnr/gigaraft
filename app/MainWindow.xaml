@@ -233,6 +233,7 @@
         <local:DiscoverPage x:Name="Discover" Visibility="Collapsed" />
         <local:LibraryPage x:Name="Models" Visibility="Collapsed" />
         <local:ModelPage x:Name="Model" Visibility="Collapsed" />
+        <local:ScanPage x:Name="Scan" Visibility="Collapsed" />
         <local:CardPage x:Name="Card" Visibility="Collapsed" />
         <local:SettingsPage x:Name="Preferences" Visibility="Collapsed" />
       </Grid>

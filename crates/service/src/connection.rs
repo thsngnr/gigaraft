@@ -4,6 +4,7 @@
 use std::collections::HashMap;
 use std::io;
 use std::path::PathBuf;
+use std::time::Duration;
 
 use dm_engine::{DownloadId, DownloadInfo, Engine, NewDownload};
 use dm_huggingface::Target;
@@ -15,11 +16,13 @@ use tokio::time::Instant;
 
 use crate::ending::Ending;
 use crate::entry::{Entry, entries};
+use crate::library::Library;
 use crate::machine::Machine;
 use crate::monitor::Snapshot;
 use crate::pipe::Listener;
 use crate::protocol::{self, Command, Failure, Request};
 use crate::{Service, repository, sizes};
+use dm_huggingface::RepoFile;
 
 pub async fn accept(mut listener: Listener, service: &'static Service) {
     loop {
@@ -169,7 +172,9 @@ async fn execute(service: &Service, command: Command) -> Result<Value, Failure> 
     let engine = service.engine.as_ref().map_err(|error| error.clone())?;
     match command {
         Command::Hello { .. } => {}
-        Command::Add { url, folder, again } => return add(engine, &url, &folder, again),
+        Command::Add { url, folder, again } => {
+            return add(engine, &service.library, &url, &folder, again).await;
+        }
         Command::Look { url, folder } => {
             return repository::look(
                 engine,
@@ -225,6 +230,23 @@ async fn execute(service: &Service, command: Command) -> Result<Value, Failure> 
         Command::StopWork => service.apps.stop(),
         Command::Account => return Ok(service.accounts.describe()),
         Command::SignIn { key } => return service.accounts.sign_in(engine, key).await,
+        Command::BrowserSignIn => {
+            let page = service.accounts.begin(service.folder.clone()).await?;
+            return Ok(json!({ "page": page }));
+        }
+        Command::BrowserSignedIn => return service.accounts.signed_in().await,
+        Command::CancelSignIn => service.accounts.cancel(),
+        Command::Versions { link } => return repository::versions(&link).await,
+        Command::Scan { folder } => {
+            let (library, sizes) = (service.library.clone(), service.sizes.clone());
+            service.scans.start(absolute(&folder)?, library, sizes)?;
+        }
+        Command::ScanState => return Ok(service.scans.describe()),
+        Command::StopScan => service.scans.stop(),
+        Command::Take { scan, matches } => {
+            let (scans, library) = (service.scans.clone(), service.library.clone());
+            return aside(move || scans.take(&library, scan, &matches)).await;
+        }
         Command::SignOut => service.accounts.sign_out(engine).await?,
         Command::Places => return Ok(service.apps.places()),
         Command::SetPlaces { places } => service.apps.set_places(places)?,
@@ -248,7 +270,7 @@ async fn execute(service: &Service, command: Command) -> Result<Value, Failure> 
             }
             // A single file that came with a link. Its model page knows more.
             let origin =
-                info.and_then(|info| dm_huggingface::origin(&repository::endpoint(), &info.url));
+                info.and_then(|info| dm_huggingface::origin_at(repository::sites(), &info.url));
             let origin = origin.ok_or_else(|| invalid("there is no such model"))?;
             return Ok(json!({ "model": null, "repo": origin.repo, "link": origin.link }));
         }
@@ -291,7 +313,7 @@ async fn execute(service: &Service, command: Command) -> Result<Value, Failure> 
         Command::Remove { download } => {
             let list = engine.list()?;
             // Afterwards nobody would know that it has arrived.
-            service.library.sync(&list);
+            service.library.sync(repository::sites(), &list);
             find(&list, download)?.remove(engine).await?;
         }
         Command::Quit => engine.shutdown().await,
@@ -319,15 +341,37 @@ fn absolute(folder: &str) -> Result<PathBuf, Failure> {
         .ok_or_else(|| invalid("the folder is not absolute"))
 }
 
-fn add(engine: &Engine, url: &str, folder: &str, again: bool) -> Result<Value, Failure> {
-    let url = direct(url)?;
-    if !again && let Some(other) = engine.duplicates(&url, None)?.first() {
+async fn add(
+    engine: &Engine,
+    library: &Library,
+    link: &str,
+    folder: &str,
+    again: bool,
+) -> Result<Value, Failure> {
+    let url = direct(link)?;
+    // The site knows what the file must contain. Without that it is an ordinary download.
+    let ask = repository::file(link);
+    let known = tokio::time::timeout(Duration::from_secs(8), ask).await.ok().flatten();
+    let (repo, file) = known.unzip();
+    let sha256 = file.as_ref().and_then(RepoFile::sha256).map(str::to_owned);
+    let url = file.as_ref().map_or(url, |file| file.url.clone());
+    if !again && let Some(other) = engine.duplicates(&url, sha256.as_deref())?.first() {
         let id = other.set.as_ref().map_or(other.id, |set| set.id);
         return Ok(json!({ "duplicate": id }));
     }
     let folder = absolute(folder)?;
     std::fs::create_dir_all(&folder).map_err(dm_engine::EngineError::from)?;
-    let id = engine.add(NewDownload { url, directory: folder, ..NewDownload::default() })?;
+    let id = engine.add(NewDownload {
+        url,
+        directory: folder,
+        file_name: file.as_ref().map(|file| file.name.clone()),
+        sha256,
+        git_blob: file.as_ref().and_then(RepoFile::git_blob).map(str::to_owned),
+        expected: file.as_ref().map(|file| file.size),
+    })?;
+    if let Some(link) = repo {
+        library.expect(id, link);
+    }
     engine.enqueue(id)?;
     Ok(json!({ "download": id }))
 }

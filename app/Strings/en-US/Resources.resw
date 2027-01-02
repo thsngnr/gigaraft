@@ -817,7 +817,7 @@
     <value>No models yet</value>
   </data>
   <data name="LibraryEmptyHint.Text" xml:space="preserve">
-    <value>Models appear here when you download them from their page. Here you can check whether their files are intact.</value>
+    <value>Models you download appear here, and you can check whether their files are intact. You can also add models that are already on this PC.</value>
   </data>
   <data name="LibraryOrder_newest" xml:space="preserve">
     <value>Last added</value>
@@ -886,7 +886,7 @@
     <value>The missing files were added to Downloads.</value>
   </data>
   <data name="Library_Aside" xml:space="preserve">
-    <value>Damaged files kept in the folder with the ending .bozuk: {0}. You can delete them after the repair.</value>
+    <value>Damaged files kept in the folder with the ending .damaged: {0}. You can delete them after the repair.</value>
   </data>
   <data name="Condition_good" xml:space="preserve">
     <value>Intact</value>
@@ -910,7 +910,7 @@
     <value>Repair this model?</value>
   </data>
   <data name="Repair_Text" xml:space="preserve">
-    <value>This downloads {0}. Intact files are not touched. A damaged file is not deleted but kept with the ending .bozuk.</value>
+    <value>This downloads {0}. Intact files are not touched. A damaged file is not deleted but kept with the ending .damaged.</value>
   </data>
   <data name="Repair_Primary" xml:space="preserve">
     <value>Repair</value>
@@ -1267,7 +1267,7 @@
     <value>Download the new version?</value>
   </data>
   <data name="Update_Text" xml:space="preserve">
-    <value>Only the files that have changed are downloaded: {0}. The old files are kept next to them with the ending .eski. You can delete them from the menu later.</value>
+    <value>Only the files that have changed are downloaded: {0}. The old files are kept next to them with the ending .old. You can delete them from the menu later.</value>
   </data>
   <data name="Update_Primary" xml:space="preserve">
     <value>Download</value>
@@ -1447,10 +1447,10 @@
     <value>The publisher has rearranged the files of this model. Open its page and choose the new files there.</value>
   </data>
   <data name="SignIn_Title" xml:space="preserve">
-    <value>Hugging Face login</value>
+    <value>Use an access token</value>
   </data>
   <data name="SignIn_Text" xml:space="preserve">
-    <value>Some models are only given to people who are logged in. Create an access token on the site and paste it here. If you have no account yet, create one on the site first.</value>
+    <value>Create an access token on Hugging Face and paste it here. It only has to be able to read gated repositories.</value>
   </data>
   <data name="SignIn_Create" xml:space="preserve">
     <value>Create a token on the site</value>
@@ -1459,34 +1459,34 @@
     <value>Access token</value>
   </data>
   <data name="SignIn_Hint" xml:space="preserve">
-    <value>Windows keeps the token encrypted. It is sent only to huggingface.co, and only for files that need a login. If the permission is already selected on the page, just press "Create token". Otherwise select only the permission to read gated repositories.</value>
+    <value>Windows keeps the token encrypted. It is sent only to huggingface.co, and only for files that require signing in. If the permission is already selected on the page, just press "Create token".</value>
   </data>
   <data name="SignIn_Primary" xml:space="preserve">
-    <value>Log in</value>
+    <value>Sign in</value>
   </data>
   <data name="SignIn_Done" xml:space="preserve">
-    <value>Logged in as {0}.</value>
+    <value>Signed in as {0}.</value>
   </data>
   <data name="SignIn_CanWrite" xml:space="preserve">
     <value>This token can also change things in your account. A token that can only read is safer.</value>
   </data>
   <data name="Next_SignIn" xml:space="preserve">
-    <value>Log in</value>
+    <value>Sign in</value>
   </data>
   <data name="SettingsAccount.Text" xml:space="preserve">
     <value>Account</value>
   </data>
   <data name="Account_None" xml:space="preserve">
-    <value>Not logged in. Only needed for models that ask for it.</value>
+    <value>Not signed in. Only needed for models that require it.</value>
   </data>
   <data name="Account_Name" xml:space="preserve">
-    <value>Logged in as {0}</value>
+    <value>Signed in as {0}</value>
   </data>
   <data name="Account_SignIn" xml:space="preserve">
-    <value>Log in…</value>
+    <value>Sign in…</value>
   </data>
   <data name="Account_SignOut" xml:space="preserve">
-    <value>Log out</value>
+    <value>Sign out</value>
   </data>
   <data name="TermsButton.Content" xml:space="preserve">
     <value>Open the model page</value>
@@ -1498,10 +1498,10 @@
     <value>Check again</value>
   </data>
   <data name="Gate_login-needed" xml:space="preserve">
-    <value>The owner gives this model only to people who log in and accept the terms. First accept them on the model page, then add your access token. The site may share your name and e-mail with the owner.</value>
+    <value>The owner gives this model only to people who sign in and accept the terms. First accept them on the model page, then sign in here. The site may share your name and e-mail with the owner.</value>
   </data>
   <data name="Gate_login-refused" xml:space="preserve">
-    <value>Hugging Face did not accept your access token. It may have been deleted or has expired.</value>
+    <value>Hugging Face did not accept your sign-in. It may have expired. Please sign in again.</value>
   </data>
   <data name="Gate_not-admitted" xml:space="preserve">
     <value>You do not have access to this model yet. Accept the terms on the model page.</value>
@@ -1510,19 +1510,19 @@
     <value>The owner decides about access: it can come at once or take days.</value>
   </data>
   <data name="Gate_unsupported" xml:space="preserve">
-    <value>Models that need a login are not supported for this site yet.</value>
+    <value>Models that require signing in are not supported for this site yet.</value>
   </data>
   <data name="Error_login-needed" xml:space="preserve">
-    <value>This model needs a Hugging Face login.</value>
+    <value>This model requires signing in to Hugging Face.</value>
   </data>
   <data name="Error_login-refused" xml:space="preserve">
-    <value>Hugging Face did not accept this access token.</value>
+    <value>Hugging Face did not accept the sign-in. Please sign in again.</value>
   </data>
   <data name="Error_login-too-little" xml:space="preserve">
-    <value>This token may not read models that need a login. Create one that can read gated repositories.</value>
+    <value>This sign-in may not read gated models. Allow reading gated repositories and try again.</value>
   </data>
   <data name="Error_login-mirror" xml:space="preserve">
-    <value>The program is set to another address instead of Hugging Face. Your token is not sent there.</value>
+    <value>Gigaraft is set to another address instead of Hugging Face. Your sign-in is not sent there.</value>
   </data>
   <data name="Error_not-admitted" xml:space="preserve">
     <value>You do not have access to this model. Accept the terms on its page, then try again.</value>
@@ -1693,5 +1693,203 @@ If you only want to chat, download the GGUF version of the same model. LM Studio
   </data>
   <data name="Guide_comfy-addon" xml:space="preserve">
     <value>This is an add-on (LoRA). It changes the results of a picture or video model and does not work alone. Download the main model and add it to ComfyUI first. The page on the site says which one it is.</value>
+  </data>
+  <data name="Account_Lapsed" xml:space="preserve">
+    <value>{0} was signed out by Hugging Face. Sign in again to download gated models.</value>
+  </data>
+  <data name="Error_key-refused" xml:space="preserve">
+    <value>Hugging Face did not accept this access token. Check it and try again.</value>
+  </data>
+  <data name="Error_login-declined" xml:space="preserve">
+    <value>Sign-in was canceled. Nothing has changed.</value>
+  </data>
+  <data name="Error_login-late" xml:space="preserve">
+    <value>The sign-in took too long. Please try again.</value>
+  </data>
+  <data name="Error_not-ours" xml:space="preserve">
+    <value>Gigaraft does not change files that it did not download.</value>
+  </data>
+  <data name="Error_other-content" xml:space="preserve">
+    <value>A file has the same name as on the site, but different content.</value>
+  </data>
+  <data name="Error_folder-gone" xml:space="preserve">
+    <value>This folder is not there any more.</value>
+  </data>
+  <data name="Browser_Title" xml:space="preserve">
+    <value>Sign in to Hugging Face</value>
+  </data>
+  <data name="Browser_Text" xml:space="preserve">
+    <value>Some models are only given to people who have signed in and accepted their terms. Your browser opens, and you sign in and agree there. Gigaraft never sees your password.</value>
+  </data>
+  <data name="Browser_Hint" xml:space="preserve">
+    <value>Gigaraft can then read your user name and download gated models that you have access to. It cannot change anything in your account. Windows keeps the sign-in encrypted, and you can sign out in Settings.</value>
+  </data>
+  <data name="Browser_Primary" xml:space="preserve">
+    <value>Open browser</value>
+  </data>
+  <data name="Browser_Again" xml:space="preserve">
+    <value>Open browser again</value>
+  </data>
+  <data name="Browser_Key" xml:space="preserve">
+    <value>Use an access token</value>
+  </data>
+  <data name="Browser_Waiting" xml:space="preserve">
+    <value>Complete the sign-in in your browser. Gigaraft waits for up to 5 minutes.</value>
+  </data>
+  <data name="Browser_Closed" xml:space="preserve">
+    <value>The browser could not be opened. Please try again.</value>
+  </data>
+  <data name="VersionLabel.Text" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="Version_Tag" xml:space="preserve">
+    <value>{0} (tag)</value>
+  </data>
+  <data name="Library_Found" xml:space="preserve">
+    <value>already on this PC</value>
+  </data>
+  <data name="Library_Other" xml:space="preserve">
+    <value>Files that don’t match the site: {0}</value>
+  </data>
+  <data name="Condition_other" xml:space="preserve">
+    <value>Doesn’t match</value>
+  </data>
+  <data name="ScanButton.Content" xml:space="preserve">
+    <value>Find models on this PC</value>
+  </data>
+  <data name="ScanTitle.Text" xml:space="preserve">
+    <value>Find models on this PC</value>
+  </data>
+  <data name="ScanHint.Text" xml:space="preserve">
+    <value>Add models you already have to your library without downloading them again.</value>
+  </data>
+  <data name="ScanFolders.Text" xml:space="preserve">
+    <value>Where should Gigaraft look?</value>
+  </data>
+  <data name="ScanPrivacyTitle.Text" xml:space="preserve">
+    <value>What is sent</value>
+  </data>
+  <data name="ScanPrivacy.Text" xml:space="preserve">
+    <value>Gigaraft searches Hugging Face for the names of your model files and of the repositories they may come from, without signing in. Your folders and the contents of your files never leave this PC.</value>
+  </data>
+  <data name="ScanSafe.Text" xml:space="preserve">
+    <value>Your files are only read. Gigaraft does not move, rename or delete them.</value>
+  </data>
+  <data name="ScanLimits.Text" xml:space="preserve">
+    <value>Subfolders are included. Files smaller than 10 MB are left out, and only the 300 largest files are looked up.</value>
+  </data>
+  <data name="ScanProgress.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Progress of the search</value>
+  </data>
+  <data name="ScanStopButton.Content" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="ScanCheckButton.Content" xml:space="preserve">
+    <value>Check all now</value>
+  </data>
+  <data name="ScanAgainButton.Content" xml:space="preserve">
+    <value>Scan another folder</value>
+  </data>
+  <data name="ScanTakeButton.Content" xml:space="preserve">
+    <value>Add to library</value>
+  </data>
+  <data name="ScanTakeHint.Text" xml:space="preserve">
+    <value>The files stay where they are.</value>
+  </data>
+  <data name="Scan_Cache" xml:space="preserve">
+    <value>Hugging Face cache</value>
+  </data>
+  <data name="Scan_Other" xml:space="preserve">
+    <value>Another folder</value>
+  </data>
+  <data name="Scan_OtherHint" xml:space="preserve">
+    <value>Choose a folder that contains model files</value>
+  </data>
+  <data name="Scan_Choose" xml:space="preserve">
+    <value>Choose…</value>
+  </data>
+  <data name="Scan_Start" xml:space="preserve">
+    <value>Scan</value>
+  </data>
+  <data name="Scan_looking" xml:space="preserve">
+    <value>Looking for model files…</value>
+  </data>
+  <data name="Scan_comparing" xml:space="preserve">
+    <value>Looking for possible duplicates…</value>
+  </data>
+  <data name="Scan_asking" xml:space="preserve">
+    <value>Searching Hugging Face…</value>
+  </data>
+  <data name="Scan_Found" xml:space="preserve">
+    <value>Files found: {0}</value>
+  </data>
+  <data name="Scan_Of" xml:space="preserve">
+    <value>{0} of {1}</value>
+  </data>
+  <data name="Scan_Wait" xml:space="preserve">
+    <value>Waiting for {0}, so that the site is not asked too often</value>
+  </data>
+  <data name="Scan_Lost" xml:space="preserve">
+    <value>The search was interrupted. Please start it again.</value>
+  </data>
+  <data name="Scan_Nothing" xml:space="preserve">
+    <value>No model files were found in this folder. Gigaraft looks for files of 10 MB or more, for example .gguf and .safetensors.</value>
+  </data>
+  <data name="Scan_Summary" xml:space="preserve">
+    <value>Model files: {0} · already in the library: {1} · {2}</value>
+  </data>
+  <data name="Scan_Matches" xml:space="preserve">
+    <value>Possible matches</value>
+  </data>
+  <data name="Scan_MatchesHint" xml:space="preserve">
+    <value>Name and size are the same as on Hugging Face. Only a check shows whether the content is the same too.</value>
+  </data>
+  <data name="Scan_Different" xml:space="preserve">
+    <value>Different size</value>
+  </data>
+  <data name="Scan_DifferentHint" xml:space="preserve">
+    <value>The name is known, but the size is not the same. The file may be incomplete or another version.</value>
+  </data>
+  <data name="Scan_Unknown" xml:space="preserve">
+    <value>No match found</value>
+  </data>
+  <data name="Scan_UnknownHint" xml:space="preserve">
+    <value>No matching file was found on Hugging Face. That does not mean that something is wrong with the file.</value>
+  </data>
+  <data name="Scan_Twins" xml:space="preserve">
+    <value>Possible duplicates</value>
+  </data>
+  <data name="Scan_TwinsHint" xml:space="preserve">
+    <value>These files have the same size and are the same in several places that were compared. Gigaraft does not delete any of them.</value>
+  </data>
+  <data name="Scan_TwinsLine" xml:space="preserve">
+    <value>{0} files of {1} each</value>
+  </data>
+  <data name="Scan_Sizes" xml:space="preserve">
+    <value>{0} · here {1}, on the site {2}</value>
+  </data>
+  <data name="Scan_Parts" xml:space="preserve">
+    <value>missing parts: {0}</value>
+  </data>
+  <data name="Scan_More" xml:space="preserve">
+    <value>And {0} more</value>
+  </data>
+  <data name="Scan_NoMatch" xml:space="preserve">
+    <value>Nothing to add</value>
+  </data>
+  <data name="Scan_Selected" xml:space="preserve">
+    <value>Selected: {0} · {1}</value>
+  </data>
+  <data name="Scan_Taken" xml:space="preserve">
+    <value>Added to your library. Gigaraft has not checked these files yet. Checking reads every file completely and can take a while.</value>
+  </data>
+  <data name="Scan_Stopped" xml:space="preserve">
+    <value>The search was stopped. This is what was found until then.</value>
+  </data>
+  <data name="Scan_Unasked" xml:space="preserve">
+    <value>Files that could not be looked up: {0}</value>
+  </data>
+  <data name="Scan_Skipped" xml:space="preserve">
+    <value>Files that were skipped: {0}. There were too many, or they are only in the cloud.</value>
   </data>
 </root>

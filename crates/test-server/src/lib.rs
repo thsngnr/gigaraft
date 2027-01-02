@@ -5,7 +5,7 @@
 //! and every byte can be checked.
 
 use std::collections::VecDeque;
-use std::io::{self, BufRead, BufReader, Write};
+use std::io::{self, BufRead, BufReader, Read, Write};
 use std::net::{SocketAddr, TcpListener, TcpStream};
 use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
@@ -154,6 +154,7 @@ pub struct RequestLog {
 struct Shared {
     behavior: Mutex<Behavior>,
     log: Mutex<Vec<RequestLog>>,
+    forms: Mutex<Vec<(String, String)>>,
     active: AtomicUsize,
     peak: AtomicUsize,
     sent: AtomicU64,
@@ -176,6 +177,7 @@ impl Server {
         let shared = Arc::new(Shared {
             behavior: Mutex::new(behavior),
             log: Mutex::default(),
+            forms: Mutex::default(),
             active: AtomicUsize::new(0),
             peak: AtomicUsize::new(0),
             sent: AtomicU64::new(0),
@@ -211,6 +213,11 @@ impl Server {
         self.shared.log.lock().unwrap().clone()
     }
 
+    /// Path and content of everything that was sent here.
+    pub fn forms(&self) -> Vec<(String, String)> {
+        self.shared.forms.lock().unwrap().clone()
+    }
+
     /// Body bytes handed to the network.
     pub fn sent(&self) -> u64 {
         self.shared.sent.load(Ordering::SeqCst)
@@ -241,6 +248,7 @@ struct Request {
     range: Option<(u64, Option<u64>)>,
     if_range: Option<String>,
     key: Option<String>,
+    body: Vec<u8>,
 }
 
 fn read_request(stream: &TcpStream) -> io::Result<Option<Request>> {
@@ -250,7 +258,7 @@ fn read_request(stream: &TcpStream) -> io::Result<Option<Request>> {
         return Ok(None);
     }
     let path = line.split(' ').nth(1).unwrap_or_default().to_owned();
-    let mut request = Request { path, range: None, if_range: None, key: None };
+    let mut request = Request { path, range: None, if_range: None, key: None, body: vec![] };
     loop {
         line.clear();
         if reader.read_line(&mut line)? == 0 {
@@ -258,6 +266,7 @@ fn read_request(stream: &TcpStream) -> io::Result<Option<Request>> {
         }
         let header = line.trim_end();
         if header.is_empty() {
+            reader.read_exact(&mut request.body)?;
             return Ok(Some(request));
         }
         let Some((name, value)) = header.split_once(':') else { continue };
@@ -269,6 +278,8 @@ fn read_request(stream: &TcpStream) -> io::Result<Option<Request>> {
             });
         } else if name.eq_ignore_ascii_case("if-range") {
             request.if_range = Some(value.to_owned());
+        } else if name.eq_ignore_ascii_case("content-length") {
+            request.body = vec![0; value.parse().unwrap_or_default()];
         } else if name.eq_ignore_ascii_case("authorization") {
             request.key = Some(value.trim_start_matches("Bearer ").to_owned());
         }
@@ -278,6 +289,11 @@ fn read_request(stream: &TcpStream) -> io::Result<Option<Request>> {
 fn serve(mut stream: TcpStream, shared: &Shared) -> io::Result<()> {
     stream.set_read_timeout(Some(Duration::from_secs(10)))?;
     let Some(request) = read_request(&stream)? else { return Ok(()) };
+
+    if !request.body.is_empty() {
+        let form = String::from_utf8_lossy(&request.body).into_owned();
+        shared.forms.lock().unwrap().push((request.path.clone(), form));
+    }
 
     let active = shared.active.fetch_add(1, Ordering::SeqCst) + 1;
     let _active = Active(shared);

@@ -3,12 +3,13 @@
 
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
-use std::sync::OnceLock;
+use std::sync::{Arc, OnceLock};
 use std::time::Duration;
 
 use dm_engine::{DownloadInfo, Engine, EngineError, ErrorKind, NewDownload, Status};
 use dm_huggingface::{
     Depth, ENDPOINT, Kind, MODELSCOPE, Repo, RepoError, RepoFile, Sites, State, Way, Wish,
+    is_description,
 };
 use serde_json::{Value, json};
 use tokio::sync::Mutex;
@@ -16,7 +17,7 @@ use tokio::sync::Mutex;
 use crate::account::Accounts;
 use crate::apps::Apps;
 use crate::entry::Entry;
-use crate::library::{Broken, Condition, Known, Library, ModelId, Newer};
+use crate::library::{Broken, Condition, DAMAGED, Known, Library, ModelId, Newer, OLD};
 use crate::machine::Machine;
 use crate::placing::Page;
 use crate::protocol::Failure;
@@ -101,11 +102,30 @@ pub async fn search(wish: &Wish) -> Result<Value, Failure> {
     Ok(json!(dm_huggingface::find(sites(), wish).await?))
 }
 
+/// The file that a link leads to, exactly as it is now, and the link to its repository.
+pub async fn file(link: &str) -> Option<(String, RepoFile)> {
+    let (link, path) = dm_huggingface::parts(link)?;
+    if path.is_empty() {
+        return None;
+    }
+    let repo = dm_huggingface::open(sites(), &link).await.ok()?;
+    let file = repo.files.into_iter().find(|file| file.path == path)?;
+    Some((repo.link, file))
+}
+
+/// Nothing if the site has no such thing.
+pub async fn versions(link: &str) -> Result<Value, Failure> {
+    if link.starts_with("modelscope.cn/") {
+        return Ok(json!({ "branches": [], "tags": [] }));
+    }
+    Ok(json!(dm_huggingface::versions(&endpoint(), link).await?))
+}
+
 /// Lists the choices, and what of them is already on this computer.
 pub async fn look(
     engine: &Engine,
     library: &Library,
-    (apps, accounts): (&Apps, &Accounts),
+    (apps, accounts): (&Apps, &Arc<Accounts>),
     url: &str,
     folder: &Path,
 ) -> Result<Value, Failure> {
@@ -192,6 +212,8 @@ pub async fn look(
         "name": repo.name,
         "link": repo.link,
         "commit": repo.commit,
+        // If it is not what everybody gets.
+        "branch": dm_huggingface::branch(&repo.link),
         "license": repo.license,
         "obstacle": access.err(),
         // Only said if the site has confirmed it.
@@ -270,6 +292,10 @@ async fn adopt(
 /// Whether the publisher has replaced what makes up the model. Nobody wants to download a model
 /// again because of its description.
 pub async fn newer(library: &Library, model: ModelId) -> Result<Value, Failure> {
+    if library.require_ours(model).is_err() {
+        // It could not be replaced anyway.
+        return Ok(Value::Null);
+    }
     let (_, _, files, _) = changed(library, model).await?;
     let size = files.iter().map(|file| file.size).sum();
     let newer = (!files.iter().all(|file| is_description(&file.path)))
@@ -315,27 +341,6 @@ async fn changed(
     Ok((repo, root, files, is_gone))
 }
 
-fn is_description(path: &str) -> bool {
-    let name = path.to_lowercase();
-    let ends = [
-        ".md",
-        ".txt",
-        ".pdf",
-        ".png",
-        ".jpg",
-        ".jpeg",
-        ".gif",
-        ".webp",
-        ".svg",
-        ".mp4",
-        ".gitattributes",
-        ".gitignore",
-        "license",
-        "notice",
-    ];
-    ends.iter().any(|end| name.ends_with(end))
-}
-
 /// Downloads the new files. The old ones stay next to them under another name.
 pub async fn update(
     engine: &Engine,
@@ -344,6 +349,7 @@ pub async fn update(
     model: ModelId,
 ) -> Result<Value, Failure> {
     let _turn = turn.lock().await;
+    library.require_ours(model)?;
     let (repo, root, files, is_rearranged) = changed(library, model).await?;
     if is_rearranged {
         // For example another number of parts. Only the person can choose what to take instead.
@@ -356,7 +362,8 @@ pub async fn update(
     require_space(&root, files.iter().map(|file| file.size).sum())?;
     library.stop(model);
     let locations = files.iter().map(|file| file.location(&root));
-    let aside = set_aside(locations, ".eski")?;
+    let aside = set_aside(locations, OLD)?;
+    library.keep(model, &aside);
     let name = repo.name.rsplit('/').next().unwrap_or_default();
     let wanted: Vec<&RepoFile> = files.iter().collect();
     match bring(engine, library, &repo, &root, name, &wanted, &[]).await {
@@ -431,7 +438,8 @@ pub async fn repair(
     require_space(&root, files.iter().map(|file| file.size).sum())?;
     // Again, because the site took its time: somebody may have replaced them by now.
     let damaged = broken.iter().filter(|(item, _)| item.is_damaged(&root));
-    let aside = set_aside(damaged.map(|(item, _)| item.location(&root)), ".bozuk")?;
+    let aside = set_aside(damaged.map(|(item, _)| item.location(&root)), DAMAGED)?;
+    library.keep(model, &aside);
     let name = repo.name.rsplit('/').next().unwrap_or_default();
     let mut answer = bring(engine, library, &repo, &root, name, &files, &[]).await?;
     answer["aside"] = aside.len().into();
@@ -557,9 +565,12 @@ pub fn unpin(engine: &Engine, list: &[DownloadInfo]) {
 
 /// Every model has its own folder, so that equal file names of different makers do not meet.
 fn root(folder: &Path, repo: &Repo) -> PathBuf {
-    repo.name
-        .split('/')
-        .fold(folder.to_owned(), |path, part| path.join(dm_engine::safe_file_name(part)))
+    let mut name = repo.name.clone();
+    // Files of two versions must not meet either.
+    if let Some(branch) = dm_huggingface::branch(&repo.link) {
+        name = format!("{name} [{}]", dm_huggingface::as_folder(&branch));
+    }
+    name.split('/').fold(folder.to_owned(), |path, part| path.join(dm_engine::safe_file_name(part)))
 }
 
 /// Of the nearest folder that exists.

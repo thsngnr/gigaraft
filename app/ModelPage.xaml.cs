@@ -24,6 +24,9 @@ public sealed partial class ModelPage : UserControl
     private string? asked;
     private ModelOffer? offer;
     private int latest;
+
+    /// <summary>The repository whose versions are in the box.</summary>
+    private string? versionsOf;
     private bool filling;
 
     public ModelPage() => InitializeComponent();
@@ -65,6 +68,8 @@ public sealed partial class ModelPage : UserControl
         AboutText.Text = "";
         SiteLink.Visibility = Visibility.Collapsed;
         BackButton.Focus(FocusState.Programmatic);
+        VersionPanel.Visibility = Visibility.Collapsed;
+        versionsOf = null;
         await LoadAsync();
     }
 
@@ -140,6 +145,7 @@ public sealed partial class ModelPage : UserControl
             {
                 offer = answer.Deserialize<ModelOffer>(Format)!;
                 Fill(offer);
+                await LoadVersionsAsync(offer, turn);
             }
         }
         catch (EngineException error)
@@ -155,6 +161,63 @@ public sealed partial class ModelPage : UserControl
             {
                 Busy.IsActive = false;
             }
+        }
+    }
+
+    /// <summary>Most repositories have only one version. Then there is nothing to choose.</summary>
+    private async Task LoadVersionsAsync(ModelOffer offer, int turn)
+    {
+        if (versionsOf != offer.Name)
+        {
+            JsonNode versions;
+            try
+            {
+                versions = (await engine!.SendAsync("versions", new() { ["link"] = offer.Link }, Patience))!;
+            }
+            catch (EngineException)
+            {
+                // The model can be downloaded without it.
+                return;
+            }
+
+            if (turn != latest)
+            {
+                return;
+            }
+
+            versionsOf = offer.Name;
+            filling = true;
+            VersionBox.Items.Clear();
+            foreach (var kind in new[] { "branches", "tags" })
+            {
+                foreach (var version in versions[kind]!.AsArray())
+                {
+                    var name = (string)version!["name"]!;
+                    VersionBox.Items.Add(new ComboBoxItem
+                    {
+                        Content = kind == "tags" ? Text.Get("Version_Tag", name) : name, Tag = (string)version["link"]!,
+                    });
+                }
+            }
+
+            filling = false;
+        }
+
+        filling = true;
+        // A link to one commit belongs to none of them.
+        VersionBox.PlaceholderText = offer.Commit[..Math.Min(8, offer.Commit.Length)];
+        VersionBox.SelectedItem = VersionBox.Items.Cast<ComboBoxItem>().FirstOrDefault(item => (string)item.Tag == offer.Link);
+        filling = false;
+        VersionPanel.Visibility = VersionBox.Items.Count > 1 || (VersionBox.Items.Count == 1 && VersionBox.SelectedItem is null)
+            ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private async void OnVersion(object sender, SelectionChangedEventArgs e)
+    {
+        if (!filling && VersionBox.SelectedItem is ComboBoxItem { Tag: string chosen } && chosen != link)
+        {
+            link = chosen;
+            await LoadAsync();
         }
     }
 

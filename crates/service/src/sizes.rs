@@ -110,6 +110,18 @@ impl Sizes {
         json!({ "found": found, "wait": wait, "machine": Machine::this() })
     }
 
+    /// Asks for one more question to Hugging Face, if fewer than `most` were asked lately.
+    /// Otherwise returns how long to wait.
+    pub fn ask(&self, most: usize) -> Option<Duration> {
+        let quota = &self.quotas[0];
+        (!quota.may_ask(1, most)).then(|| quota.wait(most).max(Duration::from_secs(1)))
+    }
+
+    /// Hugging Face has said so.
+    pub fn too_many(&self) {
+        *lock(&self.quotas[0].pause) = Some(Instant::now() + WINDOW);
+    }
+
     fn known(&self, repo: &str) -> Option<Value> {
         let known = lock(&self.known).get(repo).cloned();
         known.filter(|(time, _)| is_fresh(*time)).map(|(_, value)| value)
@@ -126,8 +138,8 @@ impl Sizes {
         }
         let site = usize::from(repo.starts_with("modelscope.cn/"));
         let quota = &self.quotas[site];
-        if !quota.may_ask(COST[site]) {
-            return Answer::Later(quota.wait());
+        if !quota.may_ask(COST[site], PER_WINDOW) {
+            return Answer::Later(quota.wait(PER_WINDOW));
         }
         let value = match dm_huggingface::open(sites(), repo).await {
             Ok(repo) => describe(&repo.files, repo.is_chat(), Machine::this()),
@@ -147,16 +159,18 @@ impl Sizes {
 
 impl Quota {
     /// Until the site may be asked again.
-    fn wait(&self) -> Duration {
+    fn wait(&self, most: usize) -> Duration {
         let now = Instant::now();
         let pause = lock(&self.pause).map(|until| until.saturating_duration_since(now));
         let asked = lock(&self.asked);
-        let full = asked.front().filter(|_| asked.len() >= PER_WINDOW);
+        // So many of the oldest ones have to become old enough.
+        let full = (asked.len() + 1).checked_sub(most).and_then(|over| asked.get(over.max(1) - 1));
+        let full = full.filter(|_| asked.len() >= most);
         let full = full.map(|first| (*first + WINDOW).saturating_duration_since(now));
         pause.max(full).unwrap_or_default()
     }
 
-    fn may_ask(&self, cost: usize) -> bool {
+    fn may_ask(&self, cost: usize, most: usize) -> bool {
         let now = Instant::now();
         if lock(&self.pause).is_some_and(|until| now < until) {
             return false;
@@ -165,7 +179,7 @@ impl Quota {
         while asked.front().is_some_and(|time| now.duration_since(*time) >= WINDOW) {
             asked.pop_front();
         }
-        let may = asked.len() + cost <= PER_WINDOW;
+        let may = asked.len() + cost <= most;
         if may {
             asked.extend(std::iter::repeat_n(now, cost));
         }
@@ -280,15 +294,15 @@ mod tests {
     #[tokio::test(start_paused = true)]
     async fn stays_below_the_limit_of_the_site() {
         let sizes = Quota::default();
-        assert!((0..PER_WINDOW).all(|_| sizes.may_ask(1)));
-        assert!(!sizes.may_ask(1));
-        assert_eq!(sizes.wait(), WINDOW);
+        assert!((0..PER_WINDOW).all(|_| sizes.may_ask(1, PER_WINDOW)));
+        assert!(!sizes.may_ask(1, PER_WINDOW));
+        assert_eq!(sizes.wait(PER_WINDOW), WINDOW);
         tokio::time::advance(WINDOW).await;
-        assert!(sizes.may_ask(1));
+        assert!(sizes.may_ask(1, PER_WINDOW));
         *lock(&sizes.pause) = Some(Instant::now() + WINDOW);
-        assert!(!sizes.may_ask(1));
+        assert!(!sizes.may_ask(1, PER_WINDOW));
         tokio::time::advance(WINDOW).await;
-        assert!(sizes.may_ask(1));
-        assert_eq!(sizes.wait(), Duration::ZERO);
+        assert!(sizes.may_ask(1, PER_WINDOW));
+        assert_eq!(sizes.wait(PER_WINDOW), Duration::ZERO);
     }
 }

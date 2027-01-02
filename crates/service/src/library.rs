@@ -7,16 +7,23 @@
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::io::{ErrorKind, Write};
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use dm_engine::{DownloadId, DownloadInfo, Status};
-use dm_huggingface::{Checksum, Origin, Repo, RepoFile, Way};
+use dm_huggingface::{Checksum, Origin, Repo, RepoFile, Sites, Way};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
 use crate::apps::{self, Chosen};
 use crate::protocol::Failure;
+
+/// Files that something better has taken the place of get these endings.
+pub const OLD: &str = ".old";
+pub const DAMAGED: &str = ".damaged";
+/// Those of the first versions, which did not write down what they renamed.
+const ASIDE: [&str; 2] = [".eski", ".bozuk"];
 
 /// Results of a long check are written down this often.
 const SAVE: Duration = Duration::from_secs(5);
@@ -27,6 +34,13 @@ pub type ModelId = u64;
 struct Saved {
     next: ModelId,
     models: Vec<Model>,
+    /// Downloads that were looked at once. What the user has taken off the list stays off.
+    #[serde(default)]
+    handled: HashSet<DownloadId>,
+    /// The repository of a file that was added with a link of its own. Its address does not
+    /// tell the branch.
+    #[serde(default)]
+    links: HashMap<DownloadId, String>,
 }
 
 /// Everything from one repository in one folder.
@@ -45,6 +59,13 @@ struct Model {
     /// How it is used. Older versions of the program did not write it down.
     #[serde(default)]
     way: Option<Way>,
+    /// It was here already, brought by something else. Gigaraft only looks at it: nothing is
+    /// repaired, replaced or deleted.
+    #[serde(default)]
+    found: bool,
+    /// Files of ours that were renamed because something better took their place.
+    #[serde(default)]
+    kept: Vec<PathBuf>,
     /// How many files another program did not let us read during the last check.
     #[serde(skip)]
     unreadable: usize,
@@ -72,6 +93,12 @@ pub struct Item {
     /// The download that brought it.
     from: Option<DownloadId>,
     seen: Option<Seen>,
+    /// Was found here and looks like the file of the site.
+    #[serde(default)]
+    found: bool,
+    /// At least once it was exactly the file of the site.
+    #[serde(default)]
+    proven: bool,
 }
 
 /// What the last comparison with the checksum said, and about which state of the file.
@@ -92,6 +119,8 @@ pub enum Condition {
     Unchecked,
     Missing,
     Damaged,
+    /// It only has the name of the file on the site, and never had its content.
+    Other,
     /// A download is bringing it.
     Arriving,
     /// The whole disk is not there.
@@ -124,12 +153,14 @@ struct Running {
 pub struct Library {
     folder: PathBuf,
     saved: Mutex<Saved>,
+    /// Something could not be written, for example because the disk is full.
+    is_unsaved: AtomicBool,
     checks: Mutex<Checks>,
 }
 
 impl Library {
     /// `list` is for the first time: what was downloaded before there was a library.
-    pub fn open(folder: &Path, endpoint: &str, list: &[DownloadInfo]) -> Arc<Self> {
+    pub fn open(folder: &Path, sites: &Sites, list: &[DownloadInfo]) -> Arc<Self> {
         let read = |place: PathBuf| serde_json::from_slice(&std::fs::read(place).ok()?).ok();
         let known: Option<Saved> = read(place(folder)).or_else(|| read(copy(folder)));
         let is_new = known.is_none();
@@ -140,12 +171,14 @@ impl Library {
         let library = Self {
             folder: folder.to_owned(),
             saved: known.unwrap_or_default().into(),
+            is_unsaved: AtomicBool::new(false),
             checks: Mutex::default(),
         };
         if is_new {
-            library.import(endpoint, list);
+            library.import(sites, list);
         }
         library.tidy(list);
+        library.singles(sites, list, false);
         // Nobody knows what happened to the files while nobody was looking.
         library.note(list, false);
         // The user may clear the list of downloads before anything else is saved.
@@ -153,10 +186,10 @@ impl Library {
         library.into()
     }
 
-    fn import(&self, endpoint: &str, list: &[DownloadInfo]) {
+    fn import(&self, sites: &Sites, list: &[DownloadInfo]) {
         let mut saved = self.saved();
         for info in list.iter().filter(|info| info.status == Status::Completed) {
-            let Some(origin) = dm_huggingface::origin(endpoint, &info.url) else { continue };
+            let Some(origin) = dm_huggingface::origin_at(sites, &info.url) else { continue };
             let Origin { repo, link, path, commit } = origin;
             let (Some(checksum), Some(at), Some(size)) =
                 (checksum(info), &info.final_path, info.total)
@@ -170,11 +203,66 @@ impl Library {
             }
             // Nobody knows what has happened to it since.
             let from = Some(info.id);
-            let item = Item { path, place, size, checksum, commit, from, seen: None };
+            let item = Item { commit, from, ..Item::new(path, place, size, checksum) };
             let model = saved.model(&repo, &link, root);
             let at = model.files.iter().position(|known| known.path == item.path);
             model.put(at, item);
         }
+    }
+
+    /// Files that came with a link of their own. They can have any name and be in any folder.
+    fn singles(&self, sites: &Sites, list: &[DownloadInfo], just_now: bool) -> bool {
+        let mut saved = self.saved();
+        let count = |saved: &Saved| saved.handled.len() + saved.links.len();
+        let before = count(&saved);
+        let ids: HashSet<DownloadId> = list.iter().map(|info| info.id).collect();
+        // The list can be a little older than the newest download. Numbers only grow.
+        let last = ids.iter().max().copied().unwrap_or_default();
+        let is_there = |id: &DownloadId| *id > last || ids.contains(id);
+        saved.handled.retain(is_there);
+        saved.links.retain(|id, _| is_there(id));
+        let mut changed = before != count(&saved);
+        for info in list.iter().filter(|info| info.status == Status::Completed) {
+            if !saved.handled.insert(info.id) {
+                continue;
+            }
+            changed = true;
+            let link = saved.links.remove(&info.id);
+            let (Some(origin), Some(checksum), Some(at), Some(size)) = (
+                dm_huggingface::origin_at(sites, &info.url),
+                checksum(info),
+                info.final_path.as_deref(),
+                info.total,
+            ) else {
+                continue;
+            };
+            let (Some(root), Some(name)) = (at.parent(), at.file_name()) else { continue };
+            let Origin { repo, link: plain, path, commit } = origin;
+            let is_single = link.is_some();
+            let link = link.unwrap_or(plain);
+            // These have the folder of a model, and their place in the library was settled when
+            // they were ordered.
+            let place: PathBuf = path.split('/').map(dm_engine::safe_file_name).collect();
+            let of_model = repo.split('/').map(dm_engine::safe_file_name).collect::<PathBuf>();
+            let is_ordered = info.set.is_some() || at.ends_with(of_model.join(place));
+            if (is_ordered && !is_single) || saved.has(at) {
+                continue;
+            }
+            let model = saved.model(&repo, &link, root);
+            let known = model.files.iter().position(|item| item.path == path);
+            if known.is_some_and(|known| model.files[known].location(root).exists()) {
+                // The same file a second time, under another name.
+                continue;
+            }
+            let seen = modified(at).filter(|_| just_now).map(Seen::good);
+            let item = Item::new(path, name.into(), size, checksum);
+            let item = Item { commit, from: Some(info.id), seen, ..item };
+            match known {
+                Some(known) => model.files[known] = item,
+                None => model.files.push(item),
+            }
+        }
+        changed
     }
 
     /// Forgets what was ordered once, but neither arrived nor is on its way.
@@ -185,6 +273,7 @@ impl Library {
             let root = &model.root;
             model.files.retain(|item| item.is_ours(root, &arriving));
         }
+        // Also those that are left without files.
         saved.models.retain(|model| !model.files.is_empty());
     }
 
@@ -199,6 +288,8 @@ impl Library {
     ) -> Result<(), Failure> {
         let arrived = arrivals(list);
         let mut saved = self.saved();
+        // What was here before stays what it is, or a repair could touch it.
+        let here = saved.places(|model| model.found);
         let model = saved.model(&repo.name, &whole(&repo.link), root);
         // Some of it may be on its way now. The next look at the site says what is left.
         model.newer = None;
@@ -206,28 +297,80 @@ impl Library {
             model.files.iter().enumerate().map(|(at, item)| (item.path.clone(), at)).collect();
         for file in files {
             let location = file.location(root);
+            if here.contains(&key(&location)) && location.exists() {
+                continue;
+            }
             let from = arrived.get(&key(&location)).filter(|info| is_same(info, &file.checksum));
             let seen = intact.iter().any(|other| other.path == file.path);
             model.put(
                 known.get(&file.path).copied(),
                 Item {
-                    path: file.path.clone(),
-                    place: file.folder.join(&file.name),
-                    size: file.size,
-                    checksum: file.checksum.clone(),
                     commit: Some(repo.commit.clone()),
                     from: from.map(|info| info.id),
-                    seen: modified(&location).filter(|_| seen).map(|modified| Seen {
-                        good: true,
-                        at: now(),
-                        modified,
-                    }),
+                    seen: modified(&location).filter(|_| seen).map(Seen::good),
+                    ..Item::of(file)
                 },
             );
         }
         let paths: Vec<_> = model.files.iter().map(|item| item.path.as_str()).collect();
         model.way = Some(dm_huggingface::way(repo, &paths));
+        // What is gone from there and comes again is ours.
+        let new = saved.places(|model| !model.found);
+        for model in saved.models.iter_mut().filter(|model| model.found) {
+            let root = &model.root;
+            model.files.retain(|item| !new.contains(&key(&item.location(root))));
+        }
+        saved.models.retain(|model| !model.files.is_empty());
         self.save(&saved)
+    }
+
+    /// Remembers which repository a single file comes from until it has arrived.
+    pub fn expect(&self, id: DownloadId, link: String) {
+        let mut saved = self.saved();
+        saved.links.insert(id, link);
+        // Without it the address still tells the repository.
+        let _ = self.save(&saved);
+    }
+
+    /// Where the files are that are known already.
+    pub fn places(&self) -> HashSet<String> {
+        self.saved().places(|_| true)
+    }
+
+    /// Notes files that were here before, with their places below `root`. Nobody has compared
+    /// them with the site yet.
+    pub fn adopt(
+        &self,
+        repo: &Repo,
+        root: &Path,
+        files: &[(RepoFile, PathBuf)],
+    ) -> Result<Option<ModelId>, Failure> {
+        let mut saved = self.saved();
+        // Something may have been downloaded to there since the search.
+        let ours = saved.places(|model| !model.found);
+        let files: Vec<_> =
+            files.iter().filter(|(_, place)| !ours.contains(&key(&root.join(place)))).collect();
+        if files.is_empty() {
+            return Ok(None);
+        }
+        let model = saved.found(&repo.name, &whole(&repo.link), root);
+        for (file, place) in files {
+            let item = Item {
+                place: place.clone(),
+                commit: Some(repo.commit.clone()),
+                found: true,
+                ..Item::of(file)
+            };
+            match model.files.iter().position(|known| known.path == item.path) {
+                Some(at) => model.files[at] = item,
+                None => model.files.push(item),
+            }
+        }
+        let paths: Vec<_> = model.files.iter().map(|item| item.path.as_str()).collect();
+        model.way = Some(dm_huggingface::way(repo, &paths));
+        let id = model.id;
+        self.save(&saved)?;
+        Ok(Some(id))
     }
 
     /// The model that this download has brought.
@@ -281,8 +424,13 @@ impl Library {
     }
 
     /// Notes what has arrived. The engine has compared it with the checksum.
-    pub fn sync(&self, list: &[DownloadInfo]) {
+    pub fn sync(&self, sites: &Sites, list: &[DownloadInfo]) {
         self.note(list, true);
+        if self.singles(sites, list, true) || self.is_unsaved.load(Ordering::Relaxed) {
+            // It is tried again with the next change.
+            let failed = self.save(&self.saved()).is_err();
+            self.is_unsaved.store(failed, Ordering::Relaxed);
+        }
     }
 
     fn note(&self, list: &[DownloadInfo], just_now: bool) {
@@ -297,11 +445,7 @@ impl Library {
                     continue;
                 }
                 item.from = Some(info.id);
-                item.seen = modified(&location).filter(|_| just_now).map(|modified| Seen {
-                    good: true,
-                    at: now(),
-                    modified,
-                });
+                item.seen = modified(&location).filter(|_| just_now).map(Seen::good);
                 changed = true;
             }
         }
@@ -314,9 +458,20 @@ impl Library {
     /// What is known about the files of a repository in this folder.
     pub fn known(&self, repo: &str, root: &Path) -> Known {
         let saved = self.saved();
-        let model = saved.models.iter().find(|model| model.is_at(repo, root));
-        let items = model.into_iter().flat_map(|model| &model.files);
-        Known(items.map(|item| (item.path.clone(), item.clone())).collect())
+        let mut items = HashMap::new();
+        // What was found can be in another place than where a download would go.
+        for model in saved.models.iter().filter(|model| model.found) {
+            for item in model.files.iter().filter(|item| {
+                let usual: PathBuf = item.path.split('/').map(dm_engine::safe_file_name).collect();
+                key(&item.location(&model.root)) == key(&root.join(usual))
+            }) {
+                items.insert(item.path.clone(), item.clone());
+            }
+        }
+        for model in saved.models.iter().filter(|model| !model.found && model.is_at(repo, root)) {
+            items.extend(model.files.iter().map(|item| (item.path.clone(), item.clone())));
+        }
+        Known(items)
     }
 
     pub fn describe(&self, list: &[DownloadInfo]) -> Value {
@@ -350,8 +505,11 @@ impl Library {
                 "unchecked": count(Condition::Unchecked),
                 "arriving": count(Condition::Arriving),
                 "away": count(Condition::Away) > 0,
+                "found": model.found,
+                "branch": dm_huggingface::branch(&model.link),
+                "other": count(Condition::Other),
                 "unreadable": model.unreadable,
-                "toRepair": size(&broken),
+                "toRepair": if model.found { 0 } else { size(&broken) },
                 // The oldest one: everything was fine at least until then.
                 "checkedAt": model.files.iter().filter_map(|item| Some(item.seen?.at)).min(),
                 "newer": model.newer,
@@ -386,7 +544,7 @@ impl Library {
     /// What has to be downloaded again.
     pub fn broken(&self, id: ModelId, list: &[DownloadInfo]) -> Result<Broken, Failure> {
         let arriving = unfinished(list);
-        let mut model = self.find(id)?;
+        let mut model = self.ours(id)?;
         model.leave_out_cancelled(&arriving);
         let conditions = model.conditions(&arriving);
         if conditions.contains(&Condition::Away) {
@@ -412,12 +570,14 @@ impl Library {
                 Condition::Unchecked => unchecked.push(at),
                 Condition::Missing | Condition::Damaged => return refuse("repair-first"),
                 Condition::Arriving => return refuse("still-arriving"),
+                Condition::Other => return refuse("other-content"),
                 Condition::Away => return refuse("disk-away"),
             }
         }
         let files = model.files.iter().map(|item| (item.as_file(), item.location(&model.root)));
         Ok(Chosen {
             repo: model.repo.clone(),
+            branch: dm_huggingface::branch(&model.link),
             is_modelscope: model.link.starts_with("modelscope.cn/"),
             files: files.collect(),
             unchecked,
@@ -432,7 +592,7 @@ impl Library {
         only_aside: bool,
     ) -> Result<Value, Failure> {
         let arriving = unfinished(list);
-        let model = self.find(id)?;
+        let model = self.ours(id)?;
         let mut files = model.aside();
         if !only_aside {
             self.stop(id);
@@ -556,7 +716,7 @@ impl Library {
                 // Somebody may have written to it in the meantime.
                 Ok(Some(good)) => before
                     .filter(|_| modified(&location) == before)
-                    .map(|modified| Seen { good, at: now(), modified }),
+                    .map(|modified| Seen { good, ..Seen::good(modified) }),
                 Ok(None) => break,
                 // Nobody can say any more that it is intact.
                 Err(_) => {
@@ -571,6 +731,7 @@ impl Library {
                 .filter(|other| other.path == item.path && other.checksum == item.checksum);
             if let Some(known) = known {
                 known.seen = seen;
+                known.proven |= seen.is_some_and(|seen| seen.good);
             }
             if last_save.elapsed() > SAVE {
                 let _ = self.save(&saved);
@@ -590,6 +751,30 @@ impl Library {
             kind: "invalid-input",
             detail: "there is no such model".into(),
         })
+    }
+
+    /// Remembers what was renamed. Only these files may be deleted later: somebody can have a
+    /// backup of their own with the same ending.
+    pub fn keep(&self, id: ModelId, aside: &[(PathBuf, PathBuf)]) {
+        let mut saved = self.saved();
+        let Some(model) = saved.models.iter_mut().find(|model| model.id == id) else { return };
+        model.kept.retain(|path| path.exists());
+        model.kept.extend(aside.iter().map(|(_, there)| there.clone()));
+        // Otherwise they only have to be deleted by hand.
+        let _ = self.save(&saved);
+    }
+
+    pub fn require_ours(&self, id: ModelId) -> Result<(), Failure> {
+        self.ours(id).map(drop)
+    }
+
+    /// Only what Gigaraft has brought may be changed or deleted.
+    fn ours(&self, id: ModelId) -> Result<Model, Failure> {
+        let model = self.find(id)?;
+        if model.found {
+            return Err(Failure { kind: "not-ours", detail: model.repo });
+        }
+        Ok(model)
     }
 
     fn save(&self, saved: &Saved) -> Result<(), Failure> {
@@ -626,21 +811,56 @@ impl Checks {
 
 impl Saved {
     fn model(&mut self, repo: &str, link: &str, root: &Path) -> &mut Model {
-        let at =
-            self.models.iter().position(|model| model.is_at(repo, root)).unwrap_or_else(|| {
-                self.next += 1;
-                self.models.push(Model {
-                    id: self.next,
-                    repo: repo.into(),
-                    link: link.into(),
-                    root: root.into(),
-                    files: vec![],
-                    newer: None,
-                    way: None,
-                    unreadable: 0,
-                });
-                self.models.len() - 1
+        self.entry(repo, link, root, false)
+    }
+
+    /// For what something else has brought.
+    fn found(&mut self, repo: &str, link: &str, root: &Path) -> &mut Model {
+        self.entry(repo, link, root, true)
+    }
+
+    /// Where the files of these models are.
+    fn places(&self, wanted: impl Fn(&Model) -> bool) -> HashSet<String> {
+        let models = self.models.iter().filter(|model| wanted(model));
+        let arrived = |model: &Model| {
+            let items = model.files.iter().filter(|item| item.has_arrived());
+            items.map(|item| key(&item.location(&model.root))).collect::<Vec<_>>()
+        };
+        models.flat_map(arrived).collect()
+    }
+
+    /// Whether the file at this place belongs to a model.
+    fn has(&self, place: &Path) -> bool {
+        let place = key(place);
+        let has = |model: &Model| {
+            model.files.iter().any(|item| key(&item.location(&model.root)) == place)
+        };
+        self.models.iter().any(has)
+    }
+
+    fn entry(&mut self, repo: &str, link: &str, root: &Path, found: bool) -> &mut Model {
+        let branch = dm_huggingface::branch(link);
+        let is_it = |model: &Model| {
+            model.found == found
+                && model.is_at(repo, root)
+                && dm_huggingface::branch(&model.link) == branch
+        };
+        let at = self.models.iter().position(is_it).unwrap_or_else(|| {
+            self.next += 1;
+            self.models.push(Model {
+                id: self.next,
+                repo: repo.into(),
+                link: link.into(),
+                root: root.into(),
+                files: vec![],
+                newer: None,
+                way: None,
+                found,
+                kept: vec![],
+                unreadable: 0,
             });
+            self.models.len() - 1
+        });
         let model = &mut self.models[at];
         model.link = link.into();
         model
@@ -662,6 +882,9 @@ impl Model {
 
     /// Files that were renamed because something better took their place.
     fn aside(&self) -> Vec<(PathBuf, u64)> {
+        if self.found {
+            return vec![];
+        }
         let names: HashSet<String> =
             self.files.iter().map(|item| key(&item.location(&self.root))).collect();
         let folders: HashSet<PathBuf> = self
@@ -676,7 +899,7 @@ impl Model {
             .filter_map(|entry| {
                 let path = entry.path();
                 let end = path.extension()?.to_str()?;
-                let is_aside = [".eski", ".bozuk"].iter().any(|suffix| {
+                let is_aside = ASIDE.iter().any(|suffix| {
                     let number = end.strip_prefix(&suffix[1..]);
                     number.is_some_and(|rest| rest.bytes().all(|byte| byte.is_ascii_digit()))
                 });
@@ -685,6 +908,10 @@ impl Model {
                 let about = entry.metadata().ok().filter(|about| about.is_file())?;
                 is_ours.then_some((path, about.len()))
             })
+            .chain(self.kept.iter().filter_map(|path| {
+                let about = std::fs::symlink_metadata(path).ok().filter(|about| about.is_file())?;
+                Some((path.clone(), about.len()))
+            }))
             .collect()
     }
 
@@ -716,6 +943,7 @@ impl Model {
             let location = self.root.join(&item.place);
             match look(&location, item) {
                 Condition::Missing if arriving.contains(&key(&location)) => Condition::Arriving,
+                Condition::Damaged if item.found && !item.proven => Condition::Other,
                 condition => condition,
             }
         };
@@ -723,7 +951,32 @@ impl Model {
     }
 }
 
+impl Seen {
+    fn good(modified: u64) -> Self {
+        Self { good: true, at: now(), modified }
+    }
+}
+
 impl Item {
+    fn new(path: String, place: PathBuf, size: u64, checksum: Checksum) -> Self {
+        Self {
+            path,
+            place,
+            size,
+            checksum,
+            commit: None,
+            from: None,
+            seen: None,
+            found: false,
+            proven: false,
+        }
+    }
+
+    fn of(file: &RepoFile) -> Self {
+        let place = file.folder.join(&file.name);
+        Self::new(file.path.clone(), place, file.size, file.checksum.clone())
+    }
+
     fn as_file(&self) -> RepoFile {
         RepoFile {
             path: self.path.clone(),
@@ -731,12 +984,13 @@ impl Item {
             checksum: self.checksum.clone(),
             url: String::new(),
             folder: self.place.parent().map(Path::to_owned).unwrap_or_default(),
-            name: self.place.file_name().unwrap_or_default().to_string_lossy().into_owned(),
+            // Here it can have another name, but other programs need the real one.
+            name: dm_engine::safe_file_name(self.path.rsplit('/').next().unwrap_or_default()),
         }
     }
 
     fn has_arrived(&self) -> bool {
-        self.from.is_some() || self.seen.is_some()
+        self.found || self.from.is_some() || self.seen.is_some()
     }
 
     fn is_ours(&self, root: &Path, arriving: &HashSet<String>) -> bool {
@@ -798,7 +1052,7 @@ fn unfinished(list: &[DownloadInfo]) -> HashSet<String> {
 }
 
 /// Windows does not distinguish between upper and lower case.
-fn key(path: &Path) -> String {
+pub fn key(path: &Path) -> String {
     path.to_string_lossy().to_lowercase()
 }
 
@@ -853,6 +1107,7 @@ mod tests {
         let folder = folder("pin");
         let commit = "0123456789abcdef0123456789abcdef01234567";
         let site = crate::repository::endpoint();
+        let sites = crate::repository::sites();
         let engine = Engine::open(&folder.join("list.db"), Options::default()).unwrap();
         let mut repo = repo(2);
         repo.commit = commit.into();
@@ -868,7 +1123,7 @@ mod tests {
             engine.add(new).unwrap();
         }
         let list = engine.list().unwrap();
-        let library = Library::open(&folder, &site, &list);
+        let library = Library::open(&folder, sites, &list);
         // Nothing is known about the second one.
         library.want(&list, &repo, &folder, &[&repo.files[0]], &[]).unwrap();
         crate::repository::pin(&engine, &library, &list);
@@ -905,10 +1160,14 @@ mod tests {
         folder
     }
 
+    fn sites() -> Sites {
+        Sites { huggingface: "http://x".into(), modelscope: "http://y".into() }
+    }
+
     #[test]
     fn large_repositories_take_no_time() {
         let folder = folder("large");
-        let (library, repo) = (Library::open(&folder, "http://x", &[]), repo(70_000));
+        let (library, repo) = (Library::open(&folder, &sites(), &[]), repo(70_000));
         let files: Vec<&RepoFile> = repo.files.iter().collect();
         let start = Instant::now();
         for _ in 0..2 {
@@ -921,7 +1180,7 @@ mod tests {
         assert!(start.elapsed() < Duration::from_secs(20), "{:?}", start.elapsed());
         // None of them arrived, so nothing of it is left the next time.
         drop(library);
-        assert!(Library::open(&folder, "http://x", &[]).saved().models.is_empty());
+        assert!(Library::open(&folder, &sites(), &[]).saved().models.is_empty());
         std::fs::remove_dir_all(folder).unwrap();
     }
 
@@ -931,7 +1190,7 @@ mod tests {
         for file in [place(&folder), copy(&folder)] {
             std::fs::write(file, "{").unwrap();
         }
-        Library::open(&folder, "http://x", &[]);
+        Library::open(&folder, &sites(), &[]);
         assert_eq!(std::fs::read(folder.join("library.json.damaged")).unwrap(), b"{");
         assert_ne!(std::fs::read(place(&folder)).unwrap(), b"{");
         std::fs::remove_dir_all(folder).unwrap();
@@ -940,7 +1199,7 @@ mod tests {
     #[test]
     fn checks_one_after_the_other() {
         let folder = folder("checks");
-        let library = Library::open(&folder, "http://x", &[]);
+        let library = Library::open(&folder, &sites(), &[]);
         let repo = repo(3);
         std::fs::create_dir(folder.join("data")).unwrap();
         for file in &repo.files {

@@ -10,11 +10,11 @@ use serde::Deserialize;
 use tokio::task::JoinSet;
 
 use crate::search::{Found, Order, Results, Wish, arrange};
-use crate::{Checksum, Repo, RepoError, RepoFile, Target, fetch, repo_file};
+use crate::{Checksum, Origin, Repo, RepoError, RepoFile, Target, fetch, is_commit, repo_file};
 
 /// How links to it begin in the library and between the service and the window.
 const PREFIX: &str = "modelscope.cn/";
-const NEWEST: &str = "master";
+pub(crate) const NEWEST: &str = "master";
 /// The site allows no more.
 const PAGE: usize = 50;
 /// Asked for at the same time. It refuses to go very deep.
@@ -78,6 +78,15 @@ impl Place {
         format!("{PREFIX}{}/tree/{}", self.repo, self.revision)
     }
 
+    pub fn revision(&self) -> &str {
+        &self.revision
+    }
+
+    /// The link to the repository, and the file in it.
+    pub fn parts(self) -> (String, String) {
+        (self.link(), self.inside)
+    }
+
     pub fn target(&self) -> Target {
         if self.inside.is_empty() {
             return Target::Repository;
@@ -85,6 +94,23 @@ impl Place {
         let file = address(crate::MODELSCOPE, &self.repo, &self.revision, &self.inside);
         file.map_or(Target::Repository, Target::File)
     }
+}
+
+/// Where the file with this address is from.
+pub(crate) fn origin(endpoint: &str, url: &str) -> Option<Origin> {
+    let (site, url) = (Url::parse(endpoint).ok()?, Url::parse(url).ok()?);
+    let path = url.path().trim_start_matches('/');
+    if site.origin() != url.origin() || !path.contains("/resolve/") {
+        return None;
+    }
+    let mut place = Place::parse(&format!("{PREFIX}{path}"))?;
+    let commit = is_commit(&place.revision).then(|| place.revision.clone());
+    if commit.is_some() {
+        place.revision = NEWEST.into();
+    }
+    let repo = place.repo.clone();
+    let (link, path) = place.parts();
+    (!path.is_empty()).then_some(Origin { repo, link, path, commit })
 }
 
 #[derive(Deserialize)]

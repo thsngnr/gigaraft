@@ -14,6 +14,10 @@
   "done-many-title": "{n} downloads finished",
   "failed-title": "Download could not be completed",
   "failed-text": "{names}\nClick to see why.",
+  "login-done": "You’re signed in to Gigaraft",
+  "login-done-text": "You can close this tab and return to Gigaraft.",
+  "login-failed": "You’re not signed in",
+  "login-failed-text": "Return to Gigaraft to see why. You can close this tab.",
   "ending-title": "The computer turns off within a minute",
   "ending-text": "To keep it on, click here and then press “Stay on” in the window."
 }
