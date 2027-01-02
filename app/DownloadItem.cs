@@ -77,11 +77,27 @@ public sealed partial class DownloadItem(DownloadState state) : INotifyPropertyC
     {
         Look.Flow or Look.Check or Look.Offline => Group.Active,
         Look.Problem => Group.Failed,
-        Look.Done => Group.Completed,
+        Look.Done or Look.Gone => Group.Completed,
         _ => Group.Waiting,
     };
 
-    public Look Look => LookOf(State.Status, State.Error is not null);
+    public Look Look => IsGone ? Look.Gone : LookOf(State.Status, State.Error is not null);
+
+    /// <summary>How many files are no longer where they were.</summary>
+    public int Gone
+    {
+        get;
+        set
+        {
+            if (field != value)
+            {
+                field = value;
+                Changed();
+            }
+        }
+    }
+
+    private bool IsGone => IsCompleted && Gone > 0;
 
     /// <summary>The size is unknown, but something is happening.</summary>
     public bool IsUncertain => State.Status == "downloading" && State.Total is null or 0;
@@ -104,6 +120,7 @@ public sealed partial class DownloadItem(DownloadState state) : INotifyPropertyC
     {
         "downloading" or "waiting" => NextStep.Pause,
         "paused" or "queued" => NextStep.Resume,
+        "completed" when IsGone => NextStep.None,
         "completed" => IsModel ? NextStep.Guide : NextStep.ShowFile,
         "failed" => State.Error switch
         {
@@ -150,6 +167,7 @@ public sealed partial class DownloadItem(DownloadState state) : INotifyPropertyC
         "waiting" when State.Error is { } error => $"{Text.Error(error)} {Text.Get("RetriesSoon")}",
         "waiting" => State.Downloaded > 0 ? $"{Turn()} · {Amount()}" : Turn(),
         "failed" => Text.Error(State.Error ?? "internal"),
+        "completed" when IsGone => $"{GoneText()} · {FullSize()}",
         "completed" => $"{Text.Get(State.Verifiable ? "Status_intact" : "Status_completed")} · {FullSize()}",
         "finalizing" => $"{Text.Get(State.Verifiable ? "Status_checking" : "Status_finalizing")} · {FullSize()}",
         _ => $"{Text.Get("Status_paused")} · {Amount()}",
@@ -203,7 +221,7 @@ public sealed partial class DownloadItem(DownloadState state) : INotifyPropertyC
 
     public string DetailsGlyph => IsOpen ? "\uE70E" : "\uE70D";
 
-    public string CheckText => Text.Get(!State.Verifiable ? "Check_None" : IsCompleted ? "Check_Done" : "Check_Later");
+    public string CheckText => IsGone ? GoneText() : Text.Get(!State.Verifiable ? "Check_None" : IsCompleted ? "Check_Done" : "Check_Later");
 
     public void Update(DownloadState state)
     {
@@ -260,6 +278,8 @@ public sealed partial class DownloadItem(DownloadState state) : INotifyPropertyC
         ? Text.Get("Status_hours", Text.Clock(minute))
         : Text.Get("Status_waiting");
 
+    private string GoneText() => Gone < State.Files ? Text.Get("Status_someGone", Gone) : Text.Get("Status_gone");
+
     private string FullSize() => Text.Size(State.Total ?? State.Downloaded);
 
     private string Amount() => State.Total is { } total ? Text.Progress(State.Downloaded, total) : Text.Size(State.Downloaded);
@@ -301,7 +321,7 @@ public sealed partial class FileItem(FileState state, bool verifiable) : INotify
 
     public string Name => state.Name;
 
-    public Look Look => DownloadItem.LookOf(state.Status, hasError: false);
+    public Look Look => state.Gone ? Look.Gone : DownloadItem.LookOf(state.Status, hasError: false);
 
     public bool HasBar => state is { Downloaded: > 0, Total: > 0 } && Look is Look.Flow or Look.Wait or Look.Pause;
 
@@ -309,6 +329,7 @@ public sealed partial class FileItem(FileState state, bool verifiable) : INotify
 
     public string Status => HasBar ? "" : Text.Get(Look switch
     {
+        Look.Gone => "File_Gone",
         Look.Done => verifiable ? "File_Intact" : "Status_completed",
         Look.Check => "File_Checking",
         Look.Problem => "File_Problem",

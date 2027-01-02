@@ -35,7 +35,11 @@ public sealed record DownloadState(
     bool Verifiable);
 
 /// <summary>One file of a download.</summary>
-public sealed record FileState(string Name, string Status, long? Total, long Downloaded);
+/// <param name="Gone">It was finished, but is no longer in its folder.</param>
+public sealed record FileState(string Name, string Status, long? Total, long Downloaded, bool Gone);
+
+/// <summary>How many files of a finished download are no longer in their folder.</summary>
+public sealed record GoneFiles(long Download, int Files);
 
 /// <summary>The engine refused a request, or cannot be reached.</summary>
 public sealed class EngineException(string kind, string detail) : Exception(detail)
@@ -51,7 +55,7 @@ public sealed class EngineException(string kind, string detail) : Exception(deta
 /// </summary>
 public sealed class EngineClient
 {
-    private const int Protocol = 14;
+    private const int Protocol = 15;
 
     /// <summary>Every request is answered within moments, except on a very busy disk.</summary>
     private static readonly TimeSpan Patience = TimeSpan.FromSeconds(20);

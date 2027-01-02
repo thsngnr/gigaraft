@@ -276,7 +276,14 @@ async fn execute(service: &Service, command: Command) -> Result<Value, Failure> 
         }
         Command::Kinds { model } => return repository::kinds(&service.library, model).await,
         Command::Forget { model } => service.library.forget(model)?,
-        Command::Files { download } => return Ok(find(&engine.list()?, download)?.files()),
+        Command::Files { download } => {
+            let list = engine.list()?;
+            return aside(move || Ok(find(&list, download)?.files())).await;
+        }
+        Command::Gone => {
+            let list = engine.list()?;
+            return aside(move || Ok(gone(&list))).await;
+        }
         Command::Pause { download } => {
             let list = engine.list()?;
             find(&list, download)?.pause(engine).await?;
@@ -328,6 +335,13 @@ async fn aside(
     let failed =
         |error: tokio::task::JoinError| Failure { kind: "internal", detail: error.to_string() };
     tokio::task::spawn_blocking(work).await.map_err(failed)?
+}
+
+/// Entries without missing files are left out.
+fn gone(list: &[DownloadInfo]) -> Value {
+    let entries = entries(list).into_iter().map(|entry| (entry.id, entry.gone()));
+    let gone = entries.filter(|(_, files)| *files > 0);
+    gone.map(|(id, files)| json!({ "download": id, "files": files })).collect()
 }
 
 fn find(list: &[DownloadInfo], id: DownloadId) -> Result<Entry<'_>, Failure> {

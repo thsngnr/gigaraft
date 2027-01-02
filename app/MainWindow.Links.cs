@@ -24,6 +24,8 @@ public sealed partial class MainWindow
     /// <summary>Arrived before the engine was there.</summary>
     private readonly Queue<Incoming> heldLinks = new();
     private bool isReady;
+    private bool isLooking;
+    private bool looksAgain;
 
     /// <summary>Shows what the browser has sent. Only the user can start the download.</summary>
     internal void Receive(Incoming? incoming)

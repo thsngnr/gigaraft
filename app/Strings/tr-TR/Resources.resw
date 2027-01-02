@@ -1892,4 +1892,19 @@ Yalnızca sohbet etmek istiyorsanız aynı modelin GGUF sürümünü indirin. On
   <data name="Scan_Skipped" xml:space="preserve">
     <value>Atlanan dosya: {0}. Sayıları çok fazlaydı veya yalnızca bulutta duruyorlar.</value>
   </data>
+  <data name="Status_gone" xml:space="preserve">
+    <value>Dosya artık yerinde değil</value>
+  </data>
+  <data name="Status_someGone" xml:space="preserve">
+    <value>Artık yerinde olmayan dosya: {0}</value>
+  </data>
+  <data name="Library_NewerThere" xml:space="preserve">
+    <value>Sitede yeni sürüm var ({0})</value>
+  </data>
+  <data name="Library_Page" xml:space="preserve">
+    <value>Model sayfasını aç</value>
+  </data>
+  <data name="File_Gone" xml:space="preserve">
+    <value>Yerinde değil</value>
+  </data>
 </root>

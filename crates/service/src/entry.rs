@@ -104,6 +104,11 @@ impl Entry<'_> {
         })
     }
 
+    /// How many files have arrived, but are no longer there.
+    pub fn gone(&self) -> usize {
+        self.files.iter().filter(|file| is_gone(file)).count()
+    }
+
     /// What the row consists of. Only sent on request, because it can be thousands of files.
     pub fn files(&self) -> Value {
         let describe = |file: &&DownloadInfo| {
@@ -112,6 +117,7 @@ impl Entry<'_> {
                 "status": file.status.as_str(),
                 "total": file.total.or(file.expected),
                 "downloaded": file.downloaded,
+                "gone": is_gone(file),
             })
         };
         self.files.iter().map(describe).collect()
@@ -173,6 +179,18 @@ fn address(file: &DownloadInfo) -> &str {
 fn file_name(file: &DownloadInfo) -> &str {
     let from_link = || address(file).rsplit('/').find(|part| !part.is_empty()).unwrap_or_default();
     file.file_name.as_deref().unwrap_or_else(from_link)
+}
+
+/// Somebody has deleted, moved or renamed it. A disk that is not connected says nothing about that.
+fn is_gone(file: &DownloadInfo) -> bool {
+    let path = file.final_path.as_deref().filter(|_| file.status == Status::Completed);
+    path.is_some_and(|path| {
+        let is_gone = match std::fs::metadata(path) {
+            Ok(about) => !about.is_file(),
+            Err(error) => error.kind() == std::io::ErrorKind::NotFound,
+        };
+        is_gone && path.ancestors().last().is_some_and(std::path::Path::is_dir)
+    })
 }
 
 pub fn is_busy(status: Status) -> bool {

@@ -67,6 +67,13 @@ public sealed partial class MainWindow : Window
         Models.Guide += OnGuideModel;
         Models.Scanning += () => Show(Scan);
         Scan.Start(engine);
+        Activated += (_, change) =>
+        {
+            if (change.WindowActivationState != WindowActivationState.Deactivated && DownloadsPage.Visibility == Visibility.Visible)
+            {
+                LookForFiles();
+            }
+        };
         Scan.PickFolder = PickFolderAsync;
         Scan.Chosen += OpenModel;
         Scan.Left += () => Show(Models);
@@ -198,6 +205,7 @@ public sealed partial class MainWindow : Window
         else if (page == DownloadsPage)
         {
             LinkBox.Focus(FocusState.Programmatic);
+            LookForFiles();
         }
     }
 
@@ -252,6 +260,48 @@ public sealed partial class MainWindow : Window
 
         EmptyPanel.Visibility = items.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         ShowSpeed();
+        if (complete)
+        {
+            LookForFiles();
+        }
+    }
+
+    /// <summary>Files can be deleted or moved while nobody looks.</summary>
+    private async void LookForFiles()
+    {
+        looksAgain = true;
+        if (isLooking || !items.Values.Any(item => item.IsCompleted))
+        {
+            return;
+        }
+
+        isLooking = true;
+        try
+        {
+            while (looksAgain)
+            {
+                looksAgain = false;
+                var answer = await engine.SendAsync("gone");
+                var gone = answer.Deserialize<List<GoneFiles>>(Format)!.ToDictionary(entry => entry.Download, entry => entry.Files);
+                foreach (var item in items.Values)
+                {
+                    item.Gone = gone.GetValueOrDefault(item.State.Id);
+                    // The same number can be other files.
+                    if (item is { IsOpen: true, IsCompleted: true })
+                    {
+                        LoadFiles(item);
+                    }
+                }
+            }
+        }
+        catch (EngineException)
+        {
+            // It is asked again the next time somebody looks at the list.
+        }
+        finally
+        {
+            isLooking = false;
+        }
     }
 
     private Section SectionOf(DownloadItem item) => Sections[(int)item.Group];

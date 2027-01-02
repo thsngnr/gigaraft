@@ -1892,4 +1892,19 @@ If you only want to chat, download the GGUF version of the same model. LM Studio
   <data name="Scan_Skipped" xml:space="preserve">
     <value>Files that were skipped: {0}. There were too many, or they are only in the cloud.</value>
   </data>
+  <data name="Status_gone" xml:space="preserve">
+    <value>No longer in its folder</value>
+  </data>
+  <data name="Status_someGone" xml:space="preserve">
+    <value>Files no longer in the folder: {0}</value>
+  </data>
+  <data name="Library_NewerThere" xml:space="preserve">
+    <value>New version on the site ({0})</value>
+  </data>
+  <data name="Library_Page" xml:space="preserve">
+    <value>Open model page</value>
+  </data>
+  <data name="File_Gone" xml:space="preserve">
+    <value>Missing</value>
+  </data>
 </root>

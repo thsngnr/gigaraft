@@ -16,7 +16,7 @@ use crate::library::ModelId;
 use crate::rules::Decisions;
 
 /// Must be equal on both sides. Changes whenever a message changes its meaning.
-pub const VERSION: u32 = 14;
+pub const VERSION: u32 = 15;
 
 #[derive(Debug, Deserialize)]
 pub struct Request {
@@ -42,6 +42,8 @@ pub enum Command {
     Files {
         download: DownloadId,
     },
+    /// Finished entries whose files are no longer where they were.
+    Gone,
     Pause {
         download: DownloadId,
     },

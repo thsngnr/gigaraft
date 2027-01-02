@@ -106,7 +106,7 @@ impl Client {
 
     async fn greeted(name: &str) -> Self {
         let mut client = Self::connect(name).await;
-        client.ask(json!({ "action": "hello", "protocol": 14 })).await["result"]
+        client.ask(json!({ "action": "hello", "protocol": 15 })).await["result"]
             .as_object()
             .expect("not welcome");
         client
@@ -237,7 +237,7 @@ async fn explains_what_it_refuses() {
     let add = |url: &str| json!({ "action": "add", "url": url, "folder": folder });
     assert_eq!(kind(client.ask(add("http://127.0.0.1/a")).await), "invalid-input");
     assert_eq!(kind(client.ask(json!({ "action": "hello", "protocol": 129 })).await), "version");
-    client.ask(json!({ "action": "hello", "protocol": 14 })).await;
+    client.ask(json!({ "action": "hello", "protocol": 15 })).await;
     assert_eq!(kind(client.ask(add("not a link")).await), "invalid-input");
     assert_eq!(kind(client.ask(add("https://huggingface.co/a/b")).await), "repository");
     assert_eq!(kind(client.ask(json!({ "action": "dance" })).await), "invalid-input");
@@ -251,7 +251,7 @@ async fn explains_what_it_refuses() {
     let other = format!("{}-b", setup.name);
     let mut second = start(&other, &setup.folder);
     let mut stranger = Client::connect(&other).await;
-    let answer = stranger.ask(json!({ "action": "hello", "protocol": 14 })).await;
+    let answer = stranger.ask(json!({ "action": "hello", "protocol": 15 })).await;
     assert_ne!(kind(answer), "none");
     second.kill().unwrap();
     second.wait().unwrap();
@@ -1232,6 +1232,14 @@ async fn a_single_file_is_checked_and_gets_into_the_library() {
     let model = client.model(is_intact).await;
     assert_eq!((&model["repo"], &model["found"]), (&json!("o/n"), &json!(false)), "{model}");
 
+    // Somebody deletes the file with another program.
+    assert_eq!(client.ask(json!({ "action": "gone" })).await["result"], json!([]));
+    std::fs::remove_file(setup.folder.join("m-Q8_0.gguf")).unwrap();
+    let gone = client.ask(json!({ "action": "gone" })).await["result"].clone();
+    assert_eq!(gone, json!([{ "download": id, "files": 1 }]));
+    let files = client.ask(json!({ "action": "files", "download": id })).await["result"].clone();
+    assert_eq!(files[0]["gone"], true, "{files}");
+
     // It stays away after the user has taken it off.
     client.ask(json!({ "action": "forget", "model": model["id"] })).await;
     client.ask(json!({ "action": "remove", "download": id })).await;
@@ -1324,6 +1332,18 @@ async fn finds_models_that_are_already_here() {
     client.ask(json!({ "action": "check", "model": id })).await;
     client.model(is_intact).await;
     let folder = parent;
+
+    // It tells that there is a newer version, but does not touch the file.
+    let order = |action: &str| json!({ "action": action, "model": id });
+    assert_eq!(client.ask(order("newer")).await["result"], Value::Null);
+    server.change(|b| {
+        let before = b.content.sha256();
+        b.content.seed += 1;
+        b.pages[0].1 = b.pages[0].1.replace(&before, &b.content.sha256());
+    });
+    let newer = client.ask(order("newer")).await["result"].clone();
+    assert_eq!(newer, json!({ "files": 1, "size": len }));
+    assert_eq!(client.ask(order("update")).await["error"]["kind"], "not-ours");
 
     // Gigaraft never repairs or deletes what it has not brought.
     std::fs::write(folder.join("n").join("m-Q8_0.gguf"), vec![0; len as usize]).unwrap();

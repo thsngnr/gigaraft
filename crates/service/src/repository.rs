@@ -292,10 +292,6 @@ async fn adopt(
 /// Whether the publisher has replaced what makes up the model. Nobody wants to download a model
 /// again because of its description.
 pub async fn newer(library: &Library, model: ModelId) -> Result<Value, Failure> {
-    if library.require_ours(model).is_err() {
-        // It could not be replaced anyway.
-        return Ok(Value::Null);
-    }
     let (_, _, files, _) = changed(library, model).await?;
     let size = files.iter().map(|file| file.size).sum();
     let newer = (!files.iter().all(|file| is_description(&file.path)))

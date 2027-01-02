@@ -18,6 +18,7 @@ public enum Look
     Done,
     Slow,
     Away,
+    Gone,
     Plank,
     PlankChosen,
 }

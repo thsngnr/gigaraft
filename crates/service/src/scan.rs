@@ -221,7 +221,7 @@ impl Scans {
                     Some((of_site.clone(), file.place.clone()))
                 };
                 let files: Vec<(RepoFile, PathBuf)> = found.files.iter().filter_map(file).collect();
-                found.taken = library.adopt(&found.source, &found.root, &files)?;
+                found.taken = library.adopt(&found.source, &found.link, &found.root, &files)?;
             }
             models.extend(found.taken);
         }
@@ -413,6 +413,35 @@ fn cached(path: &Path) -> Option<Cached> {
         root: path.ancestors().nth(rest.len())?.to_owned(),
         path: rest.join("/"),
     })
+}
+
+/// The branch whose newest version this was when it was downloaded, so that a newer one can be
+/// found. The cache has a file for each branch with the commit in it.
+fn current(cached: &Cached) -> Option<String> {
+    let refs = cached.root.ancestors().nth(2)?.join("refs");
+    let is_it = |path: &Path| {
+        std::fs::read_to_string(path).is_ok_and(|commit| commit.trim() == cached.commit)
+    };
+    let usual = "main";
+    if is_it(&refs.join(usual)) {
+        return dm_huggingface::parts(&cached.repo).map(|(link, _)| link);
+    }
+    // A branch with a slash in its name is a file in a folder.
+    let mut folders = vec![refs.clone()];
+    while let Some(folder) = folders.pop() {
+        for entry in std::fs::read_dir(folder).into_iter().flatten().flatten() {
+            let path = entry.path();
+            if entry.file_type().is_ok_and(|kind| kind.is_dir()) {
+                folders.push(path);
+            } else if is_it(&path) {
+                let names = path.strip_prefix(&refs).ok()?.iter().map(|name| name.to_str());
+                let branch = names.collect::<Option<Vec<_>>>()?.join("%2F");
+                let link = format!("{}/tree/{branch}", cached.repo);
+                return dm_huggingface::parts(&link).map(|(link, _)| link);
+            }
+        }
+    }
+    None
 }
 
 /// In the cache the files of a version are often links to where the content is. Only there links
@@ -638,6 +667,7 @@ fn group(found: Vec<(Arc<Repo>, usize, PathBuf)>, top: &Path) -> Vec<Match> {
             }
             None => split(&path, &file.path, top),
         };
+        let link = cached(&path).and_then(|cached| current(&cached));
         let known = matches.iter().position(|other| {
             other.source.name == repo.name
                 && other.source.commit == repo.commit
@@ -646,7 +676,7 @@ fn group(found: Vec<(Arc<Repo>, usize, PathBuf)>, top: &Path) -> Vec<Match> {
         let known = known.unwrap_or_else(|| {
             matches.push(Match {
                 repo: repo.name.clone(),
-                link: repo.link.clone(),
+                link: link.unwrap_or_else(|| repo.link.clone()),
                 root,
                 size: 0,
                 files: vec![],
@@ -746,6 +776,28 @@ mod tests {
         assert_eq!(file.path, "vae/m.gguf");
         assert_eq!(file.root, Path::new(r"C:\hub\models--o--n-x\snapshots\c1"));
         assert!(cached(Path::new(r"C:\hub\models--o--n\refs\main")).is_none());
+    }
+
+    #[test]
+    fn knows_the_branch_of_a_version_in_the_cache() {
+        let hub = std::env::temp_dir().join(format!("gigaraft-refs-{}", std::process::id()));
+        let repo = hub.join("models--o--n");
+        std::fs::create_dir_all(repo.join("refs").join("release")).unwrap();
+        std::fs::write(repo.join("refs").join("release").join("v2"), "c3").unwrap();
+        std::fs::write(repo.join("refs").join("main"), "c2").unwrap();
+        std::fs::write(repo.join("refs").join("4bpw"), "c1").unwrap();
+        let link = |commit: &str| {
+            let path = repo.join("snapshots").join(commit).join("m.gguf");
+            current(&cached(&path).unwrap())
+        };
+        let (newest, branch, old) = (link("c2"), link("c1"), link("c0"));
+        let inner = link("c3").and_then(|link| dm_huggingface::branch(&link));
+        std::fs::remove_dir_all(&hub).unwrap();
+        assert!(newest.as_deref().is_some_and(|link| dm_huggingface::branch(link).is_none()));
+        assert_eq!(branch.and_then(|link| dm_huggingface::branch(&link)).unwrap(), "4bpw");
+        assert_eq!(inner.as_deref(), Some("release/v2"));
+        // Nobody knows what has replaced it.
+        assert_eq!(old, None);
     }
 
     #[test]

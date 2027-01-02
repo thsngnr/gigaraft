@@ -48,6 +48,12 @@
             <Setter Target="Icon.Foreground" Value="{ThemeResource WarnBrush}" />
           </VisualState.Setters>
         </VisualState>
+        <VisualState x:Name="Gone">
+          <VisualState.Setters>
+            <Setter Target="Icon.Glyph" Value="&#xE738;" />
+            <Setter Target="Icon.Foreground" Value="{ThemeResource SubBrush}" />
+          </VisualState.Setters>
+        </VisualState>
         <VisualState x:Name="Problem">
           <VisualState.Setters>
             <Setter Target="Icon.Glyph" Value="&#xE783;" />

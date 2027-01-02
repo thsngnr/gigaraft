@@ -342,6 +342,7 @@ impl Library {
     pub fn adopt(
         &self,
         repo: &Repo,
+        link: &str,
         root: &Path,
         files: &[(RepoFile, PathBuf)],
     ) -> Result<Option<ModelId>, Failure> {
@@ -353,7 +354,8 @@ impl Library {
         if files.is_empty() {
             return Ok(None);
         }
-        let model = saved.found(&repo.name, &whole(&repo.link), root);
+        let model = saved.found(&repo.name, &whole(link), root);
+        model.newer = None;
         for (file, place) in files {
             let item = Item {
                 place: place.clone(),

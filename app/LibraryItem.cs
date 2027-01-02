@@ -148,7 +148,7 @@ public sealed partial class LibraryItem(LibraryModel model) : INotifyPropertyCha
 
             if (Model.Newer is { } newer)
             {
-                parts.Add(Text.Get("Library_Newer", Text.Size(newer.Size)));
+                parts.Add(Text.Get(Model.Found ? "Library_NewerThere" : "Library_Newer", Text.Size(newer.Size)));
             }
 
             if (Model.Unreadable > 0)
@@ -175,12 +175,12 @@ public sealed partial class LibraryItem(LibraryModel model) : INotifyPropertyCha
     /// <summary>Something is open. Otherwise the button is there, but does not ask for attention.</summary>
     public bool IsNextUseful => IsRepairable || IsNewer || (!IsChecking && Model.Unchecked > 0);
 
-    public string NextLabel => Text.Get(IsChecking ? "Library_Stop" : IsRepairable ? "Library_Repair" : IsNewer ? "Library_Update" : "Library_Check");
+    public string NextLabel => Text.Get(IsChecking ? "Library_Stop" : IsRepairable ? "Library_Repair" : IsNewer ? Model.Found ? "Library_Page" : "Library_Update" : "Library_Check");
 
     /// <summary>For screen readers, which meet the same button in every row.</summary>
     public string NextName => $"{NextLabel}: {Name}";
 
-    public string NextGlyph => IsChecking ? "\uE71A" : IsRepairable ? "\uE90F" : IsNewer ? "\uE896" : "\uEA18";
+    public string NextGlyph => IsChecking ? "\uE71A" : IsRepairable ? "\uE90F" : IsNewer ? Model.Found ? "\uE8A7" : "\uE896" : "\uEA18";
 
     /// <summary>All of it is there, as far as anybody knows.</summary>
     public bool IsUsable => !IsChecking && !Model.Queued && !IsBroken && !Model.Away && Model.Arriving == 0;

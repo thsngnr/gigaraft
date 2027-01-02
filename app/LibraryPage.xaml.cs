@@ -191,6 +191,11 @@ public sealed partial class LibraryPage : UserControl
         {
             await OrderAsync("stop-check", item);
         }
+        else if (item is { IsNewer: true, IsOurs: false })
+        {
+            // Another program may be using the files, so the person downloads the new ones separately.
+            Chosen?.Invoke(item.Model.Link);
+        }
         else if (item.IsNewer)
         {
             await UpdateAsync(item);
