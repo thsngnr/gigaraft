@@ -1,0 +1,51 @@
+name: Problem
+description: A download stops, a file is wrong, or the app does not do what it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please leave out keys, cookies and links that only work for you. Do not paste `settings.json` or the download list.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Include the error message if you can. Remove access tokens, private links and personal information first.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it ourselves?
+      placeholder: |
+        1. Paste the link of the model
+        2. Choose Q4_K_M and press Download
+        3. ...
+  - type: input
+    id: model
+    attributes:
+      label: Public link to the model or file
+      description: Share the public page. Do not include signed download links or links with access tokens.
+      placeholder: https://huggingface.co/Qwen/Qwen3-4B-GGUF
+  - type: input
+    id: version
+    attributes:
+      label: Version of Gigaraft
+      description: Windows Settings > Apps > Installed apps shows it. If you built it yourself, write the commit.
+      placeholder: 1.0.2
+    validations:
+      required: true
+  - type: input
+    id: computer
+    attributes:
+      label: Windows version and graphics card
+      placeholder: Windows 11 25H2, NVIDIA GeForce RTX 4070
+  - type: dropdown
+    id: disk
+    attributes:
+      label: Where do you save the files?
+      options:
+        - Disk inside the computer
+        - External disk
+        - Network folder
+        - I am not sure

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Question or help
+    url: https://github.com/thsngnr/gigaraft/discussions/categories/q-a
+    about: Ask how something works, or which model and size to choose.
+  - name: Security problem
+    url: https://gigaraft.com
+    about: Please do not open a public issue. Write to support@gigaraft.com.

@@ -1,23 +1,28 @@
 <p align="center"><img src="docs/logo/gigaraft.svg" width="96" alt=""></p>
 <h1 align="center">Gigaraft</h1>
 <p align="center">A free download manager for large AI models on Windows 11.<br>
-It finishes big files on a bad connection, checks them, and helps you open them.</p>
+Resume interrupted downloads, verify and repair files, and open models in your favorite apps.</p>
 <p align="center"><a href="https://gigaraft.com">gigaraft.com</a></p>
 
-![Downloads: one model at 43 percent, another finished and verified](docs/store/en-US/1-downloads.png)
+![Gigaraft is forcibly closed at 46% of a 2.5 GB model. When reopened, it resumes at 46% and verifies the finished file](docs/store/demo.gif)
+
+<p align="center"><sub>A real download, sped up. Gigaraft is forcibly closed halfway, then opened again.</sub></p>
 
 ## Features
 
-- **Goes on after a stop.** Progress is saved every second, and only after the data is on the
-  disk. After a power cut, a crash or a lost network the download continues where it stopped.
-- **Checks and repairs.** Every file is compared with the SHA-256 or Git hash that the site
-  publishes. A damaged model is repaired without starting over.
+- **Resumes.** Progress is saved every second, and only after the data is on the disk. If the server
+  allows it, a download continues from the last saved point after a power cut, a crash or a lost
+  connection.
+- **Verifies and repairs.** When the site publishes a SHA-256 or Git hash, the file is checked
+  against it. A damaged model is repaired without starting over.
 - **Finds models** on Hugging Face and ModelScope, and lists what came out in the last 30 days.
 - **Tells you if a model fits.** Text models show an estimate for your own graphics card.
-- **Opens them.** Hands models to LM Studio, Ollama or ComfyUI without using the disk space twice,
-  and explains where to click.
-- **Keeps working in the background** with a queue, hours, a speed limit and "then turn off".
-- **Models that need a login.** Your Hugging Face key stays in the Windows Credential Manager.
+- **Opens them.** Adds models to LM Studio, Ollama or ComfyUI, without a second copy when both are
+  on the same drive, and explains where to click.
+- **Downloads in the background.** Queue downloads, set a schedule, limit the speed, or shut down
+  the PC when everything is finished.
+- **Models that need a login.** Your Hugging Face access token is stored in the Windows Credential
+  Manager and sent only to Hugging Face.
 - **Works from the browser** with an optional extension for Chrome and Edge (not in the stores yet,
   see [`extension`](extension)). Nothing downloads before you press the button in Gigaraft.
 - Downloads ordinary files too. The app speaks English and Turkish.
@@ -65,13 +70,16 @@ cargo test     # runs the tests against a local server that cuts connections on 
 | `site` | The website, gigaraft.com |
 
 To try the extension, load the folder `extension` as an unpacked extension and let `gigaraft:` links open
-your build: `extension\register.ps1 -Program <path of Gigaraft.exe>` (`-Remove` undoes it).
+your build: `.\extension\register.ps1 -Program "C:\path\to\Gigaraft.exe"` (`-Remove` undoes it).
 
 After a change to the packages, run `node licenses.mjs` to renew the list of their licenses.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). For help, open an issue or write to support@gigaraft.com.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Small tasks to start with are marked
+[good first issue](https://github.com/thsngnr/gigaraft/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+For help, ask in the [discussions](https://github.com/thsngnr/gigaraft/discussions) or write to
+support@gigaraft.com.
 
 ## License
 
